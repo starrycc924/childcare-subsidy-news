@@ -1,0 +1,3425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>育儿补贴第一年：能否托住下降的出生率？</title>
+<style>
+:root{
+  --canvas:#FBF8F3;
+  --surface:rgba(255,254,251,0.90);
+  --ink:#171B24;
+  --ink2:#3E4554;
+  --muted:#78808F;
+  --hairline:rgba(23,27,36,0.09);
+
+  /* High-Saturation Luminous Mineral Pigment Palette */
+  --coral:#E6523B;
+  --coral-d:#BE3924;
+  --coral-l:#FDEAE6;
+  --cobalt:#2A62B5;
+  --cobalt-d:#1C488C;
+  --cobalt-l:#E6F0FC;
+  --saffron:#EEA51F;
+  --saffron-d:#BC7B09;
+  --saffron-l:#FEF5DF;
+  --emerald:#1B987B;
+  --emerald-d:#11745D;
+  --emerald-l:#E4F7F2;
+  --plum:#7B68C4;
+}
+
+*{box-sizing:border-box}
+html,body{
+  margin:0;padding:0;width:100%;height:100%;overflow:hidden;
+  background:var(--canvas);color:var(--ink);
+  font-family:"Songti SC","Source Han Serif SC","Noto Serif SC","SimSun",Georgia,serif;
+  -webkit-font-smoothing:antialiased;
+}
+.sans{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",-apple-system,sans-serif}
+.hand{font-family:"Kaiti SC","STKaiti","KaiTi","BiauKai",Georgia,serif}
+
+/* ===== FIXED BRIGHT AIRY CLOUD-WHITE WOOL-FELT CANVAS (LUMINOUS, CLEAN, ZERO MUDDINESS!) ===== */
+#mineralBg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:#FFFDFB;transition:background 0.9s cubic-bezier(.22,1,.36,1);
+  overflow:hidden;
+}
+#mineralBg.t-cover{background:linear-gradient(135deg,#FFFFFF 0%,#F8FBFF 52%,#FFF7F2 100%)}
+#mineralBg.t-p1{background:linear-gradient(145deg,#F5FAFF 0%,#FFFDFB 58%,#FFF9EF 100%)}
+#mineralBg.t-p2{background:linear-gradient(145deg,#FFFCF4 0%,#FFFBF8 56%,#F5FAFF 100%)}
+#mineralBg.t-p3{background:linear-gradient(145deg,#F3FCF8 0%,#FFFDFB 56%,#FFF7F2 100%)}
+#mineralBg.t-p4{background:radial-gradient(ellipse at 72% 28%,#263962 0%,#172440 58%,#10192D 100%)}
+
+/* Ultra-Clean Bright Cloud-White Merino Wool-Felt Fiber Sheet (Subtle & Luminous!) */
+.felt-cloth-layer{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:url('assets/felt_bg_light.png');
+  background-size:480px 480px;
+  background-repeat:repeat;
+  opacity:0.85;
+  mix-blend-mode:multiply;
+  transition:opacity .6s ease;
+}
+#mineralBg.t-p4 .felt-cloth-layer{
+  background-image:url('assets/felt_bg_dark.png');
+  mix-blend-mode:normal;
+  opacity:0.62;
+}
+
+/* Soft Luminous Pastel Watercolor Glow (Bright & Airy — NEVER darkens the white!) */
+.felt-dye-tint{
+  position:absolute;inset:0;pointer-events:none;
+  opacity:0.42;
+  transition:background 1s cubic-bezier(.22,1,.36,1),opacity .6s;
+}
+#mineralBg.t-cover .felt-dye-tint{background:radial-gradient(circle at 14% 18%,rgba(166,208,255,0.28),transparent 48%),radial-gradient(circle at 86% 84%,rgba(255,190,166,0.28),transparent 50%)}
+#mineralBg.t-p1 .felt-dye-tint{background:radial-gradient(circle at 12% 16%,rgba(148,198,255,0.26),transparent 48%),radial-gradient(circle at 88% 84%,rgba(255,222,148,0.24),transparent 48%)}
+#mineralBg.t-p2 .felt-dye-tint{background:radial-gradient(circle at 15% 18%,rgba(255,220,152,0.26),transparent 48%),radial-gradient(circle at 86% 84%,rgba(255,184,166,0.24),transparent 48%)}
+#mineralBg.t-p3 .felt-dye-tint{background:radial-gradient(circle at 14% 18%,rgba(148,232,206,0.26),transparent 48%),radial-gradient(circle at 88% 82%,rgba(255,198,172,0.24),transparent 48%)}
+#mineralBg.t-p4 .felt-dye-tint{
+  opacity:0.45;
+  background:radial-gradient(ellipse at 74% 30%,rgba(96,152,235,0.34) 0%,rgba(38,60,108,0.12) 55%,transparent 85%);
+}
+
+/* Whisper-Light Hand-Stitched Perimeter Accent (Bright & Clean!) */
+.felt-seam-frame{
+  position:absolute;inset:10px;border-radius:16px;pointer-events:none;
+  border:1px dashed rgba(154,142,126,0.16);
+  transition:border-color .6s;
+}
+#mineralBg.t-p4 .felt-seam-frame{
+  border-color:rgba(249,214,122,0.18);
+}
+
+.m-wash{
+  position:absolute;border-radius:50%;filter:blur(96px);opacity:0.20;
+  transition:all 1.1s cubic-bezier(.22,1,.36,1);pointer-events:none;
+}
+#mineralBg.t-p4 .m-wash{opacity:0.24}
+.mw1{width:46vw;height:46vw;top:-18vw;left:-14vw;background:radial-gradient(circle,#68A3E8,transparent 72%)}
+.mw2{width:44vw;height:44vw;bottom:-18vw;right:-14vw;background:radial-gradient(circle,#F58D78,transparent 72%)}
+.mw3{width:38vw;height:38vw;top:-12vw;right:12vw;background:radial-gradient(circle,#F8CE6A,transparent 72%);opacity:0.24}
+
+#mineralBg.t-p1 .mw1{background:radial-gradient(circle,#4D8CE0,transparent 72%);transform:translate(2vw,2vh)}
+#mineralBg.t-p1 .mw2{background:radial-gradient(circle,#F5B952,transparent 72%)}
+#mineralBg.t-p2 .mw1{background:radial-gradient(circle,#F7C55C,transparent 72%);transform:translate(4vw,3vh)}
+#mineralBg.t-p2 .mw2{background:radial-gradient(circle,#F27C65,transparent 72%)}
+#mineralBg.t-p3 .mw1{background:radial-gradient(circle,#4BC4A4,transparent 72%);transform:translate(3vw,4vh)}
+#mineralBg.t-p3 .mw2{background:radial-gradient(circle,#F58F6E,transparent 72%)}
+#mineralBg.t-p4 .mw1{background:radial-gradient(circle,#3872CC,transparent 72%);opacity:0.30}
+#mineralBg.t-p4 .mw2{background:radial-gradient(circle,#E6523B,transparent 72%);opacity:0.20}
+#mineralBg.t-p4 .mw3{background:radial-gradient(circle,#EEA51F,transparent 72%);opacity:0.18}
+
+/* ===== TOP PPT CHAPTER BAR & PROGRESS RAIL ===== */
+#topProg{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:220;
+  background:linear-gradient(90deg,var(--cobalt),var(--coral),var(--saffron),var(--emerald));
+  transition:width .55s cubic-bezier(.22,1,.36,1);
+}
+.ppt-header{
+  position:fixed;top:10px;left:24px;right:24px;z-index:180;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  pointer-events:none;
+}
+.ppt-brand{
+  pointer-events:auto;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--muted);
+  display:flex;align-items:center;gap:8px;transition:color .4s;
+}
+.ppt-brand i{width:8px;height:8px;border-radius:50%;background:var(--coral);display:inline-block}
+.ppt-chapters{
+  pointer-events:auto;display:flex;align-items:center;gap:4px;
+  background:rgba(252,248,240,0.86);backdrop-filter:blur(10px);
+  border:1px dashed rgba(124,104,84,0.24);
+  padding:4px 7px;border-radius:999px;box-shadow:0 6px 18px rgba(72,56,42,0.07);
+  transition:background .4s;
+}
+.ppt-chapters button{
+  border:0;background:transparent;color:var(--ink2);font-family:inherit;
+  font-size:12.8px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;
+  transition:all .22s;white-space:nowrap;
+}
+.ppt-chapters button:hover{color:var(--coral-d);background:rgba(230,82,59,0.08)}
+.ppt-chapters button.on{background:var(--ink);color:#fff}
+
+body.dark-slide .ppt-brand{color:rgba(255,255,255,0.72)}
+body.dark-slide .ppt-chapters{background:rgba(24,35,58,0.78);box-shadow:0 6px 20px rgba(0,0,0,0.28)}
+body.dark-slide .ppt-chapters button{color:rgba(255,255,255,0.78)}
+body.dark-slide .ppt-chapters button:hover{color:#fff;background:rgba(255,255,255,0.12)}
+body.dark-slide .ppt-chapters button.on{background:var(--saffron);color:#151B28}
+
+/* ===== RIGHT MINIMALIST SLIDE DOTS ===== */
+.slide-dots{
+  position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:175;
+  display:flex;flex-direction:column;gap:6px;align-items:center;
+}
+.slide-dots button{
+  width:7px;height:7px;border-radius:999px;border:0;padding:0;cursor:pointer;
+  background:rgba(23,27,36,0.20);transition:all .25s ease;
+}
+.slide-dots button:hover{background:var(--coral);transform:scale(1.35)}
+.slide-dots button.on{height:20px;background:var(--coral)}
+body.dark-slide .slide-dots button{background:rgba(255,255,255,0.28)}
+body.dark-slide .slide-dots button.on{background:var(--saffron)}
+
+/* ===== FULL-SCREEN PPT DECK TRACK (TRUE ONE-SLIDE-PER-VIEWPORT!) ===== */
+#deckViewport{
+  position:fixed;inset:0;z-index:2;overflow:hidden;
+}
+#deckTrack{
+  width:100%;height:100%;
+  transition:transform 0.72s cubic-bezier(.22,1,.36,1);
+  will-change:transform;
+}
+.ppt-slide{
+  width:100vw;height:100vh;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  padding:52px 32px 22px;
+}
+.slide-scroll{
+  width:100%;max-width:1460px;max-height:calc(100vh - 76px);
+  overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;-ms-overflow-style:none;
+  padding:4px 6px;
+}
+.slide-scroll::-webkit-scrollbar{display:none}
+
+/* Slide entrance choreography */
+.ppt-slide .stagger{opacity:0;transform:translateY(16px);transition:opacity .65s .12s cubic-bezier(.22,1,.36,1),transform .65s .12s cubic-bezier(.22,1,.36,1)}
+.ppt-slide.active .stagger{opacity:1;transform:translateY(0)}
+.ppt-slide .stagger-2{opacity:0;transform:translateY(20px);transition:opacity .7s .24s cubic-bezier(.22,1,.36,1),transform .7s .24s cubic-bezier(.22,1,.36,1)}
+.ppt-slide.active .stagger-2{opacity:1;transform:translateY(0)}
+
+.anim-line{stroke-dasharray:2600;stroke-dashoffset:2600;transition:stroke-dashoffset 1.25s .25s cubic-bezier(.22,1,.36,1)}
+.ppt-slide.active .anim-line{stroke-dashoffset:0}
+
+/* ===== SHARED CLEAN PPT TYPOGRAPHY & LAYOUT GRIDS (BALANCED LARGE TEXT VS VISUALS) ===== */
+.num{font-weight:800;color:var(--coral-d);font-variant-numeric:tabular-nums}
+.prose-body{font-size:20px;line-height:1.88;color:var(--ink2);text-align:justify}
+.prose-body p{margin:0 0 16px}
+.prose-body p:last-child{margin-bottom:0}
+.prose-body.compact{font-size:18.6px;line-height:1.80}
+.prose-body.compact p{margin:0 0 13px}
+.prose-body.lead-lg{font-size:21.2px;line-height:1.90}
+
+.slide-kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:13.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--cobalt-d);margin-bottom:12px;
+}
+.slide-kicker::before{content:"";width:26px;height:3px;background:var(--coral);border-radius:99px}
+.dark-text .slide-kicker{color:var(--saffron)}
+
+/* Clean PPT Split Grid (Rebalanced so text feels commanding alongside charts!) */
+.ppt-split{
+  display:grid;gap:38px;align-items:center;
+}
+.ppt-split.r42-58{grid-template-columns:0.98fr 1.06fr}
+.ppt-split.r58-42{grid-template-columns:1.06fr 0.98fr}
+.ppt-split.r36-64{grid-template-columns:0.92fr 1.12fr}
+.ppt-split.r46-54{grid-template-columns:1.02fr 1.00fr}
+
+/* Clean PPT Stacked Grid (Expansive Wide Large Prose Top + Open-Canvas Chart Bottom) */
+.ppt-stack{display:flex;flex-direction:column;gap:16px}
+.ppt-stack .top-copy{max-width:1320px;margin:0 auto;width:100%}
+.ppt-stack .chart-box svg{max-height:50vh;width:100%;height:auto}
+
+/* Frameless Open-Canvas Chart Stage (Rests natively on the wool-felt fabric backdrop!) */
+.chart-box{
+  background:transparent;border-radius:0;padding:4px 2px;
+  box-shadow:none;backdrop-filter:none;
+}
+.chart-box svg{display:block;width:100%;height:auto;overflow:visible}
+.chart-title{margin-bottom:10px;text-align:center}
+.chart-title b{display:block;font-size:22.5px;font-weight:800;color:var(--ink);line-height:1.34;margin-bottom:0;letter-spacing:-.005em}
+.chart-src{font-size:13.2px;color:var(--muted);margin-top:8px;line-height:1.54;opacity:.92;text-align:center}
+.chart-title.center,.chart-src.center{text-align:center}
+
+/* Hero Centered China Map Stage (Slide 17 — EXTRA LARGE & COMMANDING!) */
+.map-hero-stage{
+  width:100%;max-width:1340px;margin:0 auto;text-align:center;
+}
+.map-hero-stage svg{
+  display:block;height:69vh !important;max-height:69vh !important;width:auto !important;max-width:100%;margin:0 auto;
+}
+
+.seg-switch{
+  display:inline-flex;background:rgba(124,104,84,0.10);border:1px dashed rgba(124,104,84,0.22);
+  border-radius:999px;padding:3px;gap:3px;margin-bottom:8px;
+}
+.seg-switch button{
+  border:0;background:transparent;padding:6px 16px;border-radius:999px;font-size:13.5px;
+  font-weight:700;color:var(--ink2);cursor:pointer;transition:all .2s;font-family:inherit;
+}
+.seg-switch button.on{background:var(--ink);color:#fff}
+
+/* ===== SLIDE 16: FRAMELESS MINERAL WORD CLOUD (图12 民生声音) ===== */
+.wc-toolbar{
+  display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:6px;
+}
+.wc-legend{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;
+}
+.wc-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  border:1px solid rgba(23,27,36,0.12);background:rgba(255,254,251,0.72);
+  font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer;
+  transition:all .18s ease;font-family:inherit;line-height:1.3;
+}
+.wc-pill i{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.wc-pill:hover{background:#fff;border-color:rgba(23,27,36,0.28);transform:translateY(-1px)}
+.wc-pill.on{
+  background:var(--ink);color:#fff;border-color:var(--ink);
+  box-shadow:0 4px 12px rgba(23,27,36,0.16);
+}
+.wc-pill.dim{opacity:.42}
+.wc-stage{
+  width:100%;max-width:1240px;margin:0 auto;
+}
+.wc-stage svg{
+  display:block;width:100%;max-height:51vh;height:auto;margin:0 auto;overflow:visible;
+}
+.wc-word{
+  cursor:pointer;
+  transition:opacity .24s ease, transform .22s cubic-bezier(.2,.8,.2,1);
+  transform-box:fill-box;transform-origin:center;
+}
+.wc-word:hover{transform:scale(1.11);opacity:1 !important}
+.wc-word.dim{opacity:.13}
+.wc-word.hl{filter:drop-shadow(0 4px 10px rgba(23,27,36,0.18))}
+.wc-voice{
+  max-width:960px;margin:4px auto 0;min-height:28px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:14.2px;line-height:1.55;color:var(--ink2);text-align:center;
+  padding:2px 12px;transition:opacity .2s ease;
+}
+.wc-voice-tag{
+  display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:800;
+  color:#fff;flex-shrink:0;letter-spacing:.02em;
+}
+.wc-voice-text{
+  font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;font-style:normal;color:var(--ink);
+}
+
+/* ===== COVER & CHAPTER EMOTIONAL CURTAIN SLIDES (BALANCED TEXT + HARMONIZED WOOL-FELT ART) ===== */
+.curtain-grid{
+  display:grid;grid-template-columns:1.16fr 0.90fr;gap:24px;align-items:center;
+}
+.curtain-copy{position:relative;padding:8px 0}
+.curtain-num{
+  font-size:clamp(88px,9vw,140px);font-weight:900;line-height:0.88;
+  font-family:"Georgia",serif;color:rgba(42,98,181,0.11);
+  margin-bottom:8px;letter-spacing:-.04em;user-select:none;
+}
+.curtain-num.coral{color:rgba(230,82,59,0.12)}
+.curtain-num.emerald{color:rgba(27,152,123,0.13)}
+.cover-watermark{
+  position:absolute;right:2.4vw;bottom:14px;font-size:clamp(155px,18vw,270px);font-weight:900;line-height:0.92;
+  color:rgba(42,98,181,0.055);pointer-events:none;user-select:none;
+  font-family:"Georgia",serif;letter-spacing:-0.04em;z-index:0;
+}
+.curtain-title{
+  font-size:clamp(48px,4.9vw,66px);line-height:1.16;font-weight:900;margin:0 0 22px;
+  color:var(--ink);letter-spacing:-.015em;
+}
+.curtain-title.cover-hero-title{
+  font-size:clamp(48px,5.2vw,70px);line-height:1.14;margin:0 0 36px;
+}
+.curtain-title.cover-hero-title::after{
+  content:"";display:block;width:72px;height:4.5px;border-radius:999px;margin-top:20px;
+  background:linear-gradient(90deg,var(--coral),var(--saffron),var(--cobalt));
+}
+.cover-pre{display:block;font-size:clamp(26px,2.4vw,34px);font-weight:800;color:var(--ink2);letter-spacing:.12em;margin-bottom:12px}
+.cover-accent{color:var(--coral)}
+.curtain-bar{
+  width:72px;height:4.5px;border-radius:999px;margin:18px 0 22px;
+  background:linear-gradient(90deg,var(--coral),var(--saffron),var(--cobalt));
+}
+.curtain-sub{font-size:19.5px;line-height:1.88;color:var(--ink2);max-width:600px;margin:0 0 30px}
+.btn-next-pill{
+  display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:inherit;
+  background:var(--ink);color:#fff;padding:13px 28px;border-radius:999px;
+  font-size:15.5px;font-weight:700;letter-spacing:.06em;
+  box-shadow:0 10px 24px rgba(23,27,36,0.16);transition:all .22s;
+}
+.btn-next-pill:hover{background:var(--coral);transform:translateY(-2px);box-shadow:0 14px 30px rgba(230,82,59,0.28)}
+.btn-ghost-light{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:inherit;
+  background:rgba(255,255,255,0.10);color:#F3F5FA;border:1.5px dashed rgba(255,255,255,0.32);
+  padding:11px 24px;border-radius:999px;font-size:14.5px;font-weight:700;transition:all .22s;
+}
+.btn-ghost-light:hover{background:var(--saffron);color:#141B2B;border-color:var(--saffron);border-style:solid}
+
+/* Harmonized Matte Wool-Felt Art Stage (Balanced scale + flat editorial integration onto the felt cloth!) */
+.felt-stage{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  border-radius:28px;padding:4px;
+}
+.felt-stage img.felt-png{
+  width:100%;max-height:56vh;object-fit:contain;display:block;border-radius:24px;
+  filter:drop-shadow(0 14px 24px rgba(84,62,44,0.12)) saturate(0.96);
+  animation:feltFloat 7.5s ease-in-out infinite;
+}
+.felt-stage.epilogue-blend{
+  padding:0;border-radius:0;background:transparent;
+}
+.felt-stage.epilogue-blend img.felt-png{
+  max-height:78vh;width:auto;max-width:108%;border-radius:0;
+  -webkit-mask-image:none;mask-image:none;
+  filter:drop-shadow(0 18px 34px rgba(8,14,28,0.34));
+}
+.epilogue-layout{
+  display:grid;grid-template-columns:1.02fr 1.18fr;gap:18px;
+  min-height:calc(100vh - 96px);align-items:center;position:relative;
+}
+.epilogue-copy{
+  align-self:center;padding-top:0;padding-bottom:10vh;position:relative;z-index:3;
+}
+.epilogue-art{
+  align-self:center;display:flex;justify-content:flex-end;align-items:center;
+  margin-left:-28px;margin-bottom:0;padding-top:3vh;position:relative;z-index:2;
+}
+.felt-stage svg.felt-svg{
+  width:100%;max-height:56vh;height:auto;display:block;
+  filter:drop-shadow(0 14px 24px rgba(84,62,44,0.11));
+  animation:feltFloat 7.5s ease-in-out infinite;
+}
+@keyframes feltFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ===== MONUMENTAL HORIZONTAL RIVER TIMELINE FOR SLIDE 05 (SEWN FELT-PATCH STYLE!) ===== */
+.tl-stage{
+  width:100%;max-width:1400px;margin:6px auto 0;
+}
+.tl-band{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.tl-band.top{padding-right:10%;margin-bottom:0}
+.tl-band.bot{padding-left:10%;margin-top:0}
+.tl-card{
+  position:relative;padding:18px 22px 20px;border-radius:18px;
+  background:rgba(254,250,242,0.78);
+  border:1.5px dashed rgba(42,98,181,0.22);
+  border-top:4px solid var(--cobalt);
+  box-shadow:0 10px 24px rgba(72,56,42,0.06);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.tl-card:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(72,56,42,0.10)}
+.tl-card.nat{border-color:rgba(230,82,59,0.28);border-top-color:var(--coral);background:rgba(255,248,242,0.86)}
+.tl-card.final{
+  border-color:rgba(230,82,59,0.34);border-top-color:var(--coral);
+  background:linear-gradient(145deg,rgba(253,234,230,0.88),rgba(254,245,223,0.88));
+  box-shadow:0 12px 28px rgba(230,82,59,0.13);
+}
+.tl-card::after{
+  content:"";position:absolute;left:50%;width:0;height:26px;transform:translateX(-50%);
+  border-left:2.5px dashed rgba(42,98,181,0.42);
+}
+.tl-band.top .tl-card::after{bottom:-26px}
+.tl-band.bot .tl-card::after{top:-26px}
+.tl-card.nat::after,.tl-card.final::after{border-left-color:rgba(230,82,59,0.58)}
+.tl-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.tl-place{font-size:19.5px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.tl-tag{font-size:12.5px;font-weight:700;padding:2px 11px;border-radius:999px;background:var(--cobalt-l);color:var(--cobalt-d)}
+.tl-card.nat .tl-tag,.tl-card.final .tl-tag{background:var(--coral-l);color:var(--coral-d)}
+.tl-desc{font-size:15.8px;color:var(--ink2);line-height:1.68;margin:0}
+
+.tl-axis{
+  position:relative;display:grid;grid-template-columns:repeat(6,1fr);align-items:center;
+  margin:24px 0;padding:8px 0;
+}
+.tl-axis::before{
+  content:"";position:absolute;left:4%;right:4%;top:50%;height:6px;transform:translateY(-50%);
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--cobalt) 0%,#5A94E0 35%,var(--saffron) 66%,var(--coral) 100%);
+  box-shadow:0 4px 16px rgba(42,98,181,0.22);
+}
+.tl-node{
+  position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.tl-pill{
+  font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;
+  padding:5px 15px;border-radius:999px;background:#FFFFFF;color:var(--cobalt-d);
+  border:2.5px solid var(--cobalt);box-shadow:0 6px 16px rgba(42,98,181,0.18);
+  white-space:nowrap;
+}
+.tl-node.nat .tl-pill{border-color:var(--coral);color:var(--coral-d);box-shadow:0 6px 18px rgba(230,82,59,0.22)}
+.tl-node.final .tl-pill{
+  background:var(--coral);color:#FFFFFF;border-color:#FFFFFF;
+  box-shadow:0 0 0 5px rgba(230,82,59,0.26),0 8px 22px rgba(230,82,59,0.34);
+  transform:scale(1.08);
+}
+
+/* ===== SLIDE 11: CLEAN BORDERLESS 3600元 ANNUAL RULER INTERACTIVE ===== */
+.spend-slide{max-width:1240px;margin:0 auto}
+.ding-wrap{display:flex;justify-content:center;margin-bottom:14px}
+.ding-toast{
+  display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+  background:rgba(255,254,251,0.92);backdrop-filter:blur(10px);
+  padding:9px 22px;border-radius:999px;box-shadow:0 8px 22px rgba(23,27,36,0.07);
+  font-size:14.2px;color:var(--ink2);
+}
+.ding-toast.pop{animation:dingPop .48s cubic-bezier(.22,1,.36,1)}
+@keyframes dingPop{0%{opacity:.4;transform:translateY(-8px) scale(0.97)}60%{opacity:1;transform:translateY(2px)}100%{opacity:1;transform:translateY(0)}}
+.ding-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px rgba(27,152,123,0.22)}
+.ding-amt{color:var(--coral-d);font-weight:900}
+.ding-cov{color:var(--cobalt-d);font-weight:800}
+
+.spend-headline{
+  text-align:center;margin:0 auto 24px;
+  font-size:clamp(22px,2.3vw,30px);line-height:1.5;font-weight:800;color:var(--ink);
+}
+.inline-prov{
+  display:inline-flex;align-items:center;justify-content:center;position:relative;
+  margin:0 8px;padding:0 26px 2px 12px;
+  border-bottom:2.5px solid var(--coral);color:var(--coral-d);
+  transition:border-color .2s,color .2s;vertical-align:baseline;
+}
+.inline-prov:hover,.inline-prov:focus-within{border-bottom-color:var(--cobalt);color:var(--cobalt-d)}
+.inline-prov .prov-label{
+  display:inline-block;text-align:center;font-weight:800;line-height:1.32;white-space:nowrap;
+}
+.inline-prov select{
+  position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;
+  font-size:15px;font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.inline-prov select option{background:#FFF;color:var(--ink);font-size:14px}
+.inline-prov::after{
+  content:"▾";position:absolute;right:6px;top:50%;transform:translateY(-46%);
+  font-size:15px;color:currentColor;pointer-events:none;
+}
+
+.spend-slips{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px}
+.sslip{
+  position:relative;padding:14px 16px 15px;border-radius:14px;cursor:pointer;user-select:none;
+  background:rgba(255,254,251,0.34);border-bottom:2.5px solid rgba(23,27,36,0.08);
+  transition:all .24s cubic-bezier(.22,1,.36,1);
+}
+.sslip:hover{transform:translateY(-2px);background:rgba(255,254,251,0.68)}
+.sslip.on{
+  background:linear-gradient(180deg,rgba(230,82,59,0.09),rgba(255,254,251,0.78));
+  border-bottom-color:var(--coral);transform:translateY(-3px);
+}
+.sslip.on[data-k="diaper"]{background:linear-gradient(180deg,rgba(27,152,123,0.10),rgba(255,254,251,0.78));border-bottom-color:var(--emerald)}
+.sslip.on[data-k="care"]{background:linear-gradient(180deg,rgba(42,98,181,0.10),rgba(255,254,251,0.78));border-bottom-color:var(--cobalt)}
+.sslip.on[data-k="save"]{background:linear-gradient(180deg,rgba(238,165,31,0.12),rgba(255,254,251,0.78));border-bottom-color:var(--saffron)}
+.sslip-idx{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.sslip-title{font-size:21px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.sslip.on .sslip-title{color:var(--coral-d)}
+.sslip.on[data-k="diaper"] .sslip-title{color:var(--emerald-d)}
+.sslip.on[data-k="care"] .sslip-title{color:var(--cobalt-d)}
+.sslip.on[data-k="save"] .sslip-title{color:var(--saffron-d)}
+.sslip-meta{font-size:13.2px;color:var(--muted)}
+
+.ruler-stage{
+  border-top:1px solid var(--hairline);padding-top:22px;
+}
+.ruler-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-bottom:14px}
+.ruler-hero{min-width:205px}
+.ruler-hero .rh-label{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted);margin-bottom:3px}
+.ruler-hero .rh-val{font-size:clamp(32px,3.2vw,44px);font-weight:900;line-height:1.12;color:var(--coral-d);font-variant-numeric:tabular-nums}
+.ruler-hero .rh-val.emerald{color:var(--emerald-d)}
+.ruler-hero .rh-val.cobalt{color:var(--cobalt-d)}
+.ruler-hero .rh-tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--coral-l);color:var(--coral-d)}
+.ruler-hero .rh-tag.emerald{background:var(--emerald-l);color:var(--emerald-d)}
+.ruler-hero .rh-tag.cobalt{background:var(--cobalt-l);color:var(--cobalt-d)}
+.ruler-desc h4{margin:0 0 6px;font-size:19.5px;font-weight:800;color:var(--ink)}
+.ruler-desc p{margin:0;font-size:15.6px;color:var(--ink2);line-height:1.78}
+.ruler-svg-box svg{display:block;width:100%;height:auto}
+.ruler-foot{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-size:12.6px;color:var(--muted);padding-top:10px;border-top:1px dashed var(--hairline);
+}
+
+/* ===== SLIDE 22 & 23: DREAMY STARRY NIGHT EPILOGUE ===== */
+.dark-text{color:#F3F5FA}
+.dark-text h2{color:#FFFFFF;font-size:clamp(26px,2.7vw,38px);line-height:1.3;margin:0 0 14px;text-align:center}
+.inter2-wrap{max-width:1200px;margin:0 auto}
+.inter2-hud{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  margin-bottom:8px;padding:6px 4px 12px;border-bottom:1px solid rgba(255,255,255,0.12);
+}
+.hud-meter{display:flex;align-items:center;gap:12px;flex:1;min-width:220px}
+.hud-bar{flex:1;height:11px;background:rgba(255,255,255,0.14);border-radius:999px;overflow:hidden;max-width:280px}
+.hud-bar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--coral),var(--saffron),var(--emerald));transition:width .48s cubic-bezier(.22,1,.36,1)}
+.hud-pct{font-size:18.5px;font-weight:800;color:#F8CE6A;font-variant-numeric:tabular-nums}
+.hud-state{font-size:12.8px;font-weight:700;padding:5px 14px;border-radius:999px;background:rgba(230,82,59,0.25);color:#FFB6A8}
+.hud-state.ok{background:rgba(27,152,123,0.32);color:#8AF0D8}
+.inter2-canvas{
+  background:transparent;padding:12px 4px 8px;margin-bottom:14px;position:relative;overflow:visible;
+}
+.inter2-canvas svg{display:block;width:100%;height:auto}
+.blocks{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:14px}
+.blk{
+  background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.18);
+  border-radius:14px;padding:13px 10px;text-align:center;cursor:pointer;color:#E8ECF5;
+  box-shadow:0 5px 0 rgba(0,0,0,0.35);transition:all .18s;user-select:none;
+}
+.blk:hover{background:rgba(255,255,255,0.14);transform:translateY(-2px)}
+.blk:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,0.35)}
+.blk.on{color:#fff;transform:translateY(-2px)}
+.blk.on[data-id="cash"]{background:var(--coral);border-color:#FFA494;box-shadow:0 5px 0 #942917}
+.blk.on[data-id="care"]{background:var(--cobalt);border-color:#8AB8F0;box-shadow:0 5px 0 #16396E}
+.blk.on[data-id="time"]{background:var(--saffron-d);border-color:#FBD784;box-shadow:0 5px 0 #7C4E04}
+.blk.on[data-id="work"]{background:var(--emerald);border-color:#86E4CE;box-shadow:0 5px 0 #0B5947}
+.blk.on[data-id="house"]{background:var(--plum);border-color:#BDB2EB;box-shadow:0 5px 0 #4B3C8A}
+.blk b{display:block;font-size:14.8px;margin-bottom:3px}
+.blk span{font-size:12px;opacity:.92}
+.inter2-msg{
+  background:transparent;padding:8px 12px;
+  font-size:15.4px;line-height:1.76;color:#DCE4F2;text-align:center;
+}
+.inter2-msg.ok{color:#9AF2DD}
+.inter2-ctrl{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.inter2-ctrl button{
+  background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.24);color:#fff;
+  padding:8px 20px;border-radius:999px;font-size:13.2px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.inter2-ctrl button:hover{background:var(--coral);border-color:var(--coral)}
+
+.coin-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.coin-p{position:absolute;border-radius:50%;animation:coinFly 1.3s cubic-bezier(.16,.76,.32,1) forwards}
+@keyframes coinFly{0%{opacity:1;transform:translate(0,0) scale(0.7)}60%{opacity:1}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(1.05)}}
+
+.epilogue-prose{font-size:20.5px;line-height:1.96;color:#EAEEF6;text-align:justify;margin:0 0 30px}
+.epilogue-hl{color:#F9D67A;font-weight:700}
+
+/* Data Sources Modal Overlay (keeps Slide 23 poetically clean!) */
+.src-modal{
+  position:fixed;inset:0;z-index:350;background:rgba(13,19,34,0.72);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+.src-modal.open{display:flex}
+.src-modal-card{
+  background:#1A253C;color:#E8ECF5;max-width:780px;width:100%;max-height:82vh;overflow-y:auto;
+  border-radius:22px;padding:30px 34px;box-shadow:0 28px 70px rgba(0,0,0,0.45);
+  border:1px solid rgba(255,255,255,0.14);
+}
+.src-modal-card h3{margin:0 0 14px;font-size:18px;color:#FFF;display:flex;justify-content:space-between;align-items:center}
+.src-modal-card ul{padding-left:18px;margin:0;font-size:13.2px;line-height:1.88;color:#CFD6E4}
+.src-modal-card li{margin-bottom:10px}
+.src-close{border:0;background:rgba(255,255,255,0.12);color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px}
+.src-close:hover{background:var(--coral)}
+
+/* Tooltip */
+#tip{
+  position:fixed;pointer-events:none;background:rgba(23,27,36,0.96);color:#fff;
+  padding:9px 13px;font-size:12.4px;line-height:1.58;opacity:0;transition:opacity .12s;
+  z-index:400;max-width:320px;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,0.30);
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.tgt{cursor:pointer;transition:opacity .15s}
+.tgt:hover{opacity:.82}
+
+/* Interactive Legend Highlight for Composite Charts (图7 & 图15) */
+.series-grp{transition:opacity .24s ease}
+.series-grp.dim{opacity:.12}
+.leg-item{cursor:pointer;transition:opacity .2s ease}
+.leg-item.dim{opacity:.32}
+.leg-item .leg-bg{fill:transparent;transition:fill .18s ease}
+.leg-item:hover .leg-bg,.leg-item.on .leg-bg{fill:rgba(23,27,36,0.075)}
+
+/* ===== SCHEME C: HANDCRAFTED WOOL-FELT SPEECH-CLOUD VOICE BUBBLES (DEFAULT EXPANDED!) ===== */
+.felt-voice{
+  --vc:#E6523B; --vc-soft:rgba(230,82,59,0.10); --vc-bd:rgba(230,82,59,0.34);
+  position:relative;margin:10px auto 2px;max-width:1180px;width:100%;
+  transition:all .28s cubic-bezier(.22,1,.36,1);
+}
+.felt-voice.v-emerald{--vc:#1B987B;--vc-soft:rgba(27,152,123,0.10);--vc-bd:rgba(27,152,123,0.34)}
+.felt-voice.v-plum{--vc:#7B68C4;--vc-soft:rgba(123,104,196,0.10);--vc-bd:rgba(123,104,196,0.34)}
+.felt-voice.v-cobalt{--vc:#2A62B5;--vc-soft:rgba(42,98,181,0.10);--vc-bd:rgba(42,98,181,0.34)}
+.felt-voice.in-col{margin:16px 0 0;max-width:100%}
+.felt-voice.float-map{
+  position:absolute;left:30px;bottom:24px;z-index:24;
+  width:368px;max-width:calc(100vw - 60px);margin:0;
+}
+.felt-voice.float-corner{
+  position:absolute;left:22px;bottom:16px;z-index:24;
+  width:296px;max-width:calc(100vw - 56px);margin:0;
+}
+.felt-voice.float-corner .felt-voice-body{
+  flex-direction:column;align-items:stretch;gap:7px;padding:10px 13px 10px;
+  border-radius:22px 24px 22px 8px;
+}
+.felt-voice.float-corner .felt-voice-icon{width:30px;height:24px}
+.felt-voice.float-corner .felt-voice-icon svg{width:30px;height:24px}
+.felt-voice.float-corner .felt-voice-tag{font-size:10.8px;padding:1.5px 8px}
+.felt-voice.float-corner .felt-voice-src{font-size:10.8px}
+.felt-voice.float-corner .felt-voice-quote{font-size:13.2px;line-height:1.52}
+.felt-voice.float-corner .felt-voice-acts{justify-content:flex-end;margin-top:0}
+.felt-voice.float-corner .fv-btn,.felt-voice.float-corner .fv-fold{padding:3.5px 8px;font-size:11px}
+.felt-voice.float-corner.folded{justify-content:flex-start}
+.felt-voice-body{
+  position:relative;display:flex;align-items:center;gap:14px;
+  padding:13px 18px 13px 16px;
+  border-radius:30px 32px 30px 10px;
+  background:linear-gradient(135deg,rgba(255,255,255,0.95) 0%,rgba(255,251,244,0.90) 100%);
+  border:2px dashed var(--vc-bd);
+  box-shadow:0 12px 28px rgba(72,56,42,0.09),inset 0 0 0 4px rgba(255,255,255,0.62);
+  backdrop-filter:blur(10px);
+  transition:transform .24s ease,box-shadow .24s ease;
+}
+.felt-voice-body:hover{
+  transform:translateY(-2px);
+  box-shadow:0 16px 34px rgba(72,56,42,0.12),inset 0 0 0 4px rgba(255,255,255,0.75);
+}
+/* Fluffy storybook speech-cloud trailing puffs */
+.felt-voice-body::before,.felt-voice-body::after{
+  content:"";position:absolute;border-radius:50%;
+  background:rgba(255,254,250,0.94);border:1.8px dashed var(--vc-bd);
+  box-shadow:0 4px 10px rgba(72,56,42,0.08);pointer-events:none;
+}
+.felt-voice-body::before{width:14px;height:14px;left:18px;bottom:-10px}
+.felt-voice-body::after{width:8px;height:8px;left:8px;bottom:-17px}
+.felt-voice.float-map .felt-voice-body{
+  flex-direction:column;align-items:stretch;gap:10px;padding:15px 18px 14px;
+}
+.felt-voice-icon{
+  flex-shrink:0;width:48px;height:40px;display:flex;align-items:center;justify-content:center;
+  animation:cloudBob 4.2s ease-in-out infinite;
+}
+.felt-voice.float-map .felt-voice-icon{width:38px;height:32px}
+@keyframes cloudBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.felt-voice-top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.felt-voice-main{flex:1;min-width:0}
+.felt-voice-head{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;
+}
+.felt-voice-tag{
+  display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;
+  background:var(--vc);color:#fff;font-size:11.8px;font-weight:800;letter-spacing:.03em;
+}
+.felt-voice-src{font-size:12px;color:var(--muted);font-weight:600}
+.felt-voice-quote{
+  margin:0;font-size:15.4px;line-height:1.62;color:var(--ink);font-weight:500;
+  font-family:"Noto Serif SC","STZhongsong","Songti SC",Georgia,serif;
+  transition:opacity .18s ease;
+}
+.felt-voice-quote.fading{opacity:.18}
+.felt-voice-acts{
+  flex-shrink:0;display:flex;align-items:center;gap:6px;
+}
+.felt-voice.float-map .felt-voice-acts{justify-content:flex-end;margin-top:2px}
+.fv-btn{
+  border:1px solid var(--vc-bd);background:var(--vc-soft);color:var(--vc);
+  padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;
+  transition:all .18s ease;font-family:inherit;white-space:nowrap;
+}
+.fv-btn:hover{background:var(--vc);color:#fff;border-color:var(--vc)}
+.fv-fold{
+  border:1px solid rgba(23,27,36,0.12);background:transparent;color:var(--muted);
+  padding:5px 9px;border-radius:999px;font-size:11.8px;font-weight:700;cursor:pointer;
+  transition:all .18s ease;font-family:inherit;white-space:nowrap;
+}
+.fv-fold:hover{background:rgba(23,27,36,0.06);color:var(--ink)}
+/* Folded bright cloud pill (still clearly visible if user collapses!) */
+.felt-voice-mini{
+  display:none;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;
+  background:linear-gradient(135deg,#fff,rgba(255,250,242,0.94));
+  border:2px dashed var(--vc);color:var(--vc);font-size:13px;font-weight:800;
+  cursor:pointer;box-shadow:0 8px 20px rgba(72,56,42,0.10);font-family:inherit;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.felt-voice-mini:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(72,56,42,0.14)}
+.felt-voice.folded .felt-voice-body{display:none}
+.felt-voice.folded .felt-voice-mini{display:inline-flex}
+.felt-voice.folded{display:flex;justify-content:center}
+.felt-voice.in-col.folded,.felt-voice.float-map.folded{justify-content:flex-start}
+@media(max-width:1280px){
+  .felt-voice.float-map{position:relative;left:auto;bottom:auto;width:100%;max-width:960px;margin:8px auto 0}
+  .felt-voice.float-map .felt-voice-body{flex-direction:row;align-items:center}
+}
+
+@media(max-width:1024px){
+  .ppt-slide{padding:52px 18px 20px}
+  .curtain-grid,.epilogue-layout,.ppt-split.r42-58,.ppt-split.r58-42,.ppt-split.r36-64,.ppt-split.r46-54,.ruler-head{grid-template-columns:1fr;gap:18px}
+  .epilogue-layout{min-height:auto}
+  .epilogue-copy{padding-top:0;padding-bottom:0}
+  .epilogue-art{margin:0;padding-top:0;justify-content:center}
+  .felt-stage.epilogue-blend img.felt-png{max-height:48vh;max-width:100%}
+  .tl-band{grid-template-columns:1fr;gap:12px;padding:0 !important}
+  .tl-card::after,.tl-axis{display:none}
+  .spend-slips{grid-template-columns:repeat(2,1fr)}
+  .blocks{grid-template-columns:repeat(2,1fr)}
+  .ppt-brand,.felt-seam-frame{display:none}
+  .slide-dots{right:6px}
+}
+</style>
+</head>
+<body>
+<!-- SHARED GLOBAL SVG WOOL-FELT TACTILE TEXTURE & MINERAL WATERCOLOR FILTERS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Authentic Procedural Wool-Felt Fabric Sheet Texture Filter (Covers all 23 slides uniformly!) -->
+    <filter id="feltClothTexture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="4" seed="11" result="fineGrain"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.14 0.36" numOctaves="3" seed="23" result="woolStrands"/>
+      <feBlend mode="multiply" in="fineGrain" in2="woolStrands" result="feltMix"/>
+      <feColorMatrix type="matrix" values="
+        0.22 0 0 0 0.72
+        0 0.20 0 0 0.70
+        0 0 0.16 0 0.66
+        0 0 0 0.55 0" in="feltMix"/>
+    </filter>
+    <!-- Authentic Needle-Felted Wool Fuzz Edge & Soft Tactile Grain Filter -->
+    <filter id="woolFuzz" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="woolSoftShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1E355E" flood-opacity="0.18"/>
+    </filter>
+    <filter id="glowSoft" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- Soft Luminous Open-Canvas Visualization Shadows & Mineral Gradients -->
+    <filter id="vizDrop" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1E355E" flood-opacity="0.12"/>
+    </filter>
+    <filter id="mapFloat" x="-8%" y="-8%" width="116%" height="118%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1C488C" flood-opacity="0.13"/>
+    </filter>
+    <linearGradient id="gCobaltArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2A62B5" stop-opacity="0.22"/><stop offset="100%" stop-color="#2A62B5" stop-opacity="0.01"/></linearGradient>
+    <linearGradient id="gCoralArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E6523B" stop-opacity="0.22"/><stop offset="100%" stop-color="#E6523B" stop-opacity="0.01"/></linearGradient>
+    <linearGradient id="gCoralHang" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E6523B" stop-opacity="0.04"/><stop offset="100%" stop-color="#E6523B" stop-opacity="0.20"/></linearGradient>
+    <linearGradient id="gCobaltV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4A86DE"/><stop offset="100%" stop-color="#2152A0"/></linearGradient>
+    <linearGradient id="gCoralV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F6765E"/><stop offset="100%" stop-color="#D6412B"/></linearGradient>
+    <linearGradient id="gSaffronV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F8C24E"/><stop offset="100%" stop-color="#DE8F12"/></linearGradient>
+    <linearGradient id="gCobaltSoftV" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#79ACEE"/><stop offset="100%" stop-color="#4681D4"/></linearGradient>
+    <linearGradient id="gCobaltH" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4C88DF"/><stop offset="100%" stop-color="#2153A3"/></linearGradient>
+    <linearGradient id="gCoralH" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F67960"/><stop offset="100%" stop-color="#D9422B"/></linearGradient>
+    <linearGradient id="gSlateH" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C8D4E6"/><stop offset="100%" stop-color="#9CB0CC"/></linearGradient>
+  </defs>
+</svg>
+
+<div id="topProg"></div>
+<div id="tip"></div>
+
+<!-- UNIFIED TACTILE MERINO WOOL-FELT FABRIC & MINERAL WATERCOLOR BACKDROP (ALL 23 SLIDES) -->
+<div id="mineralBg" class="t-cover">
+  <div class="felt-cloth-layer" aria-hidden="true"></div>
+  <div class="felt-dye-tint" aria-hidden="true"></div>
+  <div class="m-wash mw1"></div>
+  <div class="m-wash mw2"></div>
+  <div class="m-wash mw3"></div>
+  <div class="felt-seam-frame" aria-hidden="true"></div>
+</div>
+
+<!-- TOP CHAPTER NAVIGATION -->
+<header class="ppt-header sans">
+  <div class="ppt-brand"><i></i>育儿补贴第一年 · 数据新闻</div>
+  <nav class="ppt-chapters" id="chapterNav" aria-label="章节导航">
+    <button type="button" class="on" data-jump="0">封面</button>
+    <button type="button" data-jump="1">01 为什么发</button>
+    <button type="button" data-jump="5">02 为什么降</button>
+    <button type="button" data-jump="10">互动 · 3600元</button>
+    <button type="button" data-jump="16">03 地区差异</button>
+    <button type="button" data-jump="22">04 能否托住</button>
+  </nav>
+</header>
+
+<!-- RIGHT SLIDE DOTS -->
+<div class="slide-dots" id="slideDots" aria-label="页码圆点"></div>
+
+<!-- ========================================================= -->
+<!-- FULL-SCREEN 23-SLIDE PPT DECK                             -->
+<!-- ========================================================= -->
+<div id="deckViewport">
+<div id="deckTrack">
+
+<!-- ==================== SLIDE 01: 封面大片 ==================== -->
+<section class="ppt-slide active" data-theme="t-cover" data-chap="0">
+  <div class="cover-watermark" aria-hidden="true">3600</div>
+  <div class="slide-scroll" style="position:relative;z-index:2">
+    <div class="curtain-grid">
+      <div class="curtain-copy stagger">
+        <div class="slide-kicker sans">DATA STORY · 2025—2026 生育支持观察</div>
+        <h1 class="curtain-title cover-hero-title">
+          <span class="cover-pre">育儿补贴第一年</span>
+          能否托住<span class="cover-accent">下降的出生率</span>？
+        </h1>
+        <div class="prose-body" style="margin-bottom:28px">
+          <p>过去几年，中国经济总量和人均收入稳步增长，但出生人口却持续走低。2000 年至 2025 年，中国人均 GDP 从 7942 元提高到 99665 元，二十五年间增长了十倍以上。但是同期，全年出生人口从 1771.49 万人降至 792 万人，少了近一千万，降幅超过 55%。经济增长没有带来出生人口的同步回升，两条线反而越走越远。育儿补贴政策，正是在这一背景下逐渐进入公共讨论当中。</p>
+        </div>
+        <button type="button" class="btn-next-pill sans" data-go-next>向下滑动翻页 ↓</button>
+      </div>
+
+      <!-- Haute Couture Wool-Felt Cover Art Stage (auto-swaps to assets/felt_cover.png if present) -->
+      <div class="felt-stage stagger-2">
+        <img class="felt-png" src="assets/felt_cover.png" alt="高定羊毛毡三口之家云端纸船插画" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <svg class="felt-svg" style="display:none" viewBox="0 0 640 520" aria-label="高定羊毛毡风年轻家庭云端纸船插画">
+          <defs>
+            <radialGradient id="fgSky" cx="55%" cy="42%" r="54%"><stop offset="0%" stop-color="#60A6F5" stop-opacity="0.48"/><stop offset="55%" stop-color="#F6B856" stop-opacity="0.26"/><stop offset="100%" stop-color="#FBF8F3" stop-opacity="0"/></radialGradient>
+            <radialGradient id="fgSun" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFF5C2"/><stop offset="48%" stop-color="#F7B733"/><stop offset="100%" stop-color="#E6643E"/></radialGradient>
+            <linearGradient id="fgBoat" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="55%" stop-color="#FCE8D5"/><stop offset="100%" stop-color="#E9AE91"/></linearGradient>
+            <linearGradient id="fgBoatShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F17B5C"/><stop offset="100%" stop-color="#C9452C"/></linearGradient>
+            <radialGradient id="fgSkin" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#FFF0E3"/><stop offset="70%" stop-color="#F9CDAE"/><stop offset="100%" stop-color="#E2A47E"/></radialGradient>
+            <radialGradient id="fgCloud" cx="42%" cy="28%" r="68%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#EDF4FD"/><stop offset="100%" stop-color="#C3D9F4"/></radialGradient>
+          </defs>
+          <!-- Luminous mineral pigment watercolor halo -->
+          <circle cx="340" cy="245" r="245" fill="url(#fgSky)"/>
+          <circle cx="485" cy="118" r="56" fill="url(#fgSun)" filter="url(#glowSoft)" opacity="0.82"/>
+          <!-- Back fluffy wool clouds -->
+          <g filter="url(#woolFuzz)" opacity="0.92">
+            <path d="M90 365 C60 365 44 334 66 312 C74 282 114 274 138 292 C164 264 222 270 236 306 C268 302 292 332 272 365 Z" fill="url(#fgCloud)"/>
+            <path d="M368 390 C340 390 326 360 348 340 C358 308 402 300 430 318 C458 286 520 294 538 332 C572 330 594 364 568 390 Z" fill="url(#fgCloud)"/>
+          </g>
+          <!-- Floating wool-felt origami boat & Q-cute family -->
+          <g filter="url(#woolSoftShadow)">
+            <!-- Sail / back fold -->
+            <path d="M180 288 L322 104 L468 288 Z" fill="#FFF7EB" filter="url(#woolFuzz)"/>
+            <path d="M322 104 L322 288 L468 288 Z" fill="#F6D8BA" opacity="0.58" filter="url(#woolFuzz)"/>
+            <!-- Q-cute Father (cobalt knitwear) -->
+            <g filter="url(#woolFuzz)">
+              <ellipse cx="268" cy="252" rx="34" ry="38" fill="#2A62B5"/>
+              <ellipse cx="256" cy="242" rx="14" ry="20" fill="#5D94E0" opacity="0.45"/>
+              <circle cx="268" cy="196" r="30" fill="url(#fgSkin)"/>
+              <path d="M238 194 C236 162 298 160 298 192 C286 176 254 176 238 194 Z" fill="#2A2438"/>
+              <circle cx="258" cy="198" r="3.2" fill="#1F1B2C"/><circle cx="278" cy="198" r="3.2" fill="#1F1B2C"/>
+              <ellipse cx="250" cy="205" rx="6" ry="3.5" fill="#F28574" opacity="0.55"/><ellipse cx="286" cy="205" rx="6" ry="3.5" fill="#F28574" opacity="0.55"/>
+              <path d="M262 208 Q268 214 274 208" fill="none" stroke="#8C4838" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+            <!-- Q-cute Mother (vermilion coral knitwear) -->
+            <g filter="url(#woolFuzz)">
+              <ellipse cx="378" cy="254" rx="34" ry="38" fill="#E6523B"/>
+              <ellipse cx="390" cy="244" rx="14" ry="20" fill="#FF927E" opacity="0.45"/>
+              <circle cx="376" cy="198" r="29" fill="url(#fgSkin)"/>
+              <path d="M346 202 C344 162 408 162 406 204 C402 184 352 182 346 202 Z" fill="#322638"/>
+              <circle cx="404" cy="180" r="11" fill="#322638"/>
+              <circle cx="366" cy="200" r="3.2" fill="#1F1B2C"/><circle cx="386" cy="200" r="3.2" fill="#1F1B2C"/>
+              <ellipse cx="358" cy="207" rx="6" ry="3.5" fill="#F28574" opacity="0.55"/><ellipse cx="394" cy="207" rx="6" ry="3.5" fill="#F28574" opacity="0.55"/>
+              <path d="M370 210 Q376 216 382 210" fill="none" stroke="#8C4838" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+            <!-- Q-cute Laughing Baby in center (saffron gold onesie) -->
+            <g filter="url(#woolFuzz)">
+              <ellipse cx="322" cy="266" rx="26" ry="26" fill="#EEA51F"/>
+              <circle cx="322" cy="226" r="24" fill="url(#fgSkin)"/>
+              <path d="M306 208 Q322 194 336 208" fill="none" stroke="#2D2336" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="314" cy="227" r="2.8" fill="#1F1B2C"/><circle cx="330" cy="227" r="2.8" fill="#1F1B2C"/>
+              <ellipse cx="307" cy="233" rx="5.5" ry="3.2" fill="#F28574" opacity="0.62"/><ellipse cx="337" cy="233" rx="5.5" ry="3.2" fill="#F28574" opacity="0.62"/>
+              <path d="M317 235 Q322 241 327 235" fill="none" stroke="#8C4838" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+            <!-- Foreground wool-felt boat hull -->
+            <path d="M126 276 L322 324 L518 276 L444 388 L200 388 Z" fill="url(#fgBoat)" filter="url(#woolFuzz)"/>
+            <path d="M322 324 L518 276 L444 388 L322 388 Z" fill="url(#fgBoatShade)" opacity="0.22" filter="url(#woolFuzz)"/>
+            <path d="M150 286 L322 328 L496 286" fill="none" stroke="#E6523B" stroke-width="3" stroke-dasharray="7 6" opacity="0.55" stroke-linecap="round"/>
+          </g>
+          <!-- Plush glowing stars & mineral sparkles -->
+          <g filter="url(#woolFuzz)">
+            <path d="M148 158 L156 178 L176 184 L156 190 L148 210 L140 190 L120 184 L140 178 Z" fill="#EEA51F"/>
+            <path d="M518 202 L524 216 L538 220 L524 224 L518 238 L512 224 L498 220 L512 216 Z" fill="#1B987B"/>
+            <circle cx="198" cy="128" r="10" fill="#E6523B" opacity="0.88"/>
+            <circle cx="468" cy="176" r="8" fill="#2A62B5" opacity="0.85"/>
+            <circle cx="242" cy="422" r="11" fill="#EEA51F" opacity="0.78"/>
+            <circle cx="428" cy="430" r="8" fill="#E6523B" opacity="0.76"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 02: PART 01 情绪幕布页 ==================== -->
+<section class="ppt-slide" data-theme="t-p1" data-chap="1">
+  <div class="slide-scroll">
+    <div class="curtain-grid">
+      <div class="curtain-copy stagger">
+        <div class="curtain-num">01</div>
+        <div class="slide-kicker sans">PART 01 · 宏观人口转折</div>
+        <h2 class="curtain-title">为什么要发育儿补贴？</h2>
+        <div class="curtain-bar"></div>
+        <p class="curtain-sub">二十五年间，人均 GDP 翻升逾十倍，出生人口却腰斩过半。当老龄化曲线与少儿曲线迎面相撞，育儿补贴由地方破冰上升为国家制度。</p>
+        <button type="button" class="btn-next-pill sans" data-go-next>进入第一章数据 ↓</button>
+      </div>
+
+      <div class="felt-stage stagger-2">
+        <svg class="felt-svg" viewBox="0 0 600 480" aria-label="高定羊毛毡风时间沙漏与纸飞机插画">
+          <defs>
+            <radialGradient id="c1Bg" cx="50%" cy="48%" r="52%"><stop offset="0%" stop-color="#3E82DF" stop-opacity="0.38"/><stop offset="58%" stop-color="#F7C254" stop-opacity="0.22"/><stop offset="100%" stop-color="#FBF8F3" stop-opacity="0"/></radialGradient>
+            <linearGradient id="c1Wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6B84C"/><stop offset="100%" stop-color="#C97C15"/></linearGradient>
+            <linearGradient id="c1Glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="100%" stop-color="#CFE4FA" stop-opacity="0.72"/></linearGradient>
+          </defs>
+          <circle cx="305" cy="240" r="220" fill="url(#c1Bg)"/>
+          <g filter="url(#woolSoftShadow)">
+            <!-- Wool-felt hourglass -->
+            <g filter="url(#woolFuzz)">
+              <rect x="206" y="76" width="188" height="24" rx="12" fill="url(#c1Wood)"/>
+              <rect x="206" y="380" width="188" height="24" rx="12" fill="url(#c1Wood)"/>
+              <rect x="224" y="96" width="10" height="288" rx="5" fill="#2A62B5"/>
+              <rect x="366" y="96" width="10" height="288" rx="5" fill="#2A62B5"/>
+              <path d="M244 100 H356 C356 176 312 214 300 240 C312 266 356 304 356 380 H244 C244 304 288 266 300 240 C288 214 244 176 244 100 Z" fill="url(#c1Glass)"/>
+              <!-- Top coral sand dwindling -->
+              <path d="M266 154 H334 C324 188 308 212 300 232 C292 212 276 188 266 154 Z" fill="#E6523B" opacity="0.88"/>
+              <!-- Bottom golden sand rising -->
+              <path d="M254 378 C264 328 288 312 300 304 C312 312 336 328 346 378 Z" fill="#EEA51F" opacity="0.92"/>
+              <line x1="300" y1="234" x2="300" y2="306" stroke="#F49A3A" stroke-width="4" stroke-dasharray="5 5" stroke-linecap="round"/>
+            </g>
+            <!-- Swooping wool-felt paper airplanes -->
+            <g filter="url(#woolFuzz)" transform="translate(86,118) rotate(-14)">
+              <path d="M0 32 L116 0 L48 56 Z" fill="#FFFFFF"/><path d="M48 56 L116 0 L68 70 Z" fill="#B5D3F5"/>
+            </g>
+            <g filter="url(#woolFuzz)" transform="translate(418,224) rotate(12)">
+              <path d="M0 24 L106 0 L42 46 Z" fill="#FDEAE6"/><path d="M42 46 L106 0 L58 60 Z" fill="#E6523B"/>
+            </g>
+            <!-- Floating wool stars & cloud puffs -->
+            <g filter="url(#woolFuzz)">
+              <circle cx="132" cy="316" r="24" fill="#FFFFFF"/><circle cx="162" cy="318" r="30" fill="#EDF4FD"/><circle cx="192" cy="324" r="20" fill="#FFFFFF"/>
+              <path d="M454 114 L462 132 L480 138 L462 144 L454 162 L446 144 L428 138 L446 132 Z" fill="#EEA51F"/>
+              <circle cx="152" cy="212" r="9" fill="#1B987B"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 03: 图1 双轴折线图 ==================== -->
+<section class="ppt-slide" data-theme="t-p1" data-chap="1">
+  <div class="slide-scroll">
+    <div class="ppt-stack">
+      <div class="top-copy stagger">
+        <div class="slide-kicker sans">PART 01 · 宏观背离</div>
+        <div class="prose-body compact">
+          <p>把时间轴拉长，出生人口的回落并非一条平滑的下行线。2000 年至 2015 年，出生人口大体在 1600 万上下波动；2016 年“全面二孩”政策短暂释放积压需求，冲高至 <span class="num">1786 万</span>，但仅仅一年后便重回下行通道。2018 年成为分水岭，此后出生人口连续多年快速回落，2022 年首次跌破千万，2023 年降至 902 万，2024 年龙年小幅反弹至 954 万，2025 年再度跌至 <span class="num">792 万</span>，创下新中国成立以来年度出生人口新低。</p>
+        </div>
+      </div>
+
+      <div class="chart-box stagger-2">
+        <div class="chart-title center sans">
+          <b>图1｜2000—2025 年中国人均 GDP 与出生人口走势</b>
+        </div>
+        <div id="c1"></div>
+        <div class="chart-src center sans">来源：国家统计局《中国统计年鉴》现价修订序列及历年《国民经济和社会发展统计公报》。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 04: 图2 老少交叉 ==================== -->
+<section class="ppt-slide" data-theme="t-p1" data-chap="1">
+  <div class="slide-scroll">
+    <div class="ppt-split r42-58">
+      <div class="stagger">
+        <div class="slide-kicker sans">PART 01 · 少子老龄化交叉</div>
+        <div class="prose-body">
+          <p>与出生人口下行并行的是老龄化的持续加深。65 岁及以上人口占总人口的比重，从 2000 年的 7.0% 升至 2025 年的 <span class="num">15.9%</span>，二十五年间翻了一倍有余。一端是每年新生儿数量的持续收缩，另一端是老年人口比例的稳步抬升，“少子老龄化”的双重压力在同一时间窗口内叠加出现。育儿补贴政策，正是在这一人口结构转折的背景下，从地方零星试验逐步上升为国家制度安排。</p>
+        </div>
+      </div>
+
+      <div class="chart-box stagger-2">
+        <div class="chart-title sans">
+          <b>图2｜2015—2025 年少儿与老年人口占比的历史性交叉</b>
+        </div>
+        <div id="c2"></div>
+        <div class="chart-src sans">来源：国家统计局历年《中国统计年鉴》及 2025 年统计公报。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 05: 图3 政策时间轴（宽幅视觉强化版） ==================== -->
+<section class="ppt-slide" data-theme="t-p1" data-chap="1">
+  <div class="slide-scroll">
+    <div class="ppt-stack">
+      <div class="top-copy stagger">
+        <div class="slide-kicker sans">PART 01 · 制度化路径</div>
+        <div class="prose-body">
+          <p>从政策演变的脉络看，这条路径清晰可辨。从一座城市到全国铺开，从二孩三孩扩展到一孩，从每月几百元到国家统一标准，补贴的覆盖面和力度都在沿着“地区→全国”“局部孩次→全孩次”的方向递进。</p>
+        </div>
+      </div>
+
+      <div class="chart-box stagger-2">
+        <div class="chart-title center sans" style="margin-bottom:16px">
+          <b>图3｜中国育儿补贴政策演进时间线（2021—2025）</b>
+        </div>
+
+        <div class="tl-stage sans">
+          <!-- TOP MILESTONE CARDS (Nodes 1, 3, 5) -->
+          <div class="tl-band top">
+            <div class="tl-card">
+              <div class="tl-head"><span class="tl-place">四川攀枝花</span><span class="tl-tag">全国首城 · 二孩及以上</span></div>
+              <p class="tl-desc">率先对二孩及以上家庭每月每孩发放 500 元，至孩子 3 周岁；只补多孩，金额按月给付。</p>
+            </div>
+            <div class="tl-card">
+              <div class="tl-head"><span class="tl-place">河南郑州</span><span class="tl-tag">首次覆盖一孩</span></div>
+              <p class="tl-desc">一孩 2000 元、二孩 5000 元、三孩 15000 元，一次性发放；补贴范围首次明确覆盖一孩，金额随孩次递增。</p>
+            </div>
+            <div class="tl-card">
+              <div class="tl-head"><span class="tl-place">内蒙古呼和浩特</span><span class="tl-tag">陡峭孩次梯度</span></div>
+              <p class="tl-desc">一孩 1 万元、二孩累计 5 万元、三孩及以上累计 10 万元；单地金额大幅拉高，孩次梯度更加陡峭。</p>
+            </div>
+          </div>
+
+          <!-- LUMINOUS HORIZONTAL CHRONOLOGICAL SPINE -->
+          <div class="tl-axis">
+            <div class="tl-node"><span class="tl-pill">2021-07</span></div>
+            <div class="tl-node"><span class="tl-pill">2023-01</span></div>
+            <div class="tl-node"><span class="tl-pill">2023-09</span></div>
+            <div class="tl-node nat"><span class="tl-pill">2024-10</span></div>
+            <div class="tl-node"><span class="tl-pill">2025-03</span></div>
+            <div class="tl-node nat final"><span class="tl-pill">2025-07</span></div>
+          </div>
+
+          <!-- BOTTOM MILESTONE CARDS (Nodes 2, 4, 6) -->
+          <div class="tl-band bot">
+            <div class="tl-card">
+              <div class="tl-head"><span class="tl-place">宁夏</span><span class="tl-tag">省级 · 二孩、三孩</span></div>
+              <p class="tl-desc">二孩一次性 2000 元、三孩一次性 4000 元，另每孩每月 200 元至 3 周岁；省级层面开始统一发力。</p>
+            </div>
+            <div class="tl-card nat">
+              <div class="tl-head"><span class="tl-place">国家层面</span><span class="tl-tag">制度化定调</span></div>
+              <p class="tl-desc">国务院办公厅印发生育支持政策体系文件，育儿补贴的制度化方向进一步明确。</p>
+            </div>
+            <div class="tl-card nat final">
+              <div class="tl-head"><span class="tl-place">国家统一制度</span><span class="tl-tag">全孩次普惠基础标准</span></div>
+              <p class="tl-desc">《育儿补贴制度实施方案》公布，自 2025-01-01 起，无论一孩、二孩、三孩，每孩每年 3600 元，至年满 3 周岁；正式转为全国统一安排。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-src center sans" style="margin-top:14px">来源：各地政府公开政策细则、国务院办公厅《育儿补贴制度实施方案》（2025 年 7 月）。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 06: PART 02 情绪幕布页 ==================== -->
+<section class="ppt-slide" data-theme="t-p2" data-chap="2">
+  <div class="slide-scroll">
+    <div class="curtain-grid">
+      <div class="curtain-copy stagger">
+        <div class="curtain-num coral">02</div>
+        <div class="slide-kicker sans">PART 02 · 现实约束拆解</div>
+        <h2 class="curtain-title">为什么生育率下降了呢？</h2>
+        <div class="curtain-bar"></div>
+        <p class="curtain-sub">从育龄人口基数收缩，到 58 万元的养育账本、25—29 岁的就业波动，再到托育信任卡点与女性 2106 小时的职业时间代价——生育决策背后，是一道多维平衡题。</p>
+        <button type="button" class="btn-next-pill sans" data-go-next>拆解第二章数据 ↓</button>
+      </div>
+
+      <div class="felt-stage stagger-2">
+        <svg class="felt-svg" viewBox="0 0 640 500" aria-label="高定羊毛毡风年轻父母童话翘翘板插画">
+          <defs>
+            <radialGradient id="c2Bg" cx="50%" cy="46%" r="54%"><stop offset="0%" stop-color="#F7C254" stop-opacity="0.44"/><stop offset="52%" stop-color="#F27C65" stop-opacity="0.22"/><stop offset="100%" stop-color="#FBF8F3" stop-opacity="0"/></radialGradient>
+            <linearGradient id="c2Plank" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F8C665"/><stop offset="50%" stop-color="#E59835"/><stop offset="100%" stop-color="#C9741A"/></linearGradient>
+            <radialGradient id="c2Cloud" cx="45%" cy="30%" r="68%"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="68%" stop-color="#F3ECE0"/><stop offset="100%" stop-color="#DFCEBA"/></radialGradient>
+            <radialGradient id="c2Skin" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="#FFF3E7"/><stop offset="68%" stop-color="#FACCAE"/><stop offset="100%" stop-color="#E2A07B"/></radialGradient>
+          </defs>
+          <circle cx="320" cy="248" r="236" fill="url(#c2Bg)"/>
+          <circle cx="152" cy="128" r="46" fill="#FBE18D" filter="url(#glowSoft)" opacity="0.58"/>
+          <g filter="url(#woolSoftShadow)">
+            <g filter="url(#woolFuzz)">
+              <!-- Fluffy cream wool-felt cloud bed under fulcrum -->
+              <path d="M136 436 C100 436 86 404 112 384 C122 350 170 342 204 362 C238 326 312 330 340 366 C378 334 450 342 470 378 C508 374 532 406 508 436 Z" fill="url(#c2Cloud)"/>
+              <!-- Stitched cobalt fulcrum triangle -->
+              <path d="M268 410 L320 320 L372 410 Z" fill="#2A62B5"/>
+              <path d="M320 320 L372 410 L320 410 Z" fill="#1B468A" opacity="0.48"/>
+              <path d="M282 400 L320 336 L358 400 Z" fill="none" stroke="#9EC2F4" stroke-width="2" stroke-dasharray="5 4" opacity="0.8"/>
+
+              <!-- Tilted fairytale wool-felt seesaw -->
+              <g transform="rotate(-6.5 320 324)">
+                <rect x="64" y="310" width="512" height="24" rx="12" fill="url(#c2Plank)"/>
+                <line x1="80" y1="322" x2="560" y2="322" stroke="#FFF6DF" stroke-width="2" stroke-dasharray="7 5" opacity="0.72"/>
+
+                <!-- Left side: plush stitched baby blocks, milk bottle & cozy cottage -->
+                <rect x="92" y="252" width="54" height="54" rx="11" fill="#E6523B"/>
+                <rect x="98" y="258" width="42" height="42" rx="7" fill="none" stroke="#FFD6CD" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <circle cx="119" cy="279" r="7" fill="#FFFDF8" opacity="0.85"/>
+
+                <rect x="150" y="264" width="44" height="42" rx="10" fill="#EEA51F"/>
+                <rect x="155" y="269" width="34" height="32" rx="6" fill="none" stroke="#FFF4D0" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+                <rect x="110" y="202" width="48" height="48" rx="10" fill="#1B987B"/>
+                <path d="M134 214 L138 223 L147 226 L138 229 L134 238 L130 229 L121 226 L130 223 Z" fill="#FFFDF5"/>
+
+                <!-- Cream felt milk bottle -->
+                <rect x="198" y="256" width="24" height="50" rx="8" fill="#FFFDF8"/>
+                <rect x="200" y="274" width="20" height="28" rx="5" fill="#FBE7C6"/>
+                <rect x="196" y="248" width="28" height="10" rx="4" fill="#4C88DF"/>
+                <ellipse cx="210" cy="244" rx="6" ry="7" fill="#F5BA54"/>
+
+                <!-- Miniature wool cottage -->
+                <rect x="228" y="256" width="60" height="52" rx="8" fill="#FFFBF2"/>
+                <path d="M218 260 L258 214 L298 260 Z" fill="#E6523B"/>
+                <path d="M228 256 L258 224 L288 256" fill="none" stroke="#FFD4CA" stroke-width="1.8" stroke-dasharray="5 4"/>
+                <rect x="249" y="280" width="18" height="28" rx="5" fill="#EEA51F"/>
+                <circle cx="258" cy="244" r="6" fill="#FEF5DF"/>
+
+                <!-- Right side: leather briefcase, golden alarm clock & desk calendar -->
+                <rect x="372" y="242" width="88" height="66" rx="14" fill="#2A62B5"/>
+                <rect x="380" y="250" width="72" height="50" rx="9" fill="none" stroke="#9EC2F4" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.82"/>
+                <path d="M400 242 V226 H432 V242" fill="none" stroke="#1B468A" stroke-width="6.5" stroke-linecap="round"/>
+                <rect x="408" y="266" width="16" height="14" rx="4" fill="#EEA51F"/>
+
+                <!-- Golden stitched alarm clock -->
+                <circle cx="496" cy="272" r="34" fill="#FFFDF7" stroke="#E6523B" stroke-width="8"/>
+                <circle cx="472" cy="242" r="10" fill="#EEA51F"/><circle cx="520" cy="242" r="10" fill="#EEA51F"/>
+                <path d="M496 254 V272 L511 280" fill="none" stroke="#1C488C" stroke-width="4.2" stroke-linecap="round"/>
+                <circle cx="496" cy="272" r="4" fill="#E6523B"/>
+
+                <!-- Mini calendar -->
+                <rect x="536" y="256" width="36" height="50" rx="7" fill="#FFFBF4"/>
+                <rect x="536" y="256" width="36" height="15" rx="5" fill="#1B987B"/>
+                <circle cx="546" cy="284" r="3" fill="#E6523B"/><circle cx="556" cy="284" r="3" fill="#2A62B5"/><circle cx="564" cy="284" r="3" fill="#EEA51F"/>
+                <circle cx="546" cy="295" r="3" fill="#2A62B5"/><circle cx="556" cy="295" r="3" fill="#E6523B"/>
+              </g>
+
+              <!-- Q-cute Working Mother (coral cardigan with embroidered collar) -->
+              <ellipse cx="304" cy="244" rx="28" ry="42" fill="#E6523B"/>
+              <path d="M294 212 V284 M314 212 V284" stroke="#FFD0C6" stroke-width="2" stroke-dasharray="4 3" opacity="0.8"/>
+              <ellipse cx="304" cy="248" rx="11" ry="28" fill="#FFFDF8" opacity="0.92"/>
+              <circle cx="304" cy="178" r="29" fill="url(#c2Skin)"/>
+              <path d="M275 182 C273 142 335 142 333 182 C325 162 283 162 275 182 Z" fill="#322436"/>
+              <circle cx="304" cy="138" r="13" fill="#322436"/>
+              <circle cx="304" cy="138" r="5" fill="#EEA51F"/>
+              <circle cx="294" cy="180" r="3.2" fill="#1F1B2C"/><circle cx="314" cy="180" r="3.2" fill="#1F1B2C"/>
+              <circle cx="295" cy="179" r="1.1" fill="#FFF"/><circle cx="315" cy="179" r="1.1" fill="#FFF"/>
+              <ellipse cx="286" cy="187" rx="6" ry="3.4" fill="#F28574" opacity="0.58"/><ellipse cx="322" cy="187" rx="6" ry="3.4" fill="#F28574" opacity="0.58"/>
+              <path d="M298 190 Q304 196 310 190" fill="none" stroke="#8C4838" stroke-width="2.2" stroke-linecap="round"/>
+
+              <!-- Q-cute Young Father beside her (cobalt knit sweater) -->
+              <ellipse cx="358" cy="246" rx="26" ry="40" fill="#2A62B5"/>
+              <path d="M336 226 Q358 238 380 226" fill="none" stroke="#F8CE6A" stroke-width="2.4" stroke-dasharray="4 3"/>
+              <circle cx="358" cy="184" r="27" fill="url(#c2Skin)"/>
+              <path d="M331 182 C329 148 387 148 385 182 C376 164 342 164 331 182 Z" fill="#2A2233"/>
+              <circle cx="349" cy="186" r="3" fill="#1F1B2C"/><circle cx="367" cy="186" r="3" fill="#1F1B2C"/>
+              <circle cx="350" cy="185" r="1" fill="#FFF"/><circle cx="368" cy="185" r="1" fill="#FFF"/>
+              <ellipse cx="342" cy="192" rx="5.5" ry="3" fill="#F28574" opacity="0.52"/><ellipse cx="374" cy="192" rx="5.5" ry="3" fill="#F28574" opacity="0.52"/>
+              <path d="M353 195 Q358 200 363 195" fill="none" stroke="#8C4838" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Floating stitched stars, felt yarn wisps & mineral sparkles -->
+              <path d="M164 114 L172 132 L190 138 L172 144 L164 162 L156 144 L138 138 L156 132 Z" fill="#EEA51F"/>
+              <path d="M484 126 L491 140 L506 145 L491 150 L484 164 L477 150 L462 145 L477 140 Z" fill="#1B987B"/>
+              <circle cx="222" cy="108" r="8" fill="#E6523B" opacity="0.86"/>
+              <circle cx="436" cy="112" r="7" fill="#2A62B5" opacity="0.82"/>
+              <path d="M118 168 Q144 152 172 170" fill="none" stroke="#F59B82" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+              <path d="M474 188 Q502 174 528 192" fill="none" stroke="#7BAEF0" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 07: 图4 育龄基数 & 总和生育率 ==================== -->
+<section class="ppt-slide" data-theme="t-p2" data-chap="2">
+  <div class="slide-scroll">
+    <div class="ppt-split r46-54">
+      <div class="stagger">
+        <div class="slide-kicker sans">PART 02 · 分母与比率同降</div>
+        <div class="prose-body compact">
+          <p>出生人口大体等于育龄女性数量乘以育龄女性生育率，这两个变量近年同时向下。</p>
+          <p>育龄女性的“池子”在持续收窄。15—49 岁育龄妇女规模在 2011 年达到 3.8 亿人的峰值后转入下行通道，到 2022 年降至 3.1 亿人，2011 年至 2022 年间年均减少 618.9 万人。更具解释力的是“主力育龄妇女”的变化：2013 年至 2024 年，20—34 岁生育旺盛期女性年均减少约 385 万人。基数在缩，分母本身就在变小。</p>
+          <p>与此同时，每个育龄女性“生多少”也在下降。总和生育率从 2010 年前后的 1.5 左右，降至 2020 年的 1.3，2025 年进一步滑向 <span class="num">1.0 附近</span>，不足 2.1 国际世代更替水平的一半。分孩次看，一孩生育率从 2010 年的 0.9 降至 2024 年的 0.6，意味着越来越多的年轻人连第一个孩子都没有进入生育决策的终点线。数量与比率同向下行，乘出来的结果自然是出生人口的加速收缩。</p>
+        </div>
+      </div>
+
+      <div class="chart-box stagger-2">
+        <div class="chart-title sans">
+          <b>图4｜2015—2025 年总和生育率与 2.1 世代更替水平对照</b>
+        </div>
+        <div id="c4"></div>
+        <div class="chart-src sans">来源：历年《中国人口和就业统计年鉴》（2015—2024）、第七次全国人口普查、《中国经济导报》/国研视点。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 08: 图5 高龄产妇斜率图 ==================== -->
+<section class="ppt-slide" data-theme="t-p2" data-chap="2">
+  <div class="slide-scroll">
+    <div class="ppt-split r58-42">
+      <div class="chart-box stagger">
+        <div class="chart-title sans">
+          <b>图5｜2016—2024 年 ≥35 岁高龄产妇占比跃升</b>
+        </div>
+        <div id="c5"></div>
+        <div class="chart-src sans">来源：国家产科专业医疗质量控制中心历年报告；一孩平均生育年龄据七普序列，2025 年女性首胎均龄 29.8 岁。</div>
+      </div>
+
+      <div class="stagger-2">
+        <div class="slide-kicker sans">PART 02 · 婚育窗口后移</div>
+        <div class="prose-body">
+          <p>婚育时间后移，进一步压缩了本已收窄的生育窗口。2000 年至 2020 年，中国女性一孩平均生育年龄从 24.33 岁推迟到 27.22 岁，育龄妇女平均生育年龄推迟至近 29 岁；国家产科质控监测的 35 岁及以上高龄产妇占比从 2016 年的 <span class="num">11.40%</span> 升至 2024 年的 <span class="num">17.26%</span>（30 岁以上生育占比亦明显攀升）。2025 年，全国女性平均初婚年龄已到 28.6 岁，男性 30.4 岁，北上广深等超大城市女性初婚年龄已超过 30 岁。婚育时间每往后挪一年，可生育的年限就短一截，而“什么时候生”的推迟，往往紧接着“还生不生”的追问。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 09: 图6 18年养育期年格矩阵 ==================== -->
+<section class="ppt-slide" data-theme="t-p2" data-chap="2">
+  <div class="slide-scroll">
+    <div class="ppt-stack">
+      <div class="top-copy stagger">
+        <div class="slide-kicker sans">PART 02 · 养育总账与收入比</div>
+        <div class="prose-body compact">
+          <p>比“什么时候生”更常被家庭反复掂量的，是“养得起养不起”。2016、2018、2020、2022、2024 五个等距年份的全国每孩月均分摊成本，从 1503.82 元升到 2543.84 元，年均增长约 6.79%。2024 年生育成本累计约 <span class="num">58.00 万元</span>，城镇 71.30 万元、乡村 39.20 万元，相当于人均 GDP 的 6.06 倍。按 2025 年全国居民人均可支配收入 43377 元计算，58 万元相当于 <span class="num">13.4 年</span>的累计可支配收入；按城镇 56502 元算，71.30 万元相当于 12.6 年；按农村 24456 元算，39.20 万元相当于 16.0 年。</p>
+        </div>
+      </div>
+
+      <div class="chart-box stagger-2">
+        <div class="chart-title center sans">
+          <b>图6｜一个孩子 = 13.4 年收入，农村负担逼近 18 年养育期</b>
+        </div>
+        <div id="c6"></div>
+        <div class="chart-src center sans">来源：分子据育娲《中国生育成本报告 2026》；分母据国家统计局 2025 年居民人均可支配收入。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 10: 图7 分龄账单堆叠面积图 ==================== -->
+<section class="ppt-slide" data-theme="t-p2" data-chap="2">
+  <div class="slide-scroll">
+    <div class="ppt-stack">
+      <div class="top-copy stagger">
+        <div class="slide-kicker sans">PART 02 · 分年龄段结构拆解</div>
+        <div class="prose-body compact">
+          <p>把 58 万拆开看，钱不是均匀花掉的。按月均支出看，0 岁是单月花费最高的阶段（<span class="num">3176.67 元/月</span>）；而按累计总额看，跨度长达九年的 6—14 岁义务教育阶段花费最集中——学费虽然是最低的，但围绕它的吃、住、穿、接送与课外支出居高不下，文教支出占比也从 0 岁的 1.56% 一路攀升至 15—17 岁的 <span class="num">34.89%</span>。这条曲线说明，压力不只是出现在产房和婴幼儿期，更在孩子上学之后以教育投入的形式持续加厚。</p>
+        </div>
+      </div>
+
+      <div class="felt-voice sans stagger" data-voice-group="bill"></div>
+
+      <div class="chart-box stagger-2">
+        <div class="chart-title center sans">
+          <b>图7｜一个孩子的账单：分年龄段月均成本与文教支出占比演变</b>
+        </div>
+        <div id="c7"></div>
+        <div class="chart-src center sans">来源：育娲《中国生育成本报告 2026》表 9（2024 年）；原表八大类合并为饮食、文教、居住、医疗及其他五类展示。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 11: 独立互动页《3600元年度花销尺》 ==================== -->
+<section class="ppt-slide" data-theme="t-p2" data-chap="3">
+  <div class="slide-scroll">
+    <div class="spend-slide stagger" id="inter-spend">
+      <div style="text-align:center"><div class="slide-kicker sans">INTERACTIVE · 3600 元年度花销尺</div></div>
+
+      <div class="ding-wrap sans">
+        <div class="ding-toast" id="dingToast"></div>
+      </div>
+
+      <h3 class="spend-headline">
+        请领取你所在地区<span class="inline-prov"><span class="prov-label" id="provMirror">全国平均</span><select id="provSel" aria-label="选择所在省份"></select></span>的育儿补贴，<br>你会怎么花这笔 3600 元？
+      </h3>
+
+      <div class="spend-slips sans" id="spendOpts">
+        <div class="sslip on" data-k="milk" role="button" tabindex="0">
+          <div class="sslip-idx"><span>01 / 口粮补给</span><span>300 元/罐</span></div>
+          <div class="sslip-title">买奶粉</div>
+          <div class="sslip-meta">按月均 4 罐测算覆盖月数</div>
+        </div>
+        <div class="sslip" data-k="diaper" role="button" tabindex="0">
+          <div class="sslip-idx"><span>02 / 日常刚需</span><span>150 元/包</span></div>
+          <div class="sslip-title">买纸尿裤</div>
+          <div class="sslip-meta">每包约 60 片测算全年用量</div>
+        </div>
+        <div class="sslip" data-k="care" role="button" tabindex="0">
+          <div class="sslip-idx"><span>03 / 照护服务</span><span>1978 元/月起</span></div>
+          <div class="sslip-title">买托育服务</div>
+          <div class="sslip-meta">全国均价 vs 一线城市对照</div>
+        </div>
+        <div class="sslip" data-k="save" role="button" tabindex="0">
+          <div class="sslip-idx"><span>04 / 资产沉淀</span><span>家庭储蓄</span></div>
+          <div class="sslip-title">存起来储蓄</div>
+          <div class="sslip-meta">查看储蓄选择与 CHFS 分化</div>
+        </div>
+      </div>
+
+      <div class="ruler-stage sans" id="spendRes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 12: 图8 25-29岁失业率 & 家庭结构 ==================== -->
+<section class="ppt-slide" data-theme="t-p2" data-chap="2">
+  <div class="slide-scroll">
+    <div class="ppt-split r46-54">
+      <div class="stagger">
+        <div class="slide-kicker sans">PART 02 · 就业预期与代际负担</div>
+        <div class="prose-body compact">
+          <p>即便当下账单算得过来，生育仍是一份长达十几二十年的长期承诺，就业预期与家庭结构的变化，正在进一步放大年轻一代的后顾之忧。2025 年全国城镇调查失业率均值 5.2%、12 月 5.1%，总量平稳；但把年龄拆开，不含在校生的 25—29 岁失业率，从 2023 年 12 月的 6.1% 一路抬到 2025 年 2 月的 <span class="num">7.3%</span>，2025 年全年在 6.7%—7.3% 之间波动，12 月为 6.9%；同期 16—24 岁在毕业季冲到 18.9%（2025 年 8 月），年底仍 16.5%；30—59 岁稳定在 3.9%—4.0%。这两年多来，30 岁以上群体几乎没有变化，25—29 岁却整体上移了约 0.8 个百分点——而 25—29 岁正是初婚初育最集中的年龄段。</p>
+          <p>此外，随着父母一辈年龄增长，计划生育出生的一代未来赡养的负担加重。2025 年老年抚养比 <span class="num">23.1%</span>，首次超过少儿抚养比 <span class="num">22.0%</span>，这是 1982 年有可比数据以来第一次“养老”的担子重于“养小”。而家庭户平均规模继续缩小到 2.52 人。而“家里能搭把手的人变少”不是这一两年才发生的：平均家庭户规模从 1964 年的 4.43 人到 2025 年 2.52 人，民政部在《求是》撰文指出，“家庭结构变化导致养老、育幼的代际支持减弱，传统依靠家庭预防抵御风险的方式受到挑战”。</p>
+        </div>
+      </div>
+
+      <div class="stagger-2">
+        <div class="chart-box">
+          <div class="chart-title sans">
+            <b>图8｜25—29 岁城镇调查失业率：两年上移 0.8 个百分点（2023.12—2025.12）</b>
+          </div>
+          <div id="c8"></div>
+          <div class="chart-src sans">来源：国家统计局分年龄组城镇调查失业率月度数据（2023.12—2025.12）。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 13: 图9 意愿与托育花瓣玫瑰图 ==================== -->
+<section class="ppt-slide" data-theme="t-p2" data-chap="2">
+  <div class="slide-scroll">
+    <div class="ppt-split r46-54">
+      <div class="stagger">
+        <div class="slide-kicker sans">PART 02 · 意愿退坡与托育卡点</div>
+        <div class="prose-body compact">
+          <p>这份压力并非估算出来的抽象数字，它对应着育龄女性在真实生育决策中的排序。原国家卫计委 2017 年全国生育状况抽样调查显示，育龄妇女不打算再生育的前三位原因分别是经济负担重（77.4%）、年龄太大（45.6%）、没人带孩子（33.2%）。国家卫健委历次调查则记录了意愿本身的退坡：育龄妇女平均打算生育子女数从 2017 年的 1.76 个，降至 2019 年的 1.73 个、2021 年的 1.64 个，其中“90 后”和“00 后”分别只有 <span class="num">1.54 个</span>和 <span class="num">1.48 个</span>。打算生的数量，已经低于更替水平，也低于实际生育水平所对应的意愿基础。</p>
+          <p>面对排在第三位的“没人带孩子”，如果家庭无暇照料，社会是否可以提供足够的托育设施？“十四五”以来托育供给扩张明显：全国托育机构从 2023 年末的 9.97 万家增至 2025 年末的 12.6 万家，托位从 477 万个增至 665.7 万个，每千人口 3 岁以下婴幼儿托位数从 3.38 个升至 4.73 个，超过“十四五”4.5 个目标；机构数两年增 26.4%，托位增 39.5%，2025 年新增普惠性托位 89 万个。超三成 3 岁以下婴幼儿家庭有送托需求，全国实际入托率却只有 <span class="num">7.86%</span>，供给已经不是卡点，卡在价格、距离、接送时间与质量信任。</p>
+        </div>
+        <div class="felt-voice v-emerald in-col sans" data-voice-group="care"></div>
+      </div>
+
+      <div class="chart-box stagger-2">
+        <div class="chart-title center sans">
+          <b>图9｜为什么建了托位仍用不满？家长未送托的真实顾虑</b>
+        </div>
+        <div style="text-align:center" class="sans">
+          <div class="seg-switch" id="careSwitch">
+            <button type="button" class="on" data-city="nb">宁波调研</button>
+            <button type="button" data-city="jx">嘉兴调研</button>
+          </div>
+        </div>
+        <div id="c9"></div>
+        <div class="chart-src center sans">来源：宁波市统计局托育专项调查、嘉兴市统计局与卫健委联合调研。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 14: 图10 女性时间与职业代价 ==================== -->
+<section class="ppt-slide" data-theme="t-p2" data-chap="2">
+  <div class="slide-scroll">
+    <div class="ppt-stack">
+      <div class="top-copy stagger">
+        <div class="slide-kicker sans">PART 02 · 生育的时间与职业代价</div>
+        <div class="prose-body compact">
+          <p>成本还不止于账面上的支出。《中国生育成本报告 2024 版》综合多项研究估算，每生一个孩子，女性工资率下降 12%—17%，而男性薪酬几乎没有相应变化；养育 0—4 岁孩子期间，女性有报酬工作时间累计减少约 <span class="num">2106 小时</span>。延长产假、设立育儿假改善了照料时间，但若休假与岗位成本主要由用人单位和女性个体承担，也可能在招聘与晋升中转化为隐性门槛——生育的代价，在相当程度上被写进了女性个人的职业轨迹里。</p>
+          <p>2026 年调查中，61.5% 的职场妈妈认为升职“几乎没可能”，15.3% 的女性晋升受婚育影响，男性为 2.7%。生育的黄金时期正好落在个人职业发展的关键几年，足以解释为什么很多人把“生”与“升”看成一道单选题。全国企业就业人员周平均工作时间 48.6 小时，若选择生育，回家之后女性日均无酬劳动 2023 年 3 小时 29 分，男性 1 小时 52 分。因此“个人时间和自由”也是年轻人选择暂缓生育的重要原因，他们将这部分的时间精力和金钱支出用于休闲放松。</p>
+        </div>
+      </div>
+
+      <div class="chart-box stagger-2">
+        <div class="chart-title center sans">
+          <b>图10｜生育的时间与职业代价：女性在孩子 0—4 岁累计减少 2106 小时工时</b>
+        </div>
+        <div id="c10"></div>
+        <div class="chart-src center sans">来源：育娲《中国生育成本报告 2026》、智联招聘 2026/2025 女性职场调查、第三次全国时间利用调查。</div>
+      </div>
+    </div>
+  </div>
+  <div class="felt-voice v-plum float-corner sans stagger-2" data-voice-group="work"></div>
+</section>
+
+<!-- ==================== SLIDE 15: 图11 年轻人最想要的支持排序 ==================== -->
+<section class="ppt-slide" data-theme="t-p2" data-chap="2">
+  <div class="slide-scroll">
+    <div class="ppt-split r46-54">
+      <div class="stagger">
+        <div class="slide-kicker sans">PART 02 · 观念变迁与政策诉求</div>
+        <div class="prose-body compact">
+          <p>更深层的变化发生在观念层面。随着受教育年限延长、社会保障体系逐步完善，传宗接代、“养儿防老”的传统动机在青年群体中趋于弱化，婚姻的情感支持与伴侣属性凸显，生育从家庭生活的默认安排，变成需要结合住房、职业、教育投入逐项评估的选项。2025 年 12 月中央经济工作会议提出“倡导积极婚育观，努力稳定新出生人口规模”，指向的正是这一组经济与社会因素交织的变化：基数在缩，意愿在退，成本在拦，而观念的重心已经从“要不要生”移到了“凭什么生”。</p>
+          <p>也正因约束来自四面八方，在年轻人的真实期待里，单纯发钱并不是唯一解。当问到最想要的支持中，排第一的是育儿时间 80.4%，职场环境优化 78.7%，完善社会保障 78.3%，<span class="num">经济补贴 72.3% 只排第四</span>，其后是教育公平 71.4%、住房政策 70.4%。也就是说在经济补贴之外，照护、职场、医疗与休假能否形成稳定预期，与育儿意愿强相关。3600 元的育儿补贴不是催生钱，是托底钱；而“托底”要托住的东西，远不止 3600 元。</p>
+        </div>
+      </div>
+
+      <div class="chart-box stagger-2">
+        <div class="chart-title sans">
+          <b>图11｜年轻人最想要的支持排序：时间、职场与保障均排在补贴之前</b>
+        </div>
+        <div id="c11"></div>
+        <div class="chart-src sans">来源：育娲《生育图鉴 2026》。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 16: 图12 民生声音高频词云（4146 条社区评论） ==================== -->
+<section class="ppt-slide" data-theme="t-p2" data-chap="2">
+  <div class="slide-scroll">
+    <div class="ppt-stack" style="gap:10px">
+      <div class="top-copy stagger">
+        <div class="slide-kicker sans">PART 02 · 民生声音与舆论切面</div>
+        <div class="prose-body compact">
+          <p>如果把镜头从问卷选项转向真实舆论场，这种“不止于钱”的复杂心态更加鲜明。在哔哩哔哩与豆瓣关于“为什么不生小孩”（2707 条）和“育儿补贴”（1439 条）的 <span class="num">4146 条</span>有效评论中，“<span class="num">丁克</span>”（230 次）与“<span class="num">育儿补贴</span>”（186 次）分列高频榜前两位，其后紧跟着“带娃养娃”“养老”“责任”“不结婚”“教育”“奶粉”与“没钱”。拆开看，一边是年轻人在“生育选择与自主观”（20.16%）和“责任情感”（15.61%）里的反复权衡，另一边则是面对补贴落地时对“奶粉”“涨价”“杯水车薪”与“社保”的现实盘算——那么，当同一笔 3600 元落进全国不同成本梯度的省市，它究竟能激起多大的水花？</p>
+        </div>
+      </div>
+
+      <div class="chart-box stagger-2">
+        <div class="chart-title center sans" style="margin-bottom:6px">
+          <b>图12｜4146 条社区评论里的民生声音：育儿观与育儿补贴高频词云</b>
+        </div>
+        <div class="wc-toolbar sans">
+          <div class="seg-switch" id="wcSwitch" style="margin-bottom:0">
+            <button type="button" class="on" data-mode="all">全部评论</button>
+            <button type="button" data-mode="nobaby">为什么不生小孩</button>
+            <button type="button" data-mode="subsidy">育儿补贴</button>
+          </div>
+          <div class="wc-legend" id="wcLegend" aria-label="按育儿观维度筛选词云"></div>
+        </div>
+        <div class="wc-stage" id="c-wc"></div>
+        <div class="wc-voice sans" id="wcVoice">
+          <span class="wc-voice-tag" style="background:#E6523B">民生原声</span>
+          <span class="wc-voice-text">“说到底，这不是补贴不想生的人的，而是缓解本来就想生娃家庭的经济负担。”</span>
+        </div>
+        <div class="chart-src center sans" style="margin-top:4px">来源：哔哩哔哩、豆瓣两平台“为什么不生小孩”与“育儿补贴”共 4146 条有效评论。悬停词语可查看频数与代表原声，点击维度标签可筛选高亮。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 17: PART 03 情绪幕布页 ==================== -->
+<section class="ppt-slide" data-theme="t-p3" data-chap="4">
+  <div class="slide-scroll">
+    <div class="curtain-grid">
+      <div class="curtain-copy stagger">
+        <div class="curtain-num emerald">03</div>
+        <div class="slide-kicker sans">PART 03 · 省际落差与天门样本</div>
+        <h2 class="curtain-title">育儿补贴的地区差异</h2>
+        <div class="curtain-bar"></div>
+        <p class="curtain-sub">同一笔 3600 元，从上海到西藏能撬动的减负分量相差近三倍；而把现金加码到十万元的城市，也未必是把曲线掰向上的那一个。</p>
+        <button type="button" class="btn-next-pill sans" data-go-next>走进第三章地图与样本 ↓</button>
+      </div>
+
+      <div class="felt-stage stagger-2">
+        <svg class="felt-svg" viewBox="0 0 640 500" aria-label="高定羊毛毡风童话城镇与小火车插画">
+          <defs>
+            <radialGradient id="c3Bg" cx="52%" cy="44%" r="54%"><stop offset="0%" stop-color="#35BD9A" stop-opacity="0.38"/><stop offset="54%" stop-color="#F8C85C" stop-opacity="0.25"/><stop offset="100%" stop-color="#FBF8F3" stop-opacity="0"/></radialGradient>
+            <linearGradient id="c3Hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#56D4B2"/><stop offset="100%" stop-color="#147D64"/></linearGradient>
+            <linearGradient id="c3Hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#84E0C5"/><stop offset="100%" stop-color="#279F82"/></linearGradient>
+            <radialGradient id="c3Sun" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFF9D6"/><stop offset="55%" stop-color="#F9C646"/><stop offset="100%" stop-color="#E87C3B"/></radialGradient>
+            <radialGradient id="c3Cloud" cx="44%" cy="30%" r="68%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="70%" stop-color="#F1F5FB"/><stop offset="100%" stop-color="#CEDDF2"/></radialGradient>
+          </defs>
+          <circle cx="324" cy="240" r="236" fill="url(#c3Bg)"/>
+          <circle cx="508" cy="108" r="52" fill="url(#c3Sun)" filter="url(#glowSoft)" opacity="0.86"/>
+          <g filter="url(#woolSoftShadow)">
+            <g filter="url(#woolFuzz)">
+              <!-- Fluffy cream wool clouds -->
+              <path d="M90 138 C66 138 56 114 74 98 C84 74 118 70 138 86 C160 66 202 72 214 100 C238 98 254 122 236 138 Z" fill="url(#c3Cloud)"/>
+              <path d="M404 166 C388 166 380 150 392 140 C398 124 422 122 436 132 C450 120 478 124 486 142 C502 142 510 158 498 166 Z" fill="url(#c3Cloud)" opacity="0.9"/>
+
+              <!-- Floating wool-felt island cloud belly -->
+              <path d="M94 422 Q320 478 548 422 Q510 456 320 462 Q134 456 94 422 Z" fill="#E8DCCB" opacity="0.88"/>
+              <!-- Layered stitched emerald felt hills -->
+              <path d="M56 376 Q216 218 400 322 T586 364 Q590 422 522 426 H118 Q54 422 56 376 Z" fill="url(#c3Hill2)"/>
+              <path d="M72 406 Q252 282 428 366 T576 406 Q576 438 528 438 H114 Q70 438 72 406 Z" fill="url(#c3Hill1)"/>
+              <path d="M98 416 Q260 318 424 388 T550 416" fill="none" stroke="#C8F5E6" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.72"/>
+
+              <!-- Left coral fairytale cottage with warm lit window & chimney -->
+              <rect x="188" y="210" width="14" height="32" rx="4" fill="#C9462F"/>
+              <circle cx="195" cy="196" r="8" fill="#FFFFFF" opacity="0.86"/><circle cx="204" cy="182" r="10" fill="#FFFFFF" opacity="0.68"/>
+              <rect x="126" y="256" width="88" height="78" rx="9" fill="#FFFDF7"/>
+              <path d="M110 264 L170 202 L230 264 Z" fill="#E6523B"/>
+              <path d="M122 258 L170 212 L218 258" fill="none" stroke="#FFD6CD" stroke-width="2" stroke-dasharray="5 4"/>
+              <rect x="158" y="294" width="24" height="40" rx="6" fill="#EEA51F"/>
+              <circle cx="170" cy="240" r="9" fill="#FFF3C4" stroke="#E6523B" stroke-width="2"/>
+
+              <!-- Center cobalt tall storybook home -->
+              <rect x="242" y="210" width="126" height="124" rx="11" fill="#FFFDF7"/>
+              <path d="M224 220 L305 144 L386 220 Z" fill="#2A62B5"/>
+              <path d="M238 214 L305 154 L372 214" fill="none" stroke="#A6C8F7" stroke-width="2.2" stroke-dasharray="5 4"/>
+              <path d="M286 334 V280 A19 19 0 0 1 324 280 V334 Z" fill="#E6523B"/>
+              <rect x="260" y="238" width="24" height="24" rx="5" fill="#FDE696" stroke="#2A62B5" stroke-width="2"/>
+              <rect x="326" y="238" width="24" height="24" rx="5" fill="#FDE696" stroke="#2A62B5" stroke-width="2"/>
+              <circle cx="305" cy="186" r="11" fill="#FFF4CC"/>
+
+              <!-- Right saffron cottage -->
+              <rect x="394" y="254" width="96" height="80" rx="9" fill="#FFFDF7"/>
+              <path d="M378 262 L442 200 L506 262 Z" fill="#EEA51F"/>
+              <path d="M390 256 L442 210 L494 256" fill="none" stroke="#FFF4D0" stroke-width="2" stroke-dasharray="5 4"/>
+              <rect x="430" y="292" width="24" height="42" rx="6" fill="#2A62B5"/>
+              <rect x="406" y="274" width="16" height="16" rx="4" fill="#FDE696"/>
+              <rect x="462" y="274" width="16" height="16" rx="4" fill="#FDE696"/>
+
+              <!-- Lush layered wool-felt trees -->
+              <circle cx="96" cy="296" r="30" fill="#1B987B"/><circle cx="86" cy="284" r="14" fill="#46CFA9" opacity="0.6"/><rect x="92" y="320" width="9" height="28" rx="4" fill="#8C593B"/>
+              <circle cx="526" cy="288" r="34" fill="#147D64"/><circle cx="516" cy="276" r="16" fill="#3CC29E" opacity="0.6"/><rect x="522" y="316" width="9" height="30" rx="4" fill="#8C593B"/>
+
+              <!-- Glowing miniature wool-felt train gliding across the valley -->
+              <rect x="192" y="362" width="60" height="32" rx="9" fill="#E6523B"/>
+              <rect x="200" y="348" width="14" height="16" rx="4" fill="#BE3924"/>
+              <rect x="218" y="370" width="24" height="13" rx="3" fill="#FFF3C4"/>
+              <rect x="260" y="366" width="52" height="28" rx="8" fill="#EEA51F"/>
+              <rect x="270" y="373" width="13" height="12" rx="3" fill="#FFF9E0"/><rect x="290" y="373" width="13" height="12" rx="3" fill="#FFF9E0"/>
+              <rect x="320" y="366" width="52" height="28" rx="8" fill="#2A62B5"/>
+              <rect x="330" y="373" width="13" height="12" rx="3" fill="#FFF9E0"/><rect x="350" y="373" width="13" height="12" rx="3" fill="#FFF9E0"/>
+              <circle cx="210" cy="398" r="7.5" fill="#1F2430"/><circle cx="238" cy="398" r="7.5" fill="#1F2430"/>
+              <circle cx="275" cy="398" r="6.5" fill="#1F2430"/><circle cx="297" cy="398" r="6.5" fill="#1F2430"/>
+              <circle cx="335" cy="398" r="6.5" fill="#1F2430"/><circle cx="357" cy="398" r="6.5" fill="#1F2430"/>
+              <circle cx="192" cy="336" r="10" fill="#FFFFFF" opacity="0.92"/><circle cx="176" cy="318" r="14" fill="#FFFFFF" opacity="0.76"/>
+
+              <!-- Tiny stitched stars floating above the town -->
+              <path d="M294 94 L299 108 L313 112 L299 116 L294 130 L289 116 L275 112 L289 108 Z" fill="#EEA51F"/>
+              <circle cx="364" cy="96" r="6" fill="#E6523B" opacity="0.85"/>
+              <circle cx="234" cy="144" r="5" fill="#2A62B5" opacity="0.8"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 18: 图13 真实中国国家地图（超大画幅居中 + 上方导语） ==================== -->
+<section class="ppt-slide" data-theme="t-p3" data-chap="4">
+  <div class="slide-scroll">
+    <div class="ppt-stack" style="gap:8px">
+      <div class="top-copy stagger">
+        <div class="slide-kicker sans">PART 03 · 省际覆盖率落差</div>
+        <div class="prose-body">
+          <p>同样是每年 3600 元（每月 300 元），落到不同省份的减负分量也完全不同：按各省每孩月均分摊成本测算，这笔钱在西藏可以覆盖 <span class="num">17.54%</span>，在上海却只能覆盖 <span class="num">6.31%</span>，省际相差 2.78 倍。</p>
+        </div>
+      </div>
+
+      <div class="chart-box stagger-2" style="padding:0">
+        <div class="chart-title center sans" style="margin-bottom:2px">
+          <b>图13｜同一笔 3600 元在 31 省的养育成本覆盖率</b>
+        </div>
+        <div class="map-hero-stage" id="c12"></div>
+        <div class="chart-src center sans" style="margin-top:2px">来源：基于育娲《中国生育成本报告 2026》表 10 自行计算；全国总量口径覆盖率 11.79%。地图边界据阿里云 DataV 标准省级边界绘制。</div>
+      </div>
+    </div>
+  </div>
+  <div class="felt-voice v-cobalt float-map sans stagger-2" data-voice-group="region"></div>
+</section>
+
+<!-- ==================== SLIDE 19: 图14 各地补贴孩次梯度 ==================== -->
+<section class="ppt-slide" data-theme="t-p3" data-chap="4">
+  <div class="slide-scroll">
+    <div class="ppt-split r42-58">
+      <div class="stagger">
+        <div class="slide-kicker sans">PART 03 · 地方加码分化</div>
+        <div class="prose-body compact">
+          <p>带着这一追问回到现实政策中：在全国各地已经先行的探索里，把现金补贴加码到几万甚至十几万元，到底能不能单独托住出生率？各地育儿补贴的金额，差别很大。国家统一标准是每孩每年 3600 元，但地方加码的幅度从几千元到十几万元不等。呼和浩特一孩一次性 1 万元，二孩累计 5 万元，三孩及以上累计 10 万元；郑州一孩 2000 元、二孩 5000 元、三孩 15000 元，一次性发放；宁夏二孩一次性 2000 元、三孩 4000 元，另加每月 200 元至 3 周岁；济南在国家基础上并轨实施，二孩、三孩每年 7200 元。湖北天门二孩一次性奖励加分娩补助 2300 元、每月 800 元育儿补贴发至 3 周岁，三孩 3300 元加每月 1000 元。</p>
+        </div>
+      </div>
+
+      <div class="chart-box stagger-2">
+        <div class="chart-title sans">
+          <b>图14｜各地育儿补贴的孩次梯度对比</b>
+        </div>
+        <div id="c13"></div>
+        <div class="chart-src sans">来源：各地公开政策细则。注：呼和浩特二孩发至 5 岁、三孩至 10 岁；郑州一次性发放；其余按月项折算至 3 周岁。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 20: 图15 天门逆势拐点 ==================== -->
+<section class="ppt-slide" data-theme="t-p3" data-chap="4">
+  <div class="slide-scroll">
+    <div class="ppt-split r42-58">
+      <div class="stagger">
+        <div class="slide-kicker sans">PART 03 · 湖北天门样本</div>
+        <div class="prose-body compact">
+          <p>单看天门的现金育儿补贴，并不在全国最高之列。但是天门的出生数据却是所有城市当中效果最好的。2024 年出生人口 7217 人，比 2023 年的 6168 人增加 1049 人（约 1050 人），同比增长 <span class="num">17%</span>，8 年来首次“由降转增”；2025 年全年出生人口达 <span class="num">7357 人</span>，同比再增 1.94%（其中上半年 3756 人、同比增 5.6%）。</p>
+          <p>17% 为什么这么让人惊叹？2024 年全国出生人口同比增幅是 5.8%，天门高出全国 11 个百分点以上；2025 年全国出生人口再度下降 16.98%，天门仍保持正增长。更早实施政策的攀枝花，2021 年至 2024 年出生人口始终在七八千人徘徊，没有出现明显增长；呼和浩特 2024 年只是“略有回升”，且学界普遍认为单一现金补贴对该市的生育拉动有限。在大多数城市出生数据仍在下行或低位徘徊的背景下，天门是少数几个把曲线掰向上的城市之一，因此不能把育儿补贴的现金支持当做提升出生率的“灵丹妙药”。</p>
+        </div>
+      </div>
+
+      <div class="chart-box stagger-2">
+        <div class="chart-title sans">
+          <b>图15｜天门市出生人口由降转增及与全国同比增速对照（2015—2025）</b>
+        </div>
+        <div id="c14"></div>
+        <div class="chart-src sans">来源：《天门统计年鉴》、天门卫健委与《湖北日报》、国家统计局公报。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 21: 图16 天门组合拳桑基图 ==================== -->
+<section class="ppt-slide" data-theme="t-p3" data-chap="4">
+  <div class="slide-scroll">
+    <div class="ppt-stack">
+      <div class="top-copy stagger">
+        <div class="slide-kicker sans">PART 03 · 政策“组合拳”拆解</div>
+        <div class="prose-body compact">
+          <p>把天门的政策拆开看，育儿补贴只是其中一层。二孩、三孩家庭除了每月 800 元或 1000 元的育儿补贴，还能拿到 6 万元或 12 万元的购房认购券，叠加职业购房补贴后，二孩家庭综合补贴最低 <span class="num">15.63 万元</span>，三孩最低 <span class="num">22.51 万元</span>。结婚登记同样发 6 万元购房券，可与生育购房补贴叠加，已有 450 多对夫妻受益。产假之外，对农村居民、民企职工、灵活就业人员按每月 600 元发放 7 个月或 8 个月的产假生活补助。托育端，30 所公办园开设托育班，提供 1200 多个托位，公办园保教费降幅达 50%。这套“组合拳”的逻辑不是单一现金激励，而是把住房、产假、托育、婚恋几个环节同时压成本。对天门这样房价每平方米只有四五千元的县级市，一张 6 万元的购房券所撬动的实际减负比例，远高于同样金额在一线城市的心理分量。</p>
+        </div>
+      </div>
+
+      <div class="chart-box stagger-2">
+        <div class="chart-title center sans">
+          <b>图16｜天门“组合拳”综合补贴资金流向</b>
+        </div>
+        <div style="text-align:center" class="sans">
+          <div class="seg-switch" id="sankeySwitch">
+            <button type="button" class="on" data-mode="two">二孩家庭</button>
+            <button type="button" data-mode="three">三孩家庭</button>
+          </div>
+        </div>
+        <div id="c15"></div>
+        <div class="chart-src center sans">来源：天门公开政策细则整理。非货币配套单列：公办园 30 所设托育班、1200+ 托位、保教费降幅 50%。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 22: 图17 分孩次增量与产业回流 ==================== -->
+<section class="ppt-slide" data-theme="t-p3" data-chap="4">
+  <div class="slide-scroll">
+    <div class="ppt-split r46-54">
+      <div class="stagger">
+        <div class="slide-kicker sans">PART 03 · 增量结构与回流底牌</div>
+        <div class="prose-body compact">
+          <p>增长的结构也能说明问题。2023 年天门新生儿中一孩 2937 人、二孩 2782 人、多孩 449 人；2024 年一孩 3564 人、二孩 3017 人、多孩 636 人。一孩增加 627 人，二孩增加 235 人，三孩及以上增加 187 人。增量的大头在一孩（占总增量的 <span class="num">59.8%</span>），且一孩（<span class="num">+21.35%</span>）与三孩及以上（<span class="num">+41.65%</span>）增速均高于整体 17.01% 的增幅；二孩同比增幅为 8.45%，虽低于整体但同样实现由降转增。这说明政策同时触达了两个群体：一部分原本在“生不生第一个”上犹豫的年轻家庭，和一部分已经有了一孩、在“要不要再生一个”上反复权衡的家庭。天门的摸底也印证了这一点。有继续生育意愿的家庭主要集中在 1975 年至 1990 年前后出生的人群，策略上“主要抓二孩、三孩”，但到 2025 年又专门出台“新七条意见”去激活“90 后”“00 后”的头胎意愿。</p>
+          <p>然而，天门的出生人口回升，至少还有另外一个重要原因。天门的主导产业是服装电商，吸纳约 16 万从业人员，其中大约 10 万人是近几年从广东、浙江等地回流的天门籍青壮年，绝大多数在 45 岁以下。天门同时推进“三个十万工程”，10 万农村人口进城、10 万学生进城、10 万产业工人进城，推动人口回流、产业回迁。产业回流带来的是育龄人口基数的回补，而育儿补贴和购房券的作用，是在这个回补的基础上把一部分生育意愿转化为实际生育行为。没有这 10 万人的回流，同样的补贴力度能否产生 17% 的增幅，是一个无法回避的反事实问题。</p>
+          <p>由此可以得出，生育支持体系是一套组合拳，包括婚恋、育儿补贴、医疗、教育、托育、假期支持、居住等多个方面，需要长期综合施策。</p>
+        </div>
+      </div>
+
+      <div class="stagger-2">
+        <div class="chart-box">
+          <div class="chart-title sans">
+            <b>图17｜天门分孩次出生人口变化与增量贡献</b>
+          </div>
+          <div id="c16"></div>
+          <div class="chart-src sans">来源：天门 2023—2024 年分孩次新生儿公开数据核算。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 23: PART 04 互动页《托住曲线》 ==================== -->
+<section class="ppt-slide dark-text" data-theme="t-p4" data-chap="5">
+  <div class="slide-scroll">
+    <div class="inter2-wrap sans stagger">
+      <div style="text-align:center"><div class="slide-kicker">PART 04 · 物理推演互动</div></div>
+      <h2>回到最初的问题：育儿补贴第一年，能托住下降的出生率吗？</h2>
+
+      <div class="inter2-hud">
+        <div class="hud-meter">
+          <span style="font-size:12.5px;color:#CFD6E4;font-weight:700">曲线托举指数</span>
+          <div class="hud-bar"><i id="liftBar"></i></div>
+          <span class="hud-pct" id="liftPct">0%</span>
+        </div>
+        <div class="hud-state" id="hudState">状态：惯性下探（0 / 5 支点）</div>
+      </div>
+
+      <div class="inter2-canvas" id="c-inter2">
+        <div class="coin-layer" id="starLayer"></div>
+      </div>
+
+      <div class="blocks" id="fulcrums">
+        <div class="blk" data-id="cash"><b>3600元现金补贴</b><span>基础托底 +14%</span></div>
+        <div class="blk" data-id="care"><b>普惠托育</b><span>照料补位 +22%</span></div>
+        <div class="blk" data-id="time"><b>育儿时间/假期</b><span>首要诉求 +24%</span></div>
+        <div class="blk" data-id="work"><b>职场反歧视</b><span>降低惩罚 +20%</span></div>
+        <div class="blk" data-id="house"><b>住房减负</b><span>天门支点 +20%</span></div>
+      </div>
+
+      <div class="inter2-msg" id="inter2Msg">当前未放入任何支点：2016—2025 年下滑曲线沿惯性继续下探（右侧虚线为概念示意，非官方预测）。试着先点击“3600 元现金补贴”，再逐一加入其余支点。</div>
+      <div class="inter2-ctrl">
+        <button type="button" id="btnAll">一键放齐五块积木</button>
+        <button type="button" id="btnReset">重置积木</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 24: 尾声大片 & 数据来源 ==================== -->
+<section class="ppt-slide dark-text" data-theme="t-p4" data-chap="5">
+  <div class="slide-scroll">
+    <div class="epilogue-layout">
+      <div class="epilogue-copy stagger">
+        <div class="slide-kicker sans">EPILOGUE · 第一年只是起点</div>
+        <p class="epilogue-prose">从已经公布的数据来看，答案或许是否定的——单靠每年 3600 元的现金补贴，既填不平 58 万元的养育账本，也无法瞬间扭转育龄人口基数收缩的长期趋势。但把视线拉长，2025 年国家统一制度的落地，真正的意义并不在于“一针见效”，而在于它迈出了制度托底的第一步。天门的经验已经证明，只有当真金白银的补贴，与可负担的托育、更友好的职场环境、更稳固的住房与就业预期形成合力，把年轻家庭从“不敢生”的顾虑中托出来，下降的曲线才有可能真正企稳。<span class="epilogue-hl">育儿补贴的第一年只是起点，决定未来出生率的，是补贴之外一整套生育支持体系能否接得住。</span></p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap" class="sans">
+          <button type="button" class="btn-ghost-light" id="btnOpenSrc">查看完整数据来源与口径说明</button>
+          <button type="button" class="btn-ghost-light" id="btnBackTop">↑ 回到封面</button>
+        </div>
+      </div>
+
+      <div class="epilogue-art felt-stage epilogue-blend stagger-2">
+        <img class="felt-png" src="assets/felt_epilogue.png" alt="高定羊毛毡星空暖灯与萌芽插画" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <svg class="felt-svg" style="display:none" viewBox="0 0 580 480" aria-label="高定羊毛毡风星空云端暖灯与嫩芽插画">
+          <defs>
+            <radialGradient id="epGlow" cx="50%" cy="46%" r="50%"><stop offset="0%" stop-color="#F9CE63" stop-opacity="0.48"/><stop offset="52%" stop-color="#2A62B5" stop-opacity="0.22"/><stop offset="100%" stop-color="#131C30" stop-opacity="0"/></radialGradient>
+            <radialGradient id="epLamp" cx="45%" cy="40%" r="60%"><stop offset="0%" stop-color="#FFFBE0"/><stop offset="55%" stop-color="#F8C652"/><stop offset="100%" stop-color="#E6643E"/></radialGradient>
+            <radialGradient id="epCloud" cx="44%" cy="30%" r="70%"><stop offset="0%" stop-color="#EBF2FD"/><stop offset="68%" stop-color="#9EB7DB"/><stop offset="100%" stop-color="#536E9C"/></radialGradient>
+          </defs>
+          <circle cx="290" cy="232" r="225" fill="url(#epGlow)"/>
+          <!-- Starry felt sparkles -->
+          <g filter="url(#woolFuzz)">
+            <path d="M124 114 L131 130 L147 136 L131 142 L124 158 L117 142 L101 136 L117 130 Z" fill="#F9CE63"/>
+            <path d="M448 134 L454 146 L466 151 L454 156 L448 168 L442 156 L430 151 L442 146 Z" fill="#7CE4C8"/>
+            <circle cx="176" cy="86" r="5" fill="#FFF2BE"/><circle cx="404" cy="96" r="6" fill="#FF9882"/>
+            <circle cx="472" cy="242" r="5" fill="#F9CE63"/><circle cx="104" cy="248" r="4.5" fill="#9DC4F6"/>
+          </g>
+          <!-- Glowing wool-felt crescent moon & warm sprout lantern on wool cloud -->
+          <g filter="url(#woolSoftShadow)">
+            <g filter="url(#woolFuzz)">
+              <path d="M128 364 C94 364 80 330 104 306 C116 268 164 256 198 278 C234 240 310 246 334 288 C374 274 422 296 426 334 C456 336 468 364 440 364 Z" fill="url(#epCloud)"/>
+              <!-- Warm glowing lantern dome -->
+              <circle cx="290" cy="224" r="68" fill="url(#epLamp)" filter="url(#glowSoft)" opacity="0.88"/>
+              <circle cx="290" cy="224" r="54" fill="#FFF7D8" opacity="0.82"/>
+              <!-- Emerald wool sprout growing inside the golden glow -->
+              <path d="M290 278 C290 246 288 228 290 206" fill="none" stroke="#1B987B" stroke-width="8" stroke-linecap="round"/>
+              <path d="M288 224 C258 214 248 188 270 184 C286 182 290 206 288 224 Z" fill="#2CC29E"/>
+              <path d="M292 218 C320 202 334 178 310 176 C294 176 290 202 292 218 Z" fill="#1B987B"/>
+              <!-- Tiny plush golden crescent above -->
+              <path d="M366 116 A26 26 0 1 0 398 152 A20 20 0 1 1 366 116 Z" fill="#F9CE63"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<!-- DATA SOURCES MODAL -->
+<div class="src-modal sans" id="srcModal" role="dialog" aria-modal="true" aria-label="数据来源与主要口径说明">
+  <div class="src-modal-card">
+    <h3><span>数据来源与主要口径说明</span><button type="button" class="src-close" id="btnCloseSrc">×</button></h3>
+    <ul>
+      <li><b>官方统计与发布：</b>国家统计局历年《国民经济和社会发展统计公报》《中国统计年鉴》《中国人口和就业统计年鉴》《2025 年全国 1% 人口抽样调查主要数据公报》、分年龄组城镇调查失业率月度数据、第三次全国时间利用调查公报；国务院办公厅《育儿补贴制度实施方案》（2025 年 7 月）；国家卫健委发布会与全国生育状况抽样调查；国家产科专业医疗质量控制中心（NCIS）；民政部公报；《天门统计年鉴》、天门卫健委及《湖北日报》；宁波、嘉兴统计部门托育专项调查。</li>
+      <li><b>机构与学术研究：</b>育娲人口智库《中国生育成本报告 2026》《生育图鉴 2026》；西南财经大学中国家庭金融调查（CHFS）；智联招聘《2026 职场妈妈调查》及《2025 中国女性职场现状调查》。</li>
+      <li><b>社区舆情文本数据：</b>自采并深度清洗自哔哩哔哩、豆瓣两平台“为什么不生小孩”与“育儿补贴”两大议题共 4146 条有效评论，归入 7 大育儿观维度进行词频与原声分析。</li>
+      <li><b>口径提示：</b>图 1 人均 GDP 为现价修订序列（2000 年 7942 元）；图 4 为年鉴未调抽样口径；图 5 为 NCIS ≥35 岁官方监测口径；图 6 分母为人均可支配收入；图 11 为 1164 份网络自愿样本；图 12 词云按单条评论去重计数（防止刷屏失真）并区分“喜欢小孩”与“不喜欢小孩”；图 13 地图采用阿里云 DataV 省级边界；图 16 资金流带统一按万元计宽，非货币托育配套单列。</li>
+    </ul>
+  </div>
+</div>
+
+<script src="assets/china_map_data.js"></script>
+<script>
+/* ===== SVG & Tooltip Utilities ===== */
+const NS = 'http://www.w3.org/2000/svg';
+const tip = document.getElementById('tip');
+const COL = {
+  coral:'#E6523B', coralD:'#BE3924', coralL:'#F9B8AC',
+  cobalt:'#2A62B5', cobaltD:'#1C488C', cobaltL:'#AECBF2',
+  saffron:'#EEA51F', saffronD:'#BC7B09', saffronL:'#FAD98C',
+  emerald:'#1B987B', emeraldD:'#11745D',
+  plum:'#7B68C4',
+  ink:'#171B24', ink2:'#3E4554', muted:'#78808F', grid:'rgba(23,27,36,0.08)'
+};
+function showTip(e, html) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const tw = tip.offsetWidth || 280, th = tip.offsetHeight || 110;
+  tip.style.left = Math.max(8, Math.min(e.clientX + 14, window.innerWidth - tw - 12)) + 'px';
+  tip.style.top = Math.max(8, Math.min(e.clientY + 14, window.innerHeight - th - 12)) + 'px';
+}
+function hideTip() { tip.style.opacity = 0; }
+function bindTip() {
+  document.querySelectorAll('.tgt').forEach(n => {
+    n.onmousemove = e => showTip(e, n.dataset.tip || '');
+    n.onmouseleave = hideTip;
+  });
+}
+function svg(w, h) {
+  const s = document.createElementNS(NS, 'svg');
+  s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  return s;
+}
+function el(tag, attrs, p) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (p) p.appendChild(n);
+  return n;
+}
+function txt(x, y, s, opt = {}, p) {
+  const t = el('text', Object.assign({
+    x, y, fill: opt.fill || COL.ink2,
+    'font-size': opt.size || 12,
+    'font-family': opt.hand ? 'Kaiti SC,STKaiti,KaiTi,Georgia,serif' : 'PingFang SC,Microsoft YaHei,sans-serif',
+    'text-anchor': opt.anchor || 'start',
+    'font-weight': opt.weight || 400
+  }, opt.attrs || {}), p);
+  t.textContent = s;
+  return t;
+}
+
+/* ===== TRUE FULL-SCREEN 24-SLIDE PPT ENGINE ===== */
+const slides = Array.from(document.querySelectorAll('.ppt-slide'));
+const totalSlides = slides.length;
+const track = document.getElementById('deckTrack');
+const mineralBg = document.getElementById('mineralBg');
+const topProg = document.getElementById('topProg');
+const chapBtns = Array.from(document.querySelectorAll('#chapterNav button'));
+const dotsWrap = document.getElementById('slideDots');
+
+let curSlide = 0;
+let wheelLock = false;
+let wheelAccum = 0;
+let wheelTimer = null;
+
+slides.forEach((_, idx) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.title = `第 ${idx + 1} / ${totalSlides} 页`;
+  if (idx === 0) b.className = 'on';
+  b.addEventListener('click', () => goTo(idx));
+  dotsWrap.appendChild(b);
+});
+const dotBtns = Array.from(dotsWrap.querySelectorAll('button'));
+
+function goTo(idx) {
+  const next = Math.max(0, Math.min(totalSlides - 1, idx));
+  curSlide = next;
+  track.style.transform = `translate3d(0, -${curSlide * 100}vh, 0)`;
+
+  slides.forEach((sl, i) => sl.classList.toggle('active', i === curSlide));
+  dotBtns.forEach((d, i) => d.classList.toggle('on', i === curSlide));
+
+  const sl = slides[curSlide];
+  const theme = sl.dataset.theme || 't-cover';
+  mineralBg.className = theme;
+  document.body.classList.toggle('dark-slide', theme === 't-p4');
+
+  const chapIdx = Number(sl.dataset.chap || 0);
+  chapBtns.forEach((b, i) => b.classList.toggle('on', i === chapIdx));
+
+  topProg.style.width = ((curSlide / Math.max(1, totalSlides - 1)) * 100).toFixed(2) + '%';
+  hideTip();
+}
+
+/* ===== SCHEME C: WOOL-FELT SPEECH-CLOUD VOICE BUBBLES (DEFAULT EXPANDED + MULTI-QUOTE SWITCH) ===== */
+(function () {
+  const GROUPS = {
+    bill: {
+      col: '#E6523B', mini: '民生原声 · 奶粉与账单',
+      items: [
+        {tag:'民生原声 · 奶粉涨价', src:'哔哩哔哩 / 豆瓣「育儿补贴」真实评论', q:'“才发布三岁以下有补贴，立马奶粉尿不湿涨价……小孩子一罐奶粉两三百，通常一星期不到就喝完了。”'},
+        {tag:'民生原声 · 涨价传导', src:'哔哩哔哩 / 豆瓣「育儿补贴」真实评论', q:'“商家通过调价，将补贴补给了商家自己而非消费者。”'},
+        {tag:'民生原声 · 杯水车薪', src:'哔哩哔哩 / 豆瓣「育儿补贴」真实评论', q:'“育儿补贴就那一点钱够干啥啊？为了一碟醋包饺子划算吗？” / “聊胜于无，有总比没有好，这是个好的开始。”'}
+      ]
+    },
+    care: {
+      col: '#1B987B', mini: '民生原声 · 托育与带娃',
+      items: [
+        {tag:'民生原声 · 带娃精力', src:'哔哩哔哩 / 豆瓣「为什么不生小孩」真实评论', q:'“不光是花钱！还要花费时间、精力！一天 24 小时完全不够。”'},
+        {tag:'民生原声 · 照护压力', src:'哔哩哔哩 / 豆瓣真实评论 · 命中“二胎三胎”', q:'“现在的人，一个孩子都需要专人照顾，2 个孩子根本照顾不过来。”'},
+        {tag:'民生原声 · 养育责任', src:'哔哩哔哩 / 豆瓣「为什么不生小孩」真实评论', q:'“觉得自己不能对小孩子负责就不可以生，生下来不能给它健康正常的三观教育就是非常不负责任的做法。”'}
+      ]
+    },
+    work: {
+      col: '#7B68C4', mini: '民生原声 · 职场与假期',
+      items: [
+        {tag:'民生原声 · 产假与育儿假', src:'哔哩哔哩 / 豆瓣真实评论 · 命中“产假育儿假”', q:'“产假先男女都休一样的再说，育儿假出台这么多年了身边没一个人休过。”'},
+        {tag:'民生原声 · 生育损伤', src:'哔哩哔哩 / 豆瓣「为什么不生小孩」真实评论', q:'“像是妊娠纹、腰疼、漏尿、子宫脱垂之类的生育损伤……希望这些事实能够被看到。”'},
+        {tag:'民生原声 · 时间与自由', src:'哔哩哔哩 / 豆瓣「为什么不生小孩」真实评论', q:'“我的生命与自由、时间与精力只属于我自己。”'}
+      ]
+    },
+    region: {
+      col: '#2A62B5', mini: '民生原声 · 成本与养老',
+      items: [
+        {tag:'民生原声 · 综合减负', src:'哔哩哔哩 / 豆瓣「育儿补贴」真实评论', q:'“真正能解决问题的不是发钱，是减轻所有人医疗、教育成本，落实八小时工作制。”'},
+        {tag:'民生原声 · 养老观念', src:'哔哩哔哩 / 豆瓣「为什么不生小孩」真实评论', q:'“有孩子了也不一定靠得住，没孩子就提前攒钱规划养老。”'},
+        {tag:'民生原声 · 社保门槛', src:'哔哩哔哩 / 豆瓣「育儿补贴」真实评论', q:'“没交社保的话，只有 3600 那个能领，其他都领不了。”'}
+      ]
+    }
+  };
+
+  function cloudIconSvg(col) {
+    return `<svg viewBox="0 0 56 44" width="46" height="36" aria-hidden="true">
+      <path d="M14 35 C7 35 3 30 5 24 C6 19 10 17 15 17 C17 10 24 6 32 8 C37 3 45 5 47 12 C52 13 54 19 52 25 C51 31 46 35 39 35 Z" fill="${col}" opacity="0.16"/>
+      <path d="M14 35 C7 35 3 30 5 24 C6 19 10 17 15 17 C17 10 24 6 32 8 C37 3 45 5 47 12 C52 13 54 19 52 25 C51 31 46 35 39 35 Z" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+      <circle cx="21" cy="22" r="2.6" fill="${col}"/><circle cx="29" cy="22" r="2.6" fill="${col}"/><circle cx="37" cy="22" r="2.6" fill="${col}"/>
+      <circle cx="11" cy="39.5" r="2.4" fill="${col}" opacity="0.72"/><circle cx="6.5" cy="42" r="1.4" fill="${col}" opacity="0.52"/>
+    </svg>`;
+  }
+
+  document.querySelectorAll('.felt-voice[data-voice-group]').forEach(host => {
+    const key = host.dataset.voiceGroup;
+    const cfg = GROUPS[key];
+    if (!cfg) return;
+    let idx = 0;
+    const isFloat = host.classList.contains('float-map') || host.classList.contains('float-corner');
+
+    function buildMarkup() {
+      const it = cfg.items[idx];
+      if (isFloat) {
+        host.innerHTML = `
+          <div class="felt-voice-body">
+            <div class="felt-voice-top">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="felt-voice-icon">${cloudIconSvg(cfg.col)}</div>
+                <div>
+                  <div class="felt-voice-tag">${it.tag}</div>
+                  <div class="felt-voice-src" style="margin-top:3px">${it.src}</div>
+                </div>
+              </div>
+            </div>
+            <p class="felt-voice-quote">${it.q}</p>
+            <div class="felt-voice-acts">
+              <button type="button" class="fv-btn">换一句 ↻ ${idx + 1}/${cfg.items.length}</button>
+              <button type="button" class="fv-fold">收起</button>
+            </div>
+          </div>
+          <button type="button" class="felt-voice-mini">☁ 展开${cfg.mini}</button>`;
+      } else {
+        host.innerHTML = `
+          <div class="felt-voice-body">
+            <div class="felt-voice-icon">${cloudIconSvg(cfg.col)}</div>
+            <div class="felt-voice-main">
+              <div class="felt-voice-head">
+                <span class="felt-voice-tag">${it.tag}</span>
+                <span class="felt-voice-src">${it.src}</span>
+              </div>
+              <p class="felt-voice-quote">${it.q}</p>
+            </div>
+            <div class="felt-voice-acts">
+              <button type="button" class="fv-btn">换一句 ↻ ${idx + 1}/${cfg.items.length}</button>
+              <button type="button" class="fv-fold">收起</button>
+            </div>
+          </div>
+          <button type="button" class="felt-voice-mini">☁ 展开${cfg.mini}</button>`;
+      }
+
+      const nextBtn = host.querySelector('.fv-btn');
+      const foldBtn = host.querySelector('.fv-fold');
+      const miniBtn = host.querySelector('.felt-voice-mini');
+      const qEl = host.querySelector('.felt-voice-quote');
+      nextBtn.addEventListener('click', () => {
+        qEl.classList.add('fading');
+        setTimeout(() => { idx = (idx + 1) % cfg.items.length; buildMarkup(); }, 140);
+      });
+      foldBtn.addEventListener('click', () => host.classList.add('folded'));
+      miniBtn.addEventListener('click', () => host.classList.remove('folded'));
+    }
+    buildMarkup();
+  });
+})();
+
+chapBtns.forEach(b => b.addEventListener('click', () => goTo(Number(b.dataset.jump))));
+document.querySelectorAll('[data-go-next]').forEach(b => b.addEventListener('click', () => goTo(curSlide + 1)));
+document.getElementById('btnBackTop').addEventListener('click', () => goTo(0));
+
+/* Smart Wheel Flip (respects modal & tiny-screen inner scroll, debounces trackpad momentum!) */
+window.addEventListener('wheel', e => {
+  if (document.getElementById('srcModal').classList.contains('open')) return;
+  const scroller = slides[curSlide].querySelector('.slide-scroll');
+  if (scroller && scroller.scrollHeight > scroller.clientHeight + 6) {
+    const atTop = scroller.scrollTop <= 2;
+    const atBot = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
+    if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBot)) return;
+  }
+  e.preventDefault();
+  if (wheelLock) return;
+  wheelAccum += e.deltaY;
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => { wheelAccum = 0; }, 140);
+  if (Math.abs(wheelAccum) >= 28) {
+    const dir = wheelAccum > 0 ? 1 : -1;
+    wheelAccum = 0;
+    wheelLock = true;
+    goTo(curSlide + dir);
+    setTimeout(() => { wheelLock = false; }, 680);
+  }
+}, {passive: false});
+
+/* Keyboard PPT Navigation */
+window.addEventListener('keydown', e => {
+  if (['SELECT','INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (document.getElementById('srcModal').classList.contains('open')) {
+    if (e.key === 'Escape') document.getElementById('srcModal').classList.remove('open');
+    return;
+  }
+  if (['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); goTo(curSlide + 1); }
+  if (['ArrowUp','ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); goTo(curSlide - 1); }
+  if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+  if (e.key === 'End') { e.preventDefault(); goTo(totalSlides - 1); }
+});
+
+/* Touch Swipe PPT Navigation */
+let touchY0 = null;
+window.addEventListener('touchstart', e => { touchY0 = e.touches[0].clientY; }, {passive: true});
+window.addEventListener('touchend', e => {
+  if (touchY0 === null) return;
+  const dy = touchY0 - e.changedTouches[0].clientY;
+  touchY0 = null;
+  if (Math.abs(dy) > 48) goTo(curSlide + (dy > 0 ? 1 : -1));
+}, {passive: true});
+
+/* Sources Modal */
+const srcModal = document.getElementById('srcModal');
+document.getElementById('btnOpenSrc').addEventListener('click', () => srcModal.classList.add('open'));
+document.getElementById('btnCloseSrc').addEventListener('click', () => srcModal.classList.remove('open'));
+srcModal.addEventListener('click', e => { if (e.target === srcModal) srcModal.classList.remove('open'); });
+
+/* ===== 31 PROVINCES DATA ===== */
+const PROV31 = [
+  ['全国平均', 2543.84, 11.79],
+  ['上海', 4751.34, 6.31], ['北京', 4483.36, 6.69], ['浙江', 4065.08, 7.38],
+  ['江苏', 3365.65, 8.91], ['广东', 3227.94, 9.29], ['天津', 3226.68, 9.30],
+  ['福建', 3052.93, 9.83], ['内蒙古', 2533.56, 11.84], ['湖北', 2513.29, 11.94],
+  ['重庆', 2473.90, 12.13], ['湖南', 2411.63, 12.44], ['辽宁', 2339.80, 12.82],
+  ['海南', 2334.85, 12.85], ['山东', 2311.15, 12.98], ['安徽', 2252.66, 13.32],
+  ['四川', 2242.02, 13.38], ['江西', 2228.33, 13.46], ['河北', 2185.70, 13.73],
+  ['黑龙江', 2114.86, 14.19], ['陕西', 2091.97, 14.34], ['吉林', 2083.41, 14.40],
+  ['宁夏', 2060.61, 14.56], ['云南', 2007.89, 14.94], ['河南', 1978.69, 15.16],
+  ['新疆', 1925.34, 15.58], ['青海', 1910.92, 15.70], ['广西', 1906.05, 15.74],
+  ['山西', 1900.65, 15.78], ['贵州', 1880.91, 15.95], ['甘肃', 1787.00, 16.79],
+  ['西藏', 1710.76, 17.54]
+];
+
+/* ===== 图1：2000-2025 双轴折线图 ===== */
+(function () {
+  const yrs = Array.from({length: 26}, (_, i) => 2000 + i);
+  const gdp = [7942,8717,9506,10666,12487,14368,16738,20505,24121,26222,30876,36403,40007,43852,47203,50251,53935,59660,64644,70892,72447,80976,85698,89358,95749,99665];
+  const brt = [1771.49,1702,1647,1599,1593,1617,1584,1594,1608,1591,1592,1604,1635,1640,1687,1655,1786,1723,1523,1465,1200,1062,956,902,954,792];
+  const w = 1040, h = 335, pad = {l: 54, r: 60, t: 36, b: 44};
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b, s = svg(w, h);
+  const xAt = i => pad.l + (i / 25) * iw;
+  const yL = v => pad.t + ih - (v / 110000) * ih;
+  const yR = v => pad.t + ih - ((v - 600) / 1350) * ih;
+
+  [0, 25000, 50000, 75000, 100000].forEach(v => {
+    el('line', {x1: pad.l, y1: yL(v), x2: pad.l + iw, y2: yL(v), stroke: COL.grid}, s);
+    txt(pad.l - 8, yL(v) + 4, v === 0 ? '0' : (v / 10000) + '万', {anchor: 'end', size: 11.5, fill: COL.cobaltD}, s);
+  });
+  [600, 1000, 1400, 1800].forEach(v => txt(pad.l + iw + 8, yR(v) + 4, v + '万', {size: 11.5, fill: COL.coralD}, s));
+  txt(pad.l, pad.t - 14, '人均 GDP（元）', {size: 12.5, weight: 700, fill: COL.cobaltD}, s);
+  txt(pad.l + iw, pad.t - 14, '全年出生人口（万人）', {anchor: 'end', size: 12.5, weight: 700, fill: COL.coralD}, s);
+
+  el('path', {d: `M ${xAt(0)},${yL(0)} ` + gdp.map((v, i) => `L ${xAt(i)},${yL(v)}`).join(' ') + ` L ${xAt(25)},${yL(0)} Z`, fill: 'url(#gCobaltArea)'}, s);
+  el('path', {d: `M ${xAt(0)},${pad.t + ih} ` + brt.map((v, i) => `L ${xAt(i)},${yR(v)}`).join(' ') + ` L ${xAt(25)},${pad.t + ih} Z`, fill: 'url(#gCoralArea)', opacity: 0.55}, s);
+  el('polyline', {class: 'anim-line', points: gdp.map((v, i) => `${xAt(i)},${yL(v)}`).join(' '), fill: 'none', stroke: COL.cobalt, 'stroke-width': 3.5, 'stroke-linecap': 'round'}, s);
+  el('polyline', {class: 'anim-line', points: brt.map((v, i) => `${xAt(i)},${yR(v)}`).join(' '), fill: 'none', stroke: COL.coral, 'stroke-width': 3.7, 'stroke-linecap': 'round'}, s);
+  el('circle', {cx: xAt(25), cy: yR(792), r: 11, fill: 'rgba(230,82,59,0.20)'}, s);
+
+  txt(xAt(0) + 6, yL(gdp[0]) - 8, '7,942元', {size: 11.5, weight: 700, fill: COL.cobaltD}, s);
+  txt(xAt(25) - 4, yL(gdp[25]) - 10, '99,665元', {anchor: 'end', size: 12.5, weight: 800, fill: COL.cobaltD}, s);
+  txt(xAt(0) + 6, yR(brt[0]) - 10, '1771.5万', {size: 11.5, weight: 700, fill: COL.coralD}, s);
+  [{i:16,lbl:'全面二孩 1786万',dy:-12},{i:18,lbl:'2018分水岭',dy:-12},{i:24,lbl:'龙年 954万',dy:-11},{i:25,lbl:'新低 792万',dy:18}].forEach(n => {
+    txt(xAt(n.i), yR(brt[n.i]) + n.dy, n.lbl, {anchor: n.i === 25 ? 'end' : 'middle', size: 12, weight: 700, fill: COL.coralD}, s);
+  });
+
+  yrs.forEach((yr, i) => {
+    const diff = i === 0 ? '基准年' : ((brt[i] - brt[i - 1] >= 0 ? '+' : '') + (brt[i] - brt[i - 1]).toFixed(1) + '万');
+    const tp = `<b>${yr}年</b><br>人均GDP：${gdp[i].toLocaleString()} 元<br>出生人口：${brt[i]} 万人（${diff}）`;
+    const g1 = el('g', {class: 'tgt', 'data-tip': tp}, s);
+    el('circle', {cx: xAt(i), cy: yL(gdp[i]), r: (i === 0 || i === 25) ? 4.8 : 2.8, fill: COL.cobalt, stroke: '#fff', 'stroke-width': 1.1}, g1);
+    const g2 = el('g', {class: 'tgt', 'data-tip': tp}, s);
+    el('circle', {cx: xAt(i), cy: yR(brt[i]), r: (i === 0 || i === 16 || i === 18 || i === 24 || i === 25) ? 5 : 3, fill: COL.coral, stroke: '#fff', 'stroke-width': 1.2}, g2);
+    if (yr % 5 === 0 || yr === 2016 || yr === 2024) txt(xAt(i), pad.t + ih + 20, yr, {anchor: 'middle', size: 11.5}, s);
+  });
+  el('line', {x1: pad.l, y1: h - 9, x2: pad.l + 24, y2: h - 9, stroke: COL.cobalt, 'stroke-width': 3}, s);
+  txt(pad.l + 30, h - 5, '人均 GDP', {size: 11.5}, s);
+  el('line', {x1: pad.l + 116, y1: h - 9, x2: pad.l + 140, y2: h - 9, stroke: COL.coral, 'stroke-width': 3}, s);
+  txt(pad.l + 146, h - 5, '全年出生人口', {size: 11.5}, s);
+  document.getElementById('c1').appendChild(s);
+})();
+
+/* ===== 图2：少儿 vs 老年占比交叉 ===== */
+(function () {
+  const yrs = [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+  const kid = [16.5,16.7,16.8,16.9,16.8,17.9,17.5,16.9,16.4,15.81,15.1];
+  const old = [10.5,10.8,11.4,11.9,12.6,13.5,14.2,14.9,15.4,15.6,15.9];
+  const w = 680, h = 330, pad = {l: 46, r: 114, t: 32, b: 36};
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b, s = svg(w, h);
+  const xAt = i => pad.l + (i / 10) * iw, yAt = v => pad.t + ih - ((v - 9.5) / 9.5) * ih;
+
+  [10, 12, 14, 16, 18].forEach(v => {
+    el('line', {x1: pad.l, y1: yAt(v), x2: pad.l + iw, y2: yAt(v), stroke: COL.grid}, s);
+    txt(pad.l - 8, yAt(v) + 4, v + '%', {anchor: 'end', size: 12, fill: COL.muted}, s);
+  });
+  el('line', {x1: xAt(5), y1: pad.t, x2: xAt(5), y2: pad.t + ih, stroke: 'rgba(23,27,36,0.16)', 'stroke-dasharray': '4 3'}, s);
+  txt(xAt(5), pad.t - 9, '2020 七普修正', {anchor: 'middle', size: 11.5, fill: COL.muted}, s);
+
+  el('path', {d: `M ${xAt(0)},${yAt(kid[0])} ` + kid.map((v, i) => `L ${xAt(i)},${yAt(v)}`).join(' ') + ' ' + old.slice().reverse().map((v, i) => `L ${xAt(10 - i)},${yAt(v)}`).join(' ') + ' Z', fill: 'url(#gCobaltArea)', opacity: 0.65}, s);
+  el('polyline', {class: 'anim-line', points: kid.map((v, i) => `${xAt(i)},${yAt(v)}`).join(' '), fill: 'none', stroke: COL.cobalt, 'stroke-width': 3.8, 'stroke-linecap': 'round'}, s);
+  el('polyline', {class: 'anim-line', points: old.map((v, i) => `${xAt(i)},${yAt(v)}`).join(' '), fill: 'none', stroke: COL.coral, 'stroke-width': 3.8, 'stroke-linecap': 'round'}, s);
+  el('circle', {cx: xAt(9.45), cy: yAt(15.58), r: 19, fill: 'rgba(230,82,59,0.12)'}, s);
+  el('circle', {cx: xAt(9.45), cy: yAt(15.58), r: 10, fill: 'rgba(230,82,59,0.22)'}, s);
+
+  txt(xAt(10) + 12, yAt(15.9) + 3, '65岁+ 15.9%', {size: 13.5, weight: 800, fill: COL.coralD}, s);
+  txt(xAt(10) + 12, yAt(15.1) + 7, '0—14岁 15.1%', {size: 13.5, weight: 800, fill: COL.cobaltD}, s);
+  txt(xAt(9.1), yAt(17.75), '★ 2025年首次交叉', {anchor: 'middle', size: 13, weight: 800, fill: COL.coralD}, s);
+
+  yrs.forEach((yr, i) => {
+    const tp = `<b>${yr}年</b><br>0—14岁占比：${kid[i]}%<br>65岁及以上占比：${old[i]}%`;
+    const g1 = el('g', {class: 'tgt', 'data-tip': tp}, s); el('circle', {cx: xAt(i), cy: yAt(kid[i]), r: 4.5, fill: COL.cobalt}, g1);
+    const g2 = el('g', {class: 'tgt', 'data-tip': tp}, s); el('circle', {cx: xAt(i), cy: yAt(old[i]), r: 4.5, fill: COL.coral}, g2);
+    if (i % 2 === 0 || i === 10) txt(xAt(i), pad.t + ih + 22, yr, {anchor: 'middle', size: 12}, s);
+  });
+  document.getElementById('c2').appendChild(s);
+})();
+
+/* ===== 图4：总和生育率 ===== */
+(function () {
+  const yrs = [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+  const tfr = [1.05,1.24,1.58,1.495,1.469,1.30,1.08,1.05,1.01,1.14,1.03];
+  const w = 660, h = 320, pad = {l: 44, r: 26, t: 34, b: 36};
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b, s = svg(w, h);
+  const xAt = i => pad.l + (i / 10) * iw, yAt = v => pad.t + ih - ((v - 0.8) / 1.45) * ih;
+
+  [1.0, 1.5, 2.0].forEach(v => {
+    el('line', {x1: pad.l, y1: yAt(v), x2: pad.l + iw, y2: yAt(v), stroke: COL.grid}, s);
+    txt(pad.l - 8, yAt(v) + 4, v.toFixed(1), {anchor: 'end', size: 12, fill: COL.muted}, s);
+  });
+  const yRep = yAt(2.1);
+  el('line', {x1: pad.l, y1: yRep, x2: pad.l + iw, y2: yRep, stroke: COL.cobalt, 'stroke-width': 2.4, 'stroke-dasharray': '6 4'}, s);
+  txt(pad.l + iw, yRep - 9, '国际世代更替水平 2.1', {anchor: 'end', size: 13.5, weight: 700, fill: COL.cobaltD}, s);
+  el('path', {d: `M ${xAt(0)},${yRep} ` + tfr.map((v, i) => `L ${xAt(i)},${yAt(v)}`).join(' ') + ` L ${xAt(10)},${yRep} Z`, fill: 'url(#gCoralHang)'}, s);
+  el('polyline', {class: 'anim-line', points: tfr.map((v, i) => `${xAt(i)},${yAt(v)}`).join(' '), fill: 'none', stroke: COL.coral, 'stroke-width': 3.7, 'stroke-linecap': 'round'}, s);
+  el('circle', {cx: xAt(10), cy: yAt(1.03), r: 13, fill: 'rgba(230,82,59,0.18)'}, s);
+
+  yrs.forEach((yr, i) => {
+    const g = el('g', {class: 'tgt', 'data-tip': `<b>${yr}年</b><br>总和生育率：${tfr[i]}<br>占 2.1 更替水平：${(tfr[i]/2.1*100).toFixed(1)}%`}, s);
+    el('circle', {cx: xAt(i), cy: yAt(tfr[i]), r: (i === 2 || i === 5 || i === 10) ? 5.6 : 4.2, fill: COL.coral}, g);
+    txt(xAt(i), yAt(tfr[i]) - 11, tfr[i].toFixed(2), {anchor: 'middle', size: 12, weight: (i === 2 || i === 5 || i === 10) ? 800 : 400, fill: COL.coralD}, s);
+    if (i % 2 === 0 || i === 10) txt(xAt(i), pad.t + ih + 22, yr, {anchor: 'middle', size: 12}, s);
+  });
+  document.getElementById('c4').appendChild(s);
+})();
+
+/* ===== 图5：≥35岁高龄产妇斜率图 ===== */
+(function () {
+  const milestones = [
+    {y:'2016 年', v:11.40, note:'起点'},
+    {y:'2020 年', v:12.30, note:'+0.90 pct'},
+    {y:'2024 年', v:17.26, note:'较 2016 +5.86 pct'}
+  ];
+  const w = 680, h = 300, pad = {l: 128, r: 146, t: 40, b: 40};
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b, s = svg(w, h);
+  const xs = [pad.l, pad.l + iw * 0.5, pad.l + iw];
+  const yAt = v => pad.t + ih - ((v - 9.5) / 9.5) * ih;
+
+  xs.forEach((x, idx) => {
+    el('line', {x1: x, y1: pad.t, x2: x, y2: pad.t + ih, stroke: 'rgba(23,27,36,0.15)', 'stroke-width': 1.6}, s);
+    txt(x, pad.t - 13, milestones[idx].y, {anchor: 'middle', size: 14.5, weight: 800, fill: COL.ink}, s);
+  });
+  el('path', {d: `M ${xs[0]},${pad.t + ih} L ${xs[0]},${yAt(11.40)} L ${xs[1]},${yAt(12.30)} L ${xs[2]},${yAt(17.26)} L ${xs[2]},${pad.t + ih} Z`, fill: 'url(#gCoralArea)'}, s);
+  el('line', {class: 'anim-line', x1: xs[0], y1: yAt(11.40), x2: xs[1], y2: yAt(12.30), stroke: COL.saffronD, 'stroke-width': 4.6, 'stroke-linecap': 'round'}, s);
+  el('line', {class: 'anim-line', x1: xs[1], y1: yAt(12.30), x2: xs[2], y2: yAt(17.26), stroke: COL.coral, 'stroke-width': 5.2, 'stroke-linecap': 'round'}, s);
+  el('circle', {cx: xs[2], cy: yAt(17.26), r: 16, fill: 'rgba(230,82,59,0.18)'}, s);
+
+  txt((xs[0] + xs[1]) / 2, (yAt(11.40) + yAt(12.30)) / 2 - 14, '+0.90 pct 缓升', {anchor: 'middle', size: 12.5, weight: 700, fill: COL.saffronD}, s);
+  txt((xs[1] + xs[2]) / 2 - 4, (yAt(12.30) + yAt(17.26)) / 2 - 16, '+4.96 pct 加速跃升', {anchor: 'middle', size: 13, weight: 800, fill: COL.coralD}, s);
+
+  milestones.forEach((m, i) => {
+    const col = i === 2 ? COL.coral : COL.saffronD;
+    const g = el('g', {class: 'tgt', 'data-tip': `<b>${m.y}</b><br>≥35岁高龄产妇占比：<b>${m.v.toFixed(2)}%</b><br>${m.note}`}, s);
+    el('circle', {cx: xs[i], cy: yAt(m.v), r: 8.5, fill: '#fff', stroke: col, 'stroke-width': 3.6}, g);
+    if (i === 0) {
+      txt(xs[0] - 16, yAt(m.v) + 5, '11.40%', {anchor: 'end', size: 18, weight: 800, fill: COL.saffronD}, s);
+      txt(xs[0] - 16, yAt(m.v) + 24, '≥35岁产妇占比', {anchor: 'end', size: 12, fill: COL.muted}, s);
+    } else if (i === 1) {
+      txt(xs[1], yAt(m.v) + 27, '12.30%', {anchor: 'middle', size: 15, weight: 700, fill: COL.ink2}, s);
+    } else {
+      txt(xs[2] + 16, yAt(m.v) + 5, '17.26%', {size: 20, weight: 800, fill: COL.coralD}, s);
+      txt(xs[2] + 16, yAt(m.v) + 25, '累计 +5.86 pct', {size: 12.5, weight: 700, fill: COL.coralD}, s);
+    }
+  });
+  txt(w / 2, h - 8, '其余监测年：2017年 13.57%、2018年 12.49%、2019年 12.12%、2021年 13.09%、2023年 16.30%', {anchor: 'middle', size: 11.5, fill: COL.muted}, s);
+  document.getElementById('c5').appendChild(s);
+})();
+
+/* ===== 图6：18年养育期年格矩阵 ===== */
+(function () {
+  const groups = [
+    {name:'全国居民', yrs:13.37, cost:'58.00 万元', inc:'43,377 元/年', col:'url(#gSaffronV)', colD:COL.saffronD},
+    {name:'城镇居民', yrs:12.62, cost:'71.30 万元', inc:'56,502 元/年', col:'url(#gCobaltV)', colD:COL.cobaltD},
+    {name:'农村居民', yrs:16.03, cost:'39.20 万元', inc:'24,456 元/年', col:'url(#gCoralV)', colD:COL.coralD}
+  ];
+  const w = 1020, h = 250, s = svg(w, h), defs = el('defs', {}, s);
+  const cols = 6, rows = 3, cell = 37, gap = 8;
+
+  groups.forEach((gr, gi) => {
+    const ox = 64 + gi * 322, oy = 66;
+    const gw = cols * (cell + gap) - gap;
+    const g = el('g', {class: 'tgt', 'data-tip': `<b>${gr.name}</b><br>累计养育成本：${gr.cost}<br>人均可支配收入：${gr.inc}<br>折合 <b>${gr.yrs} 年</b>全部收入（共 18 年养育期）`}, s);
+    txt(ox + gw / 2, 24, gr.name, {anchor: 'middle', size: 15.5, weight: 800, fill: COL.ink}, g);
+    txt(ox + gw / 2, 49, `${gr.yrs.toFixed(1)} 年 / 18 年`, {anchor: 'middle', size: 16.5, weight: 800, fill: gr.colD}, g);
+
+    const full = Math.floor(gr.yrs), frac = gr.yrs - full;
+    for (let k = 0; k < 18; k++) {
+      const r = Math.floor(k / cols), c = k % cols;
+      const x = ox + c * (cell + gap), y = oy + r * (cell + gap);
+      el('rect', {x, y, width: cell, height: cell, rx: 9, fill: 'rgba(23,27,36,0.055)'}, g);
+      if (k < full) {
+        el('rect', {x, y, width: cell, height: cell, rx: 9, fill: gr.col, filter: 'url(#vizDrop)'}, g);
+        txt(x + cell / 2, y + cell / 2 + 4, k + 1, {anchor: 'middle', size: 11.5, weight: 700, fill: '#fff'}, g);
+      } else if (k === full && frac > 0.02) {
+        const cid = `clip-w-${gi}-${k}`;
+        const cp = el('clipPath', {id: cid}, defs);
+        el('rect', {x, y, width: cell * frac, height: cell, rx: 9}, cp);
+        el('rect', {x, y, width: cell, height: cell, rx: 9, fill: gr.col, 'clip-path': `url(#${cid})`}, g);
+        txt(x + cell / 2, y + cell / 2 + 4, k + 1, {anchor: 'middle', size: 11, fill: COL.ink2}, g);
+      } else {
+        txt(x + cell / 2, y + cell / 2 + 4, k + 1, {anchor: 'middle', size: 11, fill: COL.muted}, g);
+      }
+    }
+    txt(ox + gw / 2, oy + rows * (cell + gap) + 22, `${gr.cost} ÷ ${gr.inc}`, {anchor: 'middle', size: 12, fill: COL.muted}, g);
+  });
+  document.getElementById('c6').appendChild(s);
+})();
+
+/* ===== 图7：分龄账单堆叠面积图 ===== */
+(function () {
+  const ages = ['备孕期','0岁','1岁','2岁','3-5岁','6-11岁','12-14岁','15-17岁'];
+  const cats = [
+    {k:'文教', c:COL.coral, v:[5.63,49.68,81.09,163.36,580.39,714.84,467.04,967.28]},
+    {k:'饮食', c:COL.saffron, v:[37.21,742.16,785.87,772.64,702.28,631.77,610.97,602.99]},
+    {k:'居住', c:COL.cobalt, v:[197.54,773.76,675.81,593.98,484.14,483.91,521.84,436.94]},
+    {k:'医疗', c:COL.emerald, v:[49.76,928.58,592.71,359.66,205.57,166.21,183.04,133.37]},
+    {k:'衣着日用交通等', c:'#D4D0C7', v:[264.72,682.49,728.34,747.93,751.14,611.78,537.28,632.07]}
+  ];
+  const eduPct = [1.01,1.56,2.83,6.19,21.31,27.40,20.13,34.89];
+  const totals = [554.86,3176.67,2863.82,2637.57,2723.52,2608.51,2320.17,2772.65];
+
+  const w = 1040, h = 340, pad = {l: 54, r: 54, t: 36, b: 56};
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b, s = svg(w, h);
+  const xAt = i => pad.l + (i / (ages.length - 1)) * iw;
+  const yL = v => pad.t + ih - (v / 3600) * ih, yR = v => pad.t + ih - (v / 40) * ih;
+
+  [0, 1000, 2000, 3000].forEach(v => {
+    el('line', {x1: pad.l, y1: yL(v), x2: pad.l + iw, y2: yL(v), stroke: COL.grid}, s);
+    txt(pad.l - 8, yL(v) + 4, v, {anchor: 'end', size: 11.5, fill: COL.muted}, s);
+  });
+  [0, 10, 20, 30, 40].forEach(v => txt(pad.l + iw + 8, yR(v) + 4, v + '%', {size: 11.5, fill: COL.coralD}, s));
+  txt(pad.l, pad.t - 14, '月均分摊支出（元/月）', {size: 12.5, weight: 700, fill: COL.ink2}, s);
+  txt(pad.l + iw, pad.t - 14, '文教支出占比（%）', {anchor: 'end', size: 12.5, weight: 700, fill: COL.coralD}, s);
+
+  function smoothPath(pts) {
+    let d = `M ${pts[0][0]},${pts[0][1]}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+      d += ` C ${mx},${pts[i][1]} ${mx},${pts[i + 1][1]} ${pts[i + 1][0]},${pts[i + 1][1]}`;
+    }
+    return d;
+  }
+
+  let prev = new Array(ages.length).fill(0);
+  cats.forEach((cat, ci) => {
+    const next = prev.map((p, i) => p + cat.v[i]);
+    const topPts = next.map((v, i) => [xAt(i), yL(v)]);
+    const botPts = prev.map((v, i) => [xAt(i), yL(v)]).reverse();
+    let d = smoothPath(topPts) + ` L ${botPts[0][0]},${botPts[0][1]}`;
+    for (let i = 0; i < botPts.length - 1; i++) {
+      const mx = (botPts[i][0] + botPts[i + 1][0]) / 2;
+      d += ` C ${mx},${botPts[i][1]} ${mx},${botPts[i + 1][1]} ${botPts[i + 1][0]},${botPts[i + 1][1]}`;
+    }
+    d += ' Z';
+    const sg = el('g', {class: 'series-grp tgt', 'data-series': 'cat-' + ci, 'data-tip': `<b>${cat.k}</b><br>0岁：${cat.v[1]} 元/月<br>15—17岁：${cat.v[7]} 元/月`}, s);
+    el('path', {d, fill: cat.c, opacity: 0.88, stroke: '#FBF8F3', 'stroke-width': 1.4}, sg);
+    prev = next;
+  });
+
+  txt(xAt(1), yL(totals[1]) - 10, '0岁峰值 3177元/月', {anchor: 'middle', size: 12.5, weight: 800, fill: COL.ink}, s);
+  const ePts = eduPct.map((v, i) => [xAt(i), yR(v)]);
+  const eduGrp = el('g', {class: 'series-grp', 'data-series': 'edu-line'}, s);
+  el('path', {class: 'anim-line', d: smoothPath(ePts), fill: 'none', stroke: COL.ink, 'stroke-width': 2.8, 'stroke-dasharray': '6 4'}, eduGrp);
+  ages.forEach((a, i) => {
+    txt(xAt(i), pad.t + ih + 22, a, {anchor: 'middle', size: 12}, s);
+    const g = el('g', {class: 'tgt', 'data-tip': `<b>${a}</b><br>月均总计：${totals[i]} 元/月<br>文教支出：${cats[0].v[i]} 元（占 <b>${eduPct[i]}%</b>）`}, eduGrp);
+    el('circle', {cx: ePts[i][0], cy: ePts[i][1], r: 4.5, fill: '#fff', stroke: COL.ink, 'stroke-width': 2.3}, g);
+    if (i === 1 || i === 4 || i === 5 || i === 7) txt(ePts[i][0], ePts[i][1] - 10, eduPct[i] + '%', {anchor: 'middle', size: 12, weight: 800, fill: COL.ink}, eduGrp);
+  });
+
+  function highlightC7(key) {
+    s.querySelectorAll('.series-grp').forEach(g => g.classList.toggle('dim', key !== null && g.dataset.series !== key));
+    s.querySelectorAll('.leg-item').forEach(l => {
+      l.classList.toggle('dim', key !== null && l.dataset.series !== key);
+      l.classList.toggle('on', key !== null && l.dataset.series === key);
+    });
+  }
+  let lx = pad.l;
+  cats.forEach((cat, ci) => {
+    const itemW = cat.k.length * 12.5 + 30;
+    const lg = el('g', {class: 'leg-item', 'data-series': 'cat-' + ci}, s);
+    el('rect', {class: 'leg-bg', x: lx - 6, y: h - 23, width: itemW, height: 22, rx: 11}, lg);
+    el('rect', {x: lx, y: h - 18, width: 12, height: 12, rx: 3, fill: cat.c}, lg);
+    txt(lx + 17, h - 8, cat.k, {size: 12}, lg);
+    lg.addEventListener('mouseenter', () => highlightC7('cat-' + ci));
+    lg.addEventListener('mouseleave', () => highlightC7(null));
+    lx += itemW + 8;
+  });
+  const eduLegW = 108;
+  const eduLeg = el('g', {class: 'leg-item', 'data-series': 'edu-line'}, s);
+  el('rect', {class: 'leg-bg', x: lx - 6, y: h - 23, width: eduLegW, height: 22, rx: 11}, eduLeg);
+  el('line', {x1: lx, y1: h - 12, x2: lx + 18, y2: h - 12, stroke: COL.ink, 'stroke-width': 2.5, 'stroke-dasharray': '4 3'}, eduLeg);
+  txt(lx + 23, h - 8, '文教支出占比', {size: 12, weight: 700, fill: COL.ink}, eduLeg);
+  eduLeg.addEventListener('mouseenter', () => highlightC7('edu-line'));
+  eduLeg.addEventListener('mouseleave', () => highlightC7(null));
+  document.getElementById('c7').appendChild(s);
+})();
+
+/* ===== SLIDE 11 INTERACTIVE: 3600 元年度花销尺 ===== */
+(function () {
+  const sel = document.getElementById('provSel');
+  PROV31.forEach((p, i) => {
+    const o = document.createElement('option');
+    o.value = i; o.textContent = p[0];
+    sel.appendChild(o);
+  });
+  const toast = document.getElementById('dingToast');
+  let curProv = 0, curKey = 'milk';
+  const clicks = {milk: 0, diaper: 0, care: 0, save: 0};
+
+  function updateDing(animate) {
+    const [name, cost, cov] = PROV31[curProv];
+    const mirror = document.getElementById('provMirror');
+    if (mirror) mirror.textContent = name;
+    toast.innerHTML = `<span class="ding-dot"></span><span><b>ding!</b> 国家育儿补贴 <span class="ding-amt">+¥3,600.00</span> 已到账 · 按 <b>${name}</b>（月均 ${Math.round(cost)} 元）测算，每月 300 元约覆盖 <span class="ding-cov">${cov.toFixed(2)}%</span></span>`;
+    if (animate) { toast.classList.remove('pop'); void toast.offsetWidth; toast.classList.add('pop'); }
+  }
+
+  function buildRulerSVG(key) {
+    const w = 1020, h = key === 'care' ? 184 : (key === 'save' ? 168 : 154);
+    const s = svg(w, h), padL = 16, padR = 16, iw = w - padL - padR;
+
+    if (key === 'milk' || key === 'diaper') {
+      const mGap = 10, mW = (iw - mGap * 11) / 12, barY = 54, barH = 46;
+      const isMilk = key === 'milk';
+      for (let m = 0; m < 12; m++) {
+        const x = padL + m * (mW + mGap);
+        const filled = isMilk ? (m < 3) : true;
+        const fillCol = isMilk ? COL.coral : COL.emerald;
+        if (filled) {
+          const subs = isMilk ? 4 : 2, sg = 2.5, sw = (mW - sg * (subs - 1)) / subs;
+          for (let k = 0; k < subs; k++) el('rect', {x: x + k * (sw + sg), y: barY, width: sw, height: barH, rx: 4, fill: fillCol, opacity: 0.90}, s);
+        } else {
+          el('rect', {x, y: barY, width: mW, height: barH, rx: 6, fill: 'rgba(23,27,36,0.03)', stroke: 'rgba(23,27,36,0.20)', 'stroke-width': 1.3, 'stroke-dasharray': '4 3'}, s);
+        }
+        txt(x + mW / 2, barY + barH + 21, (m + 1) + '月', {anchor: 'middle', size: 12, weight: filled ? 800 : 400, fill: filled ? (isMilk ? COL.coralD : COL.emeraldD) : COL.muted}, s);
+      }
+      if (isMilk) {
+        const endX = padL + 3 * mW + 2 * mGap;
+        el('path', {d: `M ${padL},42 L ${padL},34 L ${endX},34 L ${endX},42`, fill: 'none', stroke: COL.coralD, 'stroke-width': 1.8}, s);
+        txt((padL + endX) / 2, 23, '12 罐 · 仅够 3 个月', {anchor: 'middle', size: 13.5, weight: 800, fill: COL.coralD}, s);
+        el('path', {d: `M ${endX + mGap},42 L ${endX + mGap},34 L ${padL + iw},34 L ${padL + iw},42`, fill: 'none', stroke: 'rgba(23,27,36,0.22)', 'stroke-dasharray': '4 3'}, s);
+        txt((endX + mGap + padL + iw) / 2, 23, '余下 9 个月全部自费 · 按月均 4 罐估算', {anchor: 'middle', size: 12.5, fill: COL.muted}, s);
+      } else {
+        el('path', {d: `M ${padL},42 L ${padL},34 L ${padL + iw},34 L ${padL + iw},42`, fill: 'none', stroke: COL.emeraldD, 'stroke-width': 1.8}, s);
+        txt(w / 2, 23, '✓ 全年 24 包 / 约 1440 片 · 平均每天 4 片刚好铺满全年', {anchor: 'middle', size: 13.5, weight: 800, fill: COL.emeraldD}, s);
+      }
+      txt(padL, h - 6, isMilk ? '每小格 = 1 罐奶粉 · 300 元，全年 3600 元仅填满前 3 个月，占 0—3 岁周期 8.3%' : '每小格 = 1 包纸尿裤 · 150 元 / 60 片，全年 3600 元刚好覆盖 12 个月日常刚需', {size: 11.5, fill: COL.muted}, s);
+    } else if (key === 'care') {
+      const labelW = 190, trackX = padL + labelW, trackW = iw - labelW;
+      const tracks = [
+        {name:'全国民办托育均价', sub:'1978 元/月 · 不含餐', months: 3600 / 1978, col: COL.cobalt, lbl:'约 1.8 个月 · 15.2%', y: 28},
+        {name:'一线城市民办托育', sub:'5500 元/月 · 不含餐', months: 3600 / 5500, col: COL.coral, lbl:'约 0.65 个月 · 仅够约 20 天', y: 102}
+      ];
+      for (let m = 0; m <= 12; m++) {
+        const gx = trackX + (m / 12) * trackW;
+        el('line', {x1: gx, y1: 18, x2: gx, y2: 146, stroke: m === 0 || m === 12 ? 'rgba(23,27,36,0.22)' : 'rgba(23,27,36,0.08)', 'stroke-dasharray': m % 3 === 0 ? 'none' : '3 3'}, s);
+        if (m > 0) txt(gx - (trackW / 24), 165, m + '月', {anchor: 'middle', size: 11.5, fill: COL.muted}, s);
+      }
+      tracks.forEach((tr, ti) => {
+        const fw = (tr.months / 12) * trackW;
+        txt(padL, tr.y + 13, tr.name, {size: 13.5, weight: 800, fill: COL.ink}, s);
+        txt(padL, tr.y + 30, tr.sub, {size: 11.5, fill: COL.muted}, s);
+        el('rect', {x: trackX, y: tr.y, width: trackW, height: 34, rx: 6, fill: 'rgba(23,27,36,0.035)', stroke: 'rgba(23,27,36,0.16)', 'stroke-dasharray': '4 3'}, s);
+        el('rect', {x: trackX, y: tr.y, width: fw, height: 34, rx: 6, fill: tr.col, opacity: 0.92}, s);
+        txt(trackX + fw + 14, tr.y + 22, tr.lbl, {size: 13.5, weight: 800, fill: ti === 1 ? COL.coralD : COL.cobaltD}, s);
+      });
+    } else {
+      const labelW = 195, trackX = padL + labelW, trackW = iw - labelW;
+      const rows = [
+        {name:'高收入家庭', sub:'边际消费倾向仅 0.22', leftPct: 78, leftLbl:'约 78% 沉淀为储蓄', rightLbl:'22% 消费', c1: COL.cobalt, c2: '#E4E2DC', y: 26},
+        {name:'低收入家庭', sub:'边际消费倾向达 0.88', leftPct: 88, leftLbl:'88% 直接花在孩子身上', rightLbl:'12% 储蓄', c1: COL.coral, c2: '#E4E2DC', y: 98}
+      ];
+      rows.forEach(r => {
+        const w1 = (r.leftPct / 100) * trackW, w2 = trackW - w1;
+        txt(padL, r.y + 14, r.name, {size: 13.5, weight: 800, fill: COL.ink}, s);
+        txt(padL, r.y + 32, r.sub, {size: 11.5, fill: COL.muted}, s);
+        el('rect', {x: trackX, y: r.y, width: w1 - 3, height: 36, rx: 6, fill: r.c1, opacity: 0.92}, s);
+        el('rect', {x: trackX + w1 + 2, y: r.y, width: w2 - 2, height: 36, rx: 6, fill: r.c2}, s);
+        txt(trackX + w1 / 2, r.y + 23, r.leftLbl, {anchor: 'middle', size: 13, weight: 800, fill: '#FFFFFF'}, s);
+        txt(trackX + w1 + w2 / 2, r.y + 23, r.rightLbl, {anchor: 'middle', size: 12, weight: 700, fill: COL.ink2}, s);
+      });
+      txt(padL, h - 6, '来源：西南财经大学中国家庭金融调查关于育儿补贴边际消费倾向的实证测算。', {size: 11.5, fill: COL.muted}, s);
+    }
+    return s;
+  }
+
+  function renderSpend() {
+    const [name, cost, cov] = PROV31[curProv];
+    clicks[curKey]++;
+    const tot = Object.values(clicks).reduce((a, b) => a + b, 0);
+    const localSavePct = Math.round((clicks.save / tot) * 100);
+    let heroLbl = '', heroVal = '', heroCls = '', stamp = '', title = '', body = '';
+    if (curKey === 'milk') {
+      heroLbl = '3600 元可买 12 罐奶粉'; heroVal = '仅够 3 个月'; heroCls = '';
+      stamp = '占 0—3 岁周期 8.3%';
+      title = '买奶粉：按 300 元/罐算，3600 元只能买 12 罐，只够 3 个月使用';
+      body = '按婴幼儿月均消耗约 4 罐估算，全年 3600 元补贴放进口粮账本里，刚撑过一个季度就会见底，余下 9 个月仍需家庭全额承担。';
+    } else if (curKey === 'diaper') {
+      heroLbl = '全年 24 包 / 约 1440 片'; heroVal = '刚刚够用'; heroCls = 'emerald';
+      stamp = '每天约 4 片 · 铺满全年';
+      title = '买纸尿裤：按 150 元/包（约 60 片）算，全年 24 包刚好够用';
+      body = '如果全部用来覆盖纸尿裤这项高频日耗品，3600 元恰好折合 24 包、约 1440 片，平均每天约 4 片，是一整年里少见能严丝合缝接住的单项刚需。';
+    } else if (curKey === 'care') {
+      heroLbl = '全国均价 vs 一线城市'; heroVal = '1.8 月 / 20 天'; heroCls = 'cobalt';
+      stamp = '托育不含餐费口径';
+      title = '买托育服务：全国均价够约 1.8 个月，一线城市仅够 0.65 个月';
+      body = '按全国民办托育均价 <b>1978 元/月</b>（不含餐费），全年补贴只够约 <b>1.8 个月</b>；若放在一线城市按 <b>5500 元/月</b> 测算，仅够 <b>0.65 个月（约 20 天）</b>。';
+    } else {
+      heroLbl = '本次体验储蓄选择占比'; heroVal = localSavePct + '%'; heroCls = 'cobalt';
+      stamp = 'CHFS 家庭分化镜像';
+      title = `存起来储蓄：已有 ${localSavePct}% 的人选择了把这笔钱存起来`;
+      body = '（线上接入轻量计数后可实时统计全网读者选择比例。）对照真实大样本，<b>西南财经大学中国家庭金融调查（CHFS）</b>显示：高收入家庭约 <b>78%</b> 沉淀储蓄，而低收入家庭高达 <b>88%</b> 直接转化为育儿消费。';
+    }
+
+    document.getElementById('spendRes').innerHTML = `
+      <div class="ruler-head">
+        <div class="ruler-hero">
+          <div class="rh-label">${heroLbl}</div>
+          <div class="rh-val ${heroCls}">${heroVal}</div>
+          <span class="rh-tag ${heroCls}">${stamp}</span>
+        </div>
+        <div class="ruler-desc"><h4>${title}</h4><p>${body}</p></div>
+      </div>
+      <div class="ruler-svg-box" id="spendRulerSvg"></div>
+      <div class="ruler-foot">
+        <span>当前地区：<b>${name}</b> · 每孩月均养育成本 <b>${cost.toFixed(0)} 元</b> · 300 元/月补贴覆盖率 <b>${cov.toFixed(2)}%</b></span>
+        <span>点击上方选项或切换省份，实时对照不同账本维度</span>
+      </div>`;
+    document.getElementById('spendRulerSvg').appendChild(buildRulerSVG(curKey));
+  }
+
+  sel.addEventListener('change', () => { curProv = Number(sel.value); updateDing(true); renderSpend(); });
+  document.querySelectorAll('#spendOpts .sslip').forEach(slip => {
+    const pick = () => {
+      document.querySelectorAll('#spendOpts .sslip').forEach(x => x.classList.remove('on'));
+      slip.classList.add('on'); curKey = slip.dataset.k; renderSpend();
+    };
+    slip.addEventListener('click', pick);
+    slip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  });
+  updateDing(false);
+  renderSpend();
+})();
+
+/* ===== 图8：25-29岁失业率 ===== */
+(function () {
+  const m = ['23-12','24-01','24-02','24-03','24-04','24-05','24-06','24-07','24-08','24-09','24-10','24-11','24-12','25-01','25-02','25-03','25-04','25-05','25-06','25-07','25-08','25-09','25-10','25-11','25-12'];
+  const v = [6.1,6.2,6.4,7.2,7.1,6.6,6.4,6.5,6.9,6.7,6.8,6.7,6.6,6.9,7.3,7.2,7.1,7.0,6.7,6.9,7.2,7.2,7.2,7.2,6.9];
+  const w = 660, h = 250, pad = {l: 44, r: 22, t: 28, b: 36};
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b, s = svg(w, h);
+  const xAt = i => pad.l + (i / 24) * iw, yAt = val => pad.t + ih - ((val - 3.5) / 4.4) * ih;
+
+  [4, 5, 6, 7, 8].forEach(val => {
+    el('line', {x1: pad.l, y1: yAt(val), x2: pad.l + iw, y2: yAt(val), stroke: COL.grid}, s);
+    txt(pad.l - 7, yAt(val) + 4, val + '%', {anchor: 'end', size: 11.5, fill: COL.muted}, s);
+  });
+  el('rect', {x: pad.l, y: yAt(4.0), width: iw, height: Math.max(8, yAt(3.9) - yAt(4.0) + 4), rx: 4, fill: 'rgba(42,98,181,0.20)'}, s);
+  txt(pad.l + iw - 4, yAt(4.22), '30—59 岁稳定区间 3.9%—4.0%', {anchor: 'end', size: 12.5, weight: 700, fill: COL.cobaltD}, s);
+  el('path', {d: `M ${xAt(0)},${yAt(4.0)} ` + v.map((val, i) => `L ${xAt(i)},${yAt(val)}`).join(' ') + ` L ${xAt(24)},${yAt(4.0)} Z`, fill: 'url(#gCoralArea)'}, s);
+  el('polyline', {class: 'anim-line', points: v.map((val, i) => `${xAt(i)},${yAt(val)}`).join(' '), fill: 'none', stroke: COL.coral, 'stroke-width': 3.6, 'stroke-linecap': 'round'}, s);
+  el('circle', {cx: xAt(14), cy: yAt(7.3), r: 12, fill: 'rgba(230,82,59,0.20)'}, s);
+  v.forEach((val, i) => {
+    const g = el('g', {class: 'tgt', 'data-tip': `<b>20${m[i]}</b><br>25—29 岁失业率：${val.toFixed(1)}%`}, s);
+    el('circle', {cx: xAt(i), cy: yAt(val), r: (i === 0 || i === 14 || i === 24) ? 5.2 : 3.2, fill: COL.coral}, g);
+    if (i === 0) txt(xAt(i) + 4, yAt(val) - 10, '6.1%', {size: 12, weight: 700, fill: COL.coralD}, s);
+    if (i === 14) txt(xAt(i), yAt(val) - 12, '峰值 7.3%', {anchor: 'middle', size: 12.5, weight: 800, fill: COL.coralD}, s);
+    if (i === 24) txt(xAt(i) - 4, yAt(val) - 10, '6.9%', {anchor: 'end', size: 12, weight: 700, fill: COL.coralD}, s);
+    if (i % 4 === 0) txt(xAt(i), pad.t + ih + 22, '20' + m[i], {anchor: 'middle', size: 11.5}, s);
+  });
+  document.getElementById('c8').appendChild(s);
+})();
+
+/* ===== 图9：未送托原因极坐标花瓣玫瑰图 ===== */
+(function () {
+  const cities = {
+    nb: {
+      sub: '宁波市统计局', max: 50,
+      items: [
+        {l:'孩子太小不舍得', v:45.8, c:COL.coral},
+        {l:'家中有人照料', v:39.9, c:COL.saffron},
+        {l:'附近没机构/不便', v:27.5, c:COL.cobalt},
+        {l:'不放心师资服务', v:26.8, c:COL.emerald},
+        {l:'价格太高', v:18.0, c:COL.plum}
+      ]
+    },
+    jx: {
+      sub: '嘉兴市统计局与卫健委', max: 62,
+      items: [
+        {l:'无送托计划', v:56.9, c:COL.coral},
+        {l:'价格太高', v:27.0, c:COL.saffron},
+        {l:'不放心师资', v:15.5, c:COL.cobalt},
+        {l:'接送不便', v:12.9, c:COL.emerald}
+      ]
+    }
+  };
+  function renderRose(key) {
+    const box = document.getElementById('c9'); box.innerHTML = '';
+    const d = cities[key], w = 640, h = 365, cx = 320, cy = 186, rMin = 28, rMax = 124;
+    const s = svg(w, h);
+    [20, 40, d.max].forEach(val => {
+      const rr = rMin + (val / d.max) * (rMax - rMin);
+      el('circle', {cx, cy, r: rr, fill: 'none', stroke: 'rgba(23,27,36,0.08)', 'stroke-dasharray': '3 3'}, s);
+    });
+    const n = d.items.length, stepA = (Math.PI * 2) / n, padA = 0.06;
+    d.items.forEach((it, i) => {
+      const a0 = -Math.PI / 2 + i * stepA + padA, a1 = -Math.PI / 2 + (i + 1) * stepA - padA, aMid = (a0 + a1) / 2;
+      const rOut = rMin + Math.sqrt(it.v / d.max) * (rMax - rMin);
+      const x0i = cx + rMin * Math.cos(a0), y0i = cy + rMin * Math.sin(a0), x1i = cx + rMin * Math.cos(a1), y1i = cy + rMin * Math.sin(a1);
+      const x0o = cx + rOut * Math.cos(a0), y0o = cy + rOut * Math.sin(a0), x1o = cx + rOut * Math.cos(a1), y1o = cy + rOut * Math.sin(a1);
+      const pathD = `M ${x0i.toFixed(1)},${y0i.toFixed(1)} L ${x0o.toFixed(1)},${y0o.toFixed(1)} A ${rOut.toFixed(1)},${rOut.toFixed(1)} 0 0 1 ${x1o.toFixed(1)},${y1o.toFixed(1)} L ${x1i.toFixed(1)},${y1i.toFixed(1)} A ${rMin},${rMin} 0 0 0 ${x0i.toFixed(1)},${y0i.toFixed(1)} Z`;
+      const g = el('g', {class: 'tgt', 'data-tip': `<b>${it.l}</b><br>${d.sub}<br>占比：<b>${it.v}%</b>`}, s);
+      el('path', {d: pathD, fill: it.c, opacity: 0.90, stroke: '#FBF8F3', 'stroke-width': 2.6, filter: 'url(#vizDrop)'}, g);
+
+      const rDot = rOut + 8, rLbl = rMax + 20, dx = Math.cos(aMid), dy = Math.sin(aMid);
+      const lx1 = cx + rDot * dx, ly1 = cy + rDot * dy, lx2 = cx + rLbl * dx, ly2 = cy + rLbl * dy;
+      const side = dx >= -0.05 ? 1 : -1, lx3 = lx2 + side * 18;
+      el('polyline', {points: `${lx1.toFixed(1)},${ly1.toFixed(1)} ${lx2.toFixed(1)},${ly2.toFixed(1)} ${lx3.toFixed(1)},${ly2.toFixed(1)}`, fill: 'none', stroke: it.c, 'stroke-width': 1.7, opacity: 0.85}, s);
+      txt(lx3 + side * 6, ly2 - 2, it.l, {anchor: side > 0 ? 'start' : 'end', size: 13, weight: 700, fill: COL.ink}, s);
+      txt(lx3 + side * 6, ly2 + 16, it.v.toFixed(1) + '%', {anchor: side > 0 ? 'start' : 'end', size: 14, weight: 800, fill: it.c === COL.saffron ? COL.saffronD : it.c}, s);
+    });
+    el('circle', {cx, cy, r: rMin - 2, fill: '#FBF8F3'}, s);
+    txt(cx, cy - 3, key === 'nb' ? '宁波' : '嘉兴', {anchor: 'middle', size: 13, weight: 800, fill: COL.ink}, s);
+    txt(cx, cy + 12, '未送托', {anchor: 'middle', size: 10.5, fill: COL.muted}, s);
+    box.appendChild(s); bindTip();
+  }
+  document.querySelectorAll('#careSwitch button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#careSwitch button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); renderRose(b.dataset.city);
+    });
+  });
+  renderRose('nb');
+})();
+
+/* ===== 图10：女性0-4岁工时损失 ===== */
+(function () {
+  const ages = ['0岁','1岁','2岁','3岁','4岁'];
+  const wk = [15.0,12.5,5.0,7.0,1.0], cum = [780,1430,1690,2054,2106];
+  const w = 1020, h = 215, pad = {l: 54, r: 64, t: 30, b: 32};
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b, s = svg(w, h);
+  const yL = v => pad.t + ih - (v / 18) * ih, yR = v => pad.t + ih - (v / 2400) * ih;
+
+  [0, 5, 10, 15].forEach(v => {
+    el('line', {x1: pad.l, y1: yL(v), x2: pad.l + iw, y2: yL(v), stroke: COL.grid}, s);
+    txt(pad.l - 8, yL(v) + 4, v + 'h', {anchor: 'end', size: 11.5, fill: COL.muted}, s);
+  });
+  [0, 1200, 2400].forEach(v => txt(pad.l + iw + 8, yR(v) + 4, v + 'h', {size: 11.5, fill: COL.coralD}, s));
+  txt(pad.l, pad.t - 11, '每周减少有报酬工时（小时）', {size: 12, weight: 700, fill: COL.cobaltD}, s);
+  txt(pad.l + iw, pad.t - 11, '四年累计减少工时（小时）', {anchor: 'end', size: 12, weight: 700, fill: COL.coralD}, s);
+
+  const step = iw / 5, bw = 64, pts = [];
+  ages.forEach((a, i) => {
+    const cx = pad.l + step * (i + 0.5);
+    const g = el('g', {class: 'tgt', 'data-tip': `<b>孩子 ${a}</b><br>每周减少：${wk[i]} 小时<br>累计减少：${cum[i]} 小时`}, s);
+    el('rect', {x: cx - bw / 2, y: yL(wk[i]), width: bw, height: yL(0) - yL(wk[i]), rx: 9, fill: 'url(#gCobaltSoftV)', opacity: 0.82, filter: 'url(#vizDrop)'}, g);
+    txt(cx, yL(wk[i]) - 6, wk[i] + 'h/周', {anchor: 'middle', size: 11.5, weight: 700, fill: COL.cobaltD}, s);
+    txt(cx, pad.t + ih + 20, '孩子 ' + a, {anchor: 'middle', size: 12.5, weight: 700}, s);
+    pts.push([cx, yR(cum[i])]);
+  });
+  el('polyline', {class: 'anim-line', points: pts.map(p => p.join(',')).join(' '), fill: 'none', stroke: COL.coral, 'stroke-width': 3.6, 'stroke-linecap': 'round'}, s);
+  el('circle', {cx: pts[4][0], cy: pts[4][1], r: 13, fill: 'rgba(230,82,59,0.20)'}, s);
+  pts.forEach((p, i) => {
+    el('circle', {cx: p[0], cy: p[1], r: i === 4 ? 6 : 4.4, fill: COL.coral}, s);
+    txt(p[0], p[1] - 9, cum[i] + 'h', {anchor: 'middle', size: 12.5, weight: 800, fill: COL.coralD}, s);
+  });
+  document.getElementById('c10').appendChild(s);
+})();
+
+/* ===== 图11：年轻人最想要的支持排序（水平条形图降序） ===== */
+(function () {
+  const rows = [
+    ['育儿时间支持',80.4],['职场环境优化',78.7],['完善社会保障',78.3],
+    ['经济补贴',72.3],['促进教育公平',71.4],['优化住房政策',70.4],
+    ['婚姻家庭法律',68.7],['社会价值引导',65.5],['医疗与生殖健康',64.7]
+  ];
+  const w = 640, h = 330, pad = {l: 120, r: 66, t: 12, b: 12};
+  const iw = w - pad.l - pad.r, s = svg(w, h);
+  rows.forEach((r, i) => {
+    const y = pad.t + i * 34, bw = (r[1] / 90) * iw;
+    const isSub = i === 3, col = isSub ? 'url(#gCoralH)' : (i < 3 ? 'url(#gCobaltH)' : 'url(#gSlateH)');
+    txt(pad.l - 12, y + 17, r[0], {anchor: 'end', size: 13.5, weight: isSub || i < 3 ? 700 : 400, fill: isSub ? COL.coralD : COL.ink}, s);
+    el('rect', {x: pad.l, y: y + 2, width: iw, height: 22, rx: 11, fill: 'rgba(23,27,36,0.045)'}, s);
+    const g = el('g', {class: 'tgt', 'data-tip': `<b>第 ${i + 1} 名 · ${r[0]}</b><br>选择比例：${r[1]}%`}, s);
+    el('rect', {x: pad.l, y: y + 2, width: bw, height: 22, rx: 11, fill: col, filter: isSub || i < 3 ? 'url(#vizDrop)' : 'none'}, g);
+    txt(pad.l + bw + 9, y + 17.5, r[1].toFixed(1) + '%', {size: 13.5, weight: 800, fill: isSub ? COL.coralD : (i < 3 ? COL.cobaltD : COL.muted)}, s);
+  });
+  document.getElementById('c11').appendChild(s);
+})();
+
+/* ===== 图12：4146 条社区评论民生声音高频词云（零重叠螺旋排布 + 话题切换 + 7 维度交互筛选） ===== */
+(function () {
+  const DIMS = {
+    choice:   {name:'生育选择与自主观', short:'生育选择与自主', col:'#2A62B5', pct:'20.16%'},
+    emotion:  {name:'责任、情感与孩子态度', short:'责任与情感态度', col:'#1B987B', pct:'15.61%'},
+    cost:     {name:'经济与养育成本', short:'经济与养育成本', col:'#E6523B', pct:'14.83%'},
+    policy:   {name:'社会环境与补贴政策观', short:'社会与补贴政策', col:'#D68C0E', pct:'11.34%'},
+    risk:     {name:'女性身心与生育风险', short:'女性身心与风险', col:'#7B68C4', pct:'9.50%'},
+    elder:    {name:'养老与代际家庭', short:'养老与代际家庭', col:'#9B6542', pct:'6.54%'},
+    marriage: {name:'婚姻与伴侣关系', short:'婚姻与伴侣关系', col:'#C9527A', pct:'4.87%'}
+  };
+  const SYN = {
+    '育儿补贴':'育儿补贴 / 生育补贴 / 生育津贴 / 补贴 / 发钱',
+    '带娃养娃':'养孩子 / 带孩子 / 带娃 / 养娃 / 全职妈妈 / 宝妈',
+    '养老':'养老 / 养老院 / 养老公寓 / 护理 / 护工',
+    '责任':'负责任 / 责任感 / 责任 / 负责 / 义务',
+    '不结婚':'不结婚 / 不想结婚 / 没结婚 / 不婚',
+    '不生孩子':'不生孩子 / 不生小孩 / 不要孩子 / 不生娃',
+    '不想生':'不想生 / 不愿意生 / 不打算生 / 不想生育',
+    '教育':'教育 / 学费 / 补习 / 鸡娃 / 学区房',
+    '工资收入':'工资 / 收入 / 薪资 / 月薪',
+    '幸福':'幸福感 / 幸福',
+    '没钱':'没钱 / 缺钱 / 养不起 / 穷养 / 花钱',
+    '快乐开心':'快乐 / 开心',
+    '意义价值':'意义 / 价值 / 存在感',
+    '二胎三胎':'二胎 / 三胎 / 多生',
+    '害怕恐惧':'害怕 / 恐惧 / 恐怖 / 恐育 / 恐婚',
+    '养老金':'养老金 / 退休金 / 退休',
+    '生育率':'生育率 / 少子化 / 老龄化',
+    '怀孕':'怀孕 / 妊娠 / 孕反 / 孕吐 / 备孕',
+    '时间精力':'时间精力 / 精力 / 没时间',
+    '生活压力':'压力大 / 生活压力 / 养育压力 / 工作压力',
+    '社保':'社保 / 生育险 / 五险一金',
+    '疲惫辛苦':'辛苦 / 疲惫 / 崩溃 / 太累 / 累死',
+    '生育损伤':'生育损伤 / 伤身体 / 月子病 / 漏尿 / 脱垂 / 撕裂 / 盆底肌',
+    '成长培养':'成长 / 培养 / 三观 / 人格',
+    '感情恋爱':'感情 / 恋爱 / 亲密关系',
+    '付出牺牲':'付出 / 牺牲 / 奉献',
+    '买房房贷':'买房 / 房贷 / 房子 / 住房',
+    '消费开销':'消费 / 开销 / 支出 / 代价',
+    '自由':'自由 / 个人空间',
+    '福利保障':'福利 / 保障 / 公共服务',
+    '不喜欢小孩':'不喜欢小孩 / 讨厌小孩 / 烦小孩 / 不爱小孩',
+    '自私':'自私 / 精致利己',
+    '涨价':'涨价 / 母婴涨价 / 奶粉涨价',
+    '个人选择':'自己的选择 / 个人选择 / 必选项 / 选择题',
+    '心理压力':'心理 / 精神压力 / 精神内耗 / 内耗',
+    '结婚生子':'结婚生子 / 结婚生孩',
+    '单身':'单身 / 独居',
+    '医保医疗':'医保 / 医疗',
+    '孤独':'孤独 / 寂寞',
+    '杯水车薪':'杯水车薪 / 这点钱 / 够干啥 / 聊胜于无 / 毛毛雨',
+    '单身税':'单身税 / 税收 / 纳税 / 羊毛出在羊身上',
+    '养育成本':'养育成本 / 育儿成本 / 生育成本 / 生活成本',
+    '经济压力':'经济压力 / 经济条件 / 经济负担 / 经济能力 / 经济账',
+    '原生家庭':'原生家庭 / 童年 / 童年阴影',
+    '催婚催生':'催婚 / 催生',
+    '物质条件':'物质条件 / 物质',
+    '公婆婆媳':'公婆 / 婆媳 / 爷爷奶奶 / 双方父母',
+    '自我':'自我 / 自我实现 / 做自己',
+    '伴侣':'伴侣 / 另一半 / 配偶',
+    '存款攒钱':'存款 / 攒钱 / 存钱 / 储蓄',
+    '职场歧视':'职场 / 事业 / 升职 / 晋升 / 生育歧视',
+    '独生子女':'独生子女 / 独生',
+    '产假育儿假':'产假 / 育儿假 / 陪产假',
+    '托育保姆':'托育 / 托班 / 保姆 / 隔代带娃',
+    '双休加班':'双休 / 八小时工作制 / 加班'
+  };
+  const QUOTES = {
+    '丁克':'“丁克只是个生活态度和方式……生娃一定要慎重慎重再慎重，承担起一个人的一生这个责任太大了。”',
+    '育儿补贴':'“说到底，这不是补贴不想生的人的，而是缓解本来就想生娃家庭的经济负担。”',
+    '奶粉':'“才发布三岁以下有补贴，立马奶粉尿不湿涨价。” / “一罐奶粉两三百，通常一星期不到就喝完了。”',
+    '涨价':'“商家通过调价，将补贴补给了商家自己而非消费者。”',
+    '杯水车薪':'“育儿补贴就那一点钱够干啥啊？为了一碟醋包饺子划算吗？” / “聊胜于无，这是个好的开始。”',
+    '养育成本':'“真正能解决问题的不是发钱，是减轻所有人医疗、教育成本，落实八小时工作制。”',
+    '责任':'“觉得自己不能对小孩子负责就不可以生，生下来不能给它健康正常的三观教育就是不负责任。”',
+    '生育损伤':'“像是妊娠纹、腰疼、漏尿、子宫脱垂之类的生育损伤……希望这些事实能够被看到。”',
+    '带娃养娃':'“不光是花钱！还要花费时间、精力！一天 24 小时完全不够。”',
+    '养老':'“有孩子了也不一定靠得住，没孩子就提前攒钱规划养老。”',
+    '社保':'“没交社保的话，只有 3600 那个能领，其他都领不了。”',
+    '产假育儿假':'“产假先男女都休一样的再说。” / “育儿假出台这么多年了身边没一个人休过。”',
+    '不想生':'“我觉得自己无论从精神上还是经济上都做不了一个好母亲，所以我不想生养孩子。”',
+    '不结婚':'“不是不结婚，是没有能力结婚……目前绝大多数老百姓面临的生存环境不适合婚育。”',
+    '教育':'“不想让小孩经历无止境内卷的痛苦。”',
+    '自由':'“我的生命与自由、时间与精力只属于我自己。”',
+    '单身税':'“补贴还不是从纳税人那吸收来的。” / “高福利社会肯定需要高税收兜底。”',
+    '二胎三胎':'“现在的人，一个孩子都需要专人照顾，2 个孩子根本照顾不过来。”',
+    '没钱':'“不是不爱孩子，是算完房贷、教育和日常开销，真的养不起。”',
+    '时间精力':'“下班已经筋疲力尽，哪里还有时间和精力去陪伴一个新生命。”'
+  };
+  const DEFAULT_VOICE = {
+    all:     {tag:'育儿补贴 · 民生原声', col:'#D68C0E', text:'“说到底，这不是补贴不想生的人的，而是缓解本来就想生娃家庭的经济负担。”'},
+    nobaby:  {tag:'丁克 · 民生原声', col:'#2A62B5', text:'“生娃一定要慎重慎重再慎重，承担起一个人的一生这个责任太大了。”'},
+    subsidy: {tag:'奶粉与涨价 · 民生原声', col:'#E6523B', text:'“才发布三岁以下有补贴，立马奶粉尿不湿涨价……聊胜于无，但这是个好的开始。”'}
+  };
+  const DATA = {
+    all: [
+      ['丁克',230,'5.55%','choice'],['育儿补贴',186,'4.49%','policy'],['带娃养娃',138,'3.33%','emotion'],
+      ['养老',112,'2.70%','elder'],['责任',111,'2.68%','emotion'],['不结婚',104,'2.51%','choice'],
+      ['不生孩子',99,'2.39%','choice'],['不想生',94,'2.27%','choice'],['教育',90,'2.17%','cost'],
+      ['奶粉',84,'2.03%','cost'],['工资收入',82,'1.98%','cost'],['幸福',82,'1.98%','emotion'],
+      ['没钱',77,'1.86%','cost'],['快乐开心',76,'1.83%','emotion'],['意义价值',75,'1.81%','emotion'],
+      ['痛苦',75,'1.81%','risk'],['二胎三胎',67,'1.62%','choice'],['害怕恐惧',66,'1.59%','risk'],
+      ['养老金',63,'1.52%','elder'],['生育率',62,'1.50%','policy'],['怀孕',58,'1.40%','risk'],
+      ['时间精力',58,'1.40%','cost'],['生活压力',57,'1.37%','cost'],['社保',57,'1.37%','policy'],
+      ['疲惫辛苦',55,'1.33%','risk'],['生育损伤',54,'1.30%','risk'],['成长培养',54,'1.30%','emotion'],
+      ['感情恋爱',53,'1.28%','marriage'],['婚姻',52,'1.25%','marriage'],['付出牺牲',52,'1.25%','emotion'],
+      ['买房房贷',50,'1.21%','cost'],['消费开销',50,'1.21%','cost'],['自由',50,'1.21%','choice'],
+      ['不婚不育',49,'1.18%','choice'],['福利保障',49,'1.18%','policy'],['不喜欢小孩',47,'1.13%','emotion'],
+      ['自私',46,'1.11%','emotion'],['离婚',46,'1.11%','marriage'],['涨价',46,'1.11%','cost'],
+      ['个人选择',46,'1.11%','choice'],['心理压力',45,'1.09%','risk'],['结婚生子',44,'1.06%','choice'],
+      ['单身',43,'1.04%','choice'],['医保医疗',41,'0.99%','policy'],['孤独',38,'0.92%','emotion'],
+      ['杯水车薪',36,'0.87%','policy'],['单身税',34,'0.82%','policy'],['养育成本',33,'0.80%','cost'],
+      ['焦虑',33,'0.80%','risk'],['经济压力',33,'0.80%','cost'],['原生家庭',33,'0.80%','elder'],
+      ['催婚催生',32,'0.77%','choice'],['物质条件',32,'0.77%','cost'],['公婆婆媳',31,'0.75%','elder'],
+      ['自我',31,'0.75%','choice'],['伴侣',30,'0.72%','marriage'],['存款攒钱',29,'0.70%','cost'],
+      ['职场歧视',27,'0.65%','risk'],['独生子女',26,'0.63%','choice'],['产假育儿假',17,'0.41%','policy'],
+      ['托育保姆',17,'0.41%','elder']
+    ],
+    nobaby: [
+      ['丁克',225,'8.31%','choice'],['责任',107,'3.95%','emotion'],['带娃养娃',105,'3.88%','emotion'],
+      ['养老',100,'3.69%','elder'],['不结婚',89,'3.29%','choice'],['不生孩子',88,'3.25%','choice'],
+      ['教育',77,'2.84%','cost'],['幸福',75,'2.77%','emotion'],['快乐开心',74,'2.73%','emotion'],
+      ['痛苦',72,'2.66%','risk'],['不想生',68,'2.51%','choice'],['意义价值',65,'2.40%','emotion'],
+      ['害怕恐惧',61,'2.25%','risk'],['没钱',58,'2.14%','cost'],['怀孕',55,'2.03%','risk'],
+      ['生育损伤',54,'1.99%','risk'],['时间精力',53,'1.96%','cost'],['成长培养',52,'1.92%','emotion'],
+      ['生活压力',49,'1.81%','cost'],['自由',49,'1.81%','choice'],['疲惫辛苦',49,'1.81%','risk'],
+      ['婚姻',48,'1.77%','marriage'],['付出牺牲',48,'1.77%','emotion'],['感情恋爱',48,'1.77%','marriage'],
+      ['不喜欢小孩',47,'1.74%','emotion'],['不婚不育',46,'1.70%','choice'],['自私',45,'1.66%','emotion'],
+      ['个人选择',43,'1.59%','choice'],['心理压力',42,'1.55%','risk'],['离婚',41,'1.51%','marriage'],
+      ['孤独',37,'1.37%','emotion'],['结婚生子',37,'1.37%','choice'],['工资收入',34,'1.26%','cost'],
+      ['消费开销',33,'1.22%','cost'],['焦虑',32,'1.18%','risk'],['单身',32,'1.18%','choice'],
+      ['物质条件',32,'1.18%','cost'],['经济压力',32,'1.18%','cost'],['原生家庭',32,'1.18%','elder'],
+      ['伴侣',30,'1.11%','marriage'],['自我',30,'1.11%','choice'],['催婚催生',29,'1.07%','choice'],
+      ['公婆婆媳',29,'1.07%','elder'],['买房房贷',27,'1.00%','cost'],['独立',27,'1.00%','choice'],
+      ['陪伴亲情',27,'1.00%','emotion'],['基因遗传',26,'0.96%','choice'],['二胎三胎',26,'0.96%','choice'],
+      ['尊重平等',25,'0.92%','marriage'],['职场歧视',23,'0.85%','risk'],['为自己而活',21,'0.78%','choice'],
+      ['坐月子',20,'0.74%','risk'],['分娩',19,'0.70%','risk'],['抑郁',17,'0.63%','risk'],
+      ['家务分工',16,'0.59%','marriage']
+    ],
+    subsidy: [
+      ['育儿补贴',181,'12.58%','policy'],['奶粉',74,'5.14%','cost'],['社保',52,'3.61%','policy'],
+      ['生育率',50,'3.47%','policy'],['工资收入',48,'3.34%','cost'],['涨价',46,'3.20%','cost'],
+      ['二胎三胎',41,'2.85%','choice'],['养老金',39,'2.71%','elder'],['杯水车薪',36,'2.50%','policy'],
+      ['单身税',33,'2.29%','policy'],['带娃养娃',33,'2.29%','emotion'],['医保医疗',29,'2.02%','policy'],
+      ['福利保障',29,'2.02%','policy'],['不想生',26,'1.81%','choice'],['买房房贷',23,'1.60%','cost'],
+      ['独生子女',20,'1.39%','choice'],['没钱',19,'1.32%','cost'],['消费开销',17,'1.18%','cost'],
+      ['尿不湿',17,'1.18%','cost'],['不结婚',15,'1.04%','choice'],['养育成本',13,'0.90%','cost'],
+      ['教育',13,'0.90%','cost'],['计划生育',13,'0.90%','policy'],['产假育儿假',12,'0.83%','policy'],
+      ['养老',12,'0.83%','elder'],['单身',11,'0.76%','choice'],['不生孩子',11,'0.76%','choice'],
+      ['意义价值',10,'0.69%','emotion'],['幼儿园',10,'0.69%','cost'],['公平分配',8,'0.56%','policy'],
+      ['生活压力',8,'0.56%','cost'],['结婚生子',7,'0.49%','choice'],['幸福',7,'0.49%','emotion'],
+      ['疲惫辛苦',6,'0.42%','risk'],['分娩',5,'0.35%','risk'],['离婚',5,'0.35%','marriage'],
+      ['托育保姆',5,'0.35%','elder'],['双休加班',5,'0.35%','cost'],['负担',5,'0.35%','cost'],
+      ['感情恋爱',5,'0.35%','marriage'],['存款攒钱',5,'0.35%','cost'],['时间精力',5,'0.35%','cost'],
+      ['丁克',5,'0.35%','choice'],['坐月子',4,'0.28%','risk'],['职场歧视',4,'0.28%','risk'],
+      ['付出牺牲',4,'0.28%','emotion']
+    ]
+  };
+
+  let curMode = 'all', activeDim = null;
+  const legendBox = document.getElementById('wcLegend');
+  const voiceBox = document.getElementById('wcVoice');
+
+  function setVoice(tag, col, text) {
+    voiceBox.innerHTML = `<span class="wc-voice-tag" style="background:${col}">${tag}</span><span class="wc-voice-text">${text}</span>`;
+  }
+
+  Object.keys(DIMS).forEach(k => {
+    const d = DIMS[k];
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'wc-pill'; btn.dataset.dim = k;
+    btn.innerHTML = `<i style="background:${d.col}"></i>${d.short}`;
+    btn.addEventListener('click', () => {
+      activeDim = (activeDim === k) ? null : k;
+      syncDimHighlight();
+    });
+    legendBox.appendChild(btn);
+  });
+
+  function syncDimHighlight() {
+    legendBox.querySelectorAll('.wc-pill').forEach(b => {
+      b.classList.toggle('on', activeDim === b.dataset.dim);
+      b.classList.toggle('dim', activeDim !== null && activeDim !== b.dataset.dim);
+    });
+    document.querySelectorAll('#c-wc .wc-word').forEach(w => {
+      const match = activeDim === null || w.dataset.dim === activeDim;
+      w.classList.toggle('dim', !match);
+      w.classList.toggle('hl', activeDim !== null && match);
+    });
+  }
+
+  function inCloud(px, py) {
+    const puffs = [
+      [570, 174, 240, 158],
+      [340, 218, 178, 124],
+      [800, 214, 182, 126],
+      [186, 290, 146, 90],
+      [954, 288, 148, 92],
+      [420, 316, 205, 72],
+      [720, 316, 205, 72],
+      [570, 326, 245, 66]
+    ];
+    for (let i = 0; i < puffs.length; i++) {
+      const [cx, cy, rx, ry] = puffs[i];
+      const dx = (px - cx) / rx, dy = (py - cy) / ry;
+      if (dx * dx + dy * dy <= 1.0) return true;
+    }
+    return false;
+  }
+
+  function boxInCloud(l, r, top, bot) {
+    const mx = (l + r) / 2, my = (top + bot) / 2;
+    return inCloud(l, top) && inCloud(r, top) && inCloud(l, bot) && inCloud(r, bot) &&
+           inCloud(mx, top) && inCloud(mx, bot) && inCloud(l, my) && inCloud(r, my);
+  }
+
+  function layoutWords(items) {
+    const W = 1140, H = 420, cx0 = 570, cy0 = 248;
+    const maxF = items[0][1], minF = items[items.length - 1][1];
+    const isSmallSet = items.length <= 48;
+    const minFs = isSmallSet ? 16 : 14.5;
+    const spanFs = isSmallSet ? 46 : 42.5;
+    const powExp = isSmallSet ? 0.72 : 0.84;
+    const placed = [];
+    const results = [];
+
+    items.forEach((item, idx) => {
+      const [word, freq, pct, dim] = item;
+      const t = maxF === minF ? 1 : (freq - minF) / (maxF - minF);
+      const fs = Math.round((minFs + Math.pow(t, powExp) * spanFs) * 10) / 10;
+      const padX = idx < 3 ? 7.5 : (idx < 14 ? 5 : 3.5);
+      const padY = idx < 3 ? 3.8 : 2.4;
+      const lsFactor = word.length <= 2 && idx < 16 ? 1.07 : 1.02;
+      const bw = word.length * fs * lsFactor + padX * 2;
+      const bh = fs * 1.11 + padY * 2;
+      const startAngle = idx * 2.399963;
+
+      let ok = false, fx = cx0, fy = cy0;
+      for (let step = 0; step < 9600; step++) {
+        const ang = startAngle + step * 0.17;
+        const rad = idx === 0 ? 0 : (3.9 * Math.sqrt(step));
+        const x = cx0 + Math.cos(ang) * rad * 1.56;
+        const y = cy0 + Math.sin(ang) * rad * 0.78;
+        const l = x - bw / 2, r = x + bw / 2, top = y - bh / 2, bot = y + bh / 2;
+        if (l < 36 || r > W - 36 || top < 14 || bot > H - 22) continue;
+        if (!boxInCloud(l, r, top, bot)) continue;
+        let hit = false;
+        for (let j = 0; j < placed.length; j++) {
+          const p = placed[j];
+          if (!(r <= p.l || l >= p.r || bot <= p.top || top >= p.bot)) { hit = true; break; }
+        }
+        if (!hit) {
+          placed.push({l, r, top, bot});
+          fx = x; fy = y; ok = true; break;
+        }
+      }
+      if (ok) results.push({word, freq, pct, dim, fs, x: fx, y: fy, idx});
+    });
+    return {W, H, results};
+  }
+
+  function renderWC(mode) {
+    curMode = mode;
+    const box = document.getElementById('c-wc'); box.innerHTML = '';
+    const items = DATA[mode];
+    const {W, H, results} = layoutWords(items);
+    const s = svg(W, H);
+
+    // Sculptural dreamy wool-felt cumulus cloud backdrop melting softly into the canvas
+    const defs = el('defs', {}, s);
+    const cloudFill = el('linearGradient', {id: 'wcCloudFill', x1: '0%', y1: '0%', x2: '0%', y2: '100%'}, defs);
+    el('stop', {offset: '0%', 'stop-color': '#FFFFFF', 'stop-opacity': '0.84'}, cloudFill);
+    el('stop', {offset: '58%', 'stop-color': mode === 'subsidy' ? '#FFFBF0' : '#F8FBFF', 'stop-opacity': '0.68'}, cloudFill);
+    el('stop', {offset: '100%', 'stop-color': mode === 'nobaby' ? '#EDF4FE' : '#FDF2EC', 'stop-opacity': '0.52'}, cloudFill);
+
+    const cloudGlow = el('filter', {id: 'wcCloudGlow', x: '-10%', y: '-12%', width: '120%', height: '128%'}, defs);
+    el('feDropShadow', {dx: '0', dy: '14', stdDeviation: '18', 'flood-color': '#2A62B5', 'flood-opacity': '0.09'}, cloudGlow);
+
+    const heroShadow = el('filter', {id: 'wcHeroShadow', x: '-12%', y: '-14%', width: '124%', height: '132%'}, defs);
+    el('feDropShadow', {dx: '0', dy: '3', stdDeviation: '3.2', 'flood-color': '#1E2C48', 'flood-opacity': '0.13'}, heroShadow);
+
+    const cloudD = 'M 186,386 C 84,386 40,334 50,272 C 60,214 116,188 176,194 C 198,122 270,84 356,96 C 408,32 488,12 570,12 C 652,12 734,32 786,94 C 872,82 946,122 968,192 C 1028,186 1082,212 1092,270 C 1102,332 1058,386 954,386 C 858,393 710,398 570,398 C 430,398 282,393 186,386 Z';
+
+    // Soft puffy cloud body + stitched wool-felt dashed silhouette
+    el('path', {d: cloudD, fill: 'url(#wcCloudFill)', filter: 'url(#wcCloudGlow)'}, s);
+    el('path', {
+      d: cloudD, fill: 'none',
+      stroke: mode === 'subsidy' ? 'rgba(214,140,14,0.22)' : 'rgba(42,98,181,0.18)',
+      'stroke-width': '1.8', 'stroke-dasharray': '7 6', 'stroke-linecap': 'round'
+    }, s);
+
+    // Subtle floating wool-felt cloudlets & sparkles for storybook atmosphere
+    el('path', {d: 'M 122,128 C 102,128 92,112 104,100 C 110,84 134,82 146,92 C 160,82 184,88 188,104 C 202,106 206,128 188,128 Z', fill: 'rgba(255,255,255,0.72)', stroke: 'rgba(42,98,181,0.14)', 'stroke-width': '1.2', 'stroke-dasharray': '4 4'}, s);
+    el('path', {d: 'M 968,116 C 952,116 944,104 954,94 C 960,80 980,78 990,88 C 1002,80 1020,86 1024,98 C 1034,100 1038,116 1024,116 Z', fill: 'rgba(255,255,255,0.72)', stroke: 'rgba(230,82,59,0.15)', 'stroke-width': '1.2', 'stroke-dasharray': '4 4'}, s);
+    el('path', {d: 'M 254,58 L 258,68 L 268,72 L 258,76 L 254,86 L 250,76 L 240,72 L 250,68 Z', fill: '#EEA51F', opacity: '0.68'}, s);
+    el('path', {d: 'M 888,52 L 891,60 L 899,63 L 891,66 L 888,74 L 885,66 L 877,63 L 885,60 Z', fill: '#2A62B5', opacity: '0.52'}, s);
+    el('circle', {cx: '218', cy: '94', r: '4', fill: '#E6523B', opacity: '0.45'}, s);
+    el('circle', {cx: '922', cy: '86', r: '3.8', fill: '#1B987B', opacity: '0.45'}, s);
+
+    const modeLabel = mode === 'all' ? '全部 4146 条评论' : (mode === 'nobaby' ? '“为什么不生小孩” 2707 条' : '“育儿补贴” 1439 条');
+
+    results.forEach(d => {
+      const dm = DIMS[d.dim];
+      const isHero = d.idx < 14;
+      const isMid = d.idx >= 14 && d.idx < 34;
+      const fontFam = isHero
+        ? '"Source Han Serif SC Heavy","Noto Serif SC Black","Noto Serif SC","STZhongsong","Songti SC",serif'
+        : (isMid
+          ? '"Noto Serif SC SemiBold","Noto Serif SC","STZhongsong","Songti SC",serif'
+          : '"Alibaba PuHuiTi M","Noto Sans SC Medium","PingFang SC","Microsoft YaHei",sans-serif');
+      const weight = isHero ? 900 : (isMid ? 700 : 600);
+      const syn = SYN[d.word] ? `<br><span style="color:#B9C4D8">归并词：${SYN[d.word]}</span>` : '';
+      const q = QUOTES[d.word] ? `<br><span style="display:block;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(255,255,255,0.2);color:#FFE8BF">${QUOTES[d.word]}</span>` : '';
+      const tipHtml = `<b style="font-size:13.5px">${d.word}</b> <span style="display:inline-block;padding:0 6px;border-radius:999px;background:${dm.col};font-size:10.5px;margin-left:4px">${dm.short}</span><br>出现 <b>${d.freq} 条</b>评论（占${modeLabel}的 <b>${d.pct}</b>）${syn}${q}`;
+
+      const g = el('g', {class: 'tgt wc-word', 'data-dim': d.dim, 'data-tip': tipHtml}, s);
+      const tAttrs = {
+        x: d.x.toFixed(1),
+        y: (d.y + d.fs * 0.35).toFixed(1),
+        'text-anchor': 'middle',
+        'font-size': d.fs,
+        'font-weight': weight,
+        fill: dm.col,
+        'font-family': fontFam,
+        'paint-order': 'stroke',
+        stroke: 'rgba(255,254,251,0.92)',
+        'stroke-width': d.fs > 34 ? '4.8' : (d.fs > 22 ? '3.4' : '2.4'),
+        'stroke-linejoin': 'round'
+      };
+      if (d.word.length <= 2 && d.idx < 16) tAttrs['letter-spacing'] = '0.05em';
+      if (d.idx < 6) tAttrs.filter = 'url(#wcHeroShadow)';
+      const t = el('text', tAttrs, g);
+      t.textContent = d.word;
+
+      g.addEventListener('mouseenter', () => {
+        if (QUOTES[d.word]) setVoice(`${d.word} · 社区原声`, dm.col, QUOTES[d.word]);
+        else setVoice(`${d.word} · ${dm.short}`, dm.col, `在${modeLabel}中共被提及 ${d.freq} 次，占比 ${d.pct}${SYN[d.word] ? '，归并表达含：' + SYN[d.word] : ''}。`);
+      });
+      g.addEventListener('click', () => {
+        activeDim = (activeDim === d.dim) ? null : d.dim;
+        syncDimHighlight();
+      });
+    });
+
+    box.appendChild(s);
+    const dv = DEFAULT_VOICE[mode];
+    setVoice(dv.tag, dv.col, dv.text);
+    syncDimHighlight();
+    bindTip();
+  }
+
+  document.querySelectorAll('#wcSwitch button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#wcSwitch button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      renderWC(b.dataset.mode);
+    });
+  });
+
+  renderWC('all');
+})();
+
+/* ===== 图13：真实中国国家地图 (Albers 投影 + 南海诸岛九段线附图，紧凑裁剪满幅展示) ===== */
+(function () {
+  const byName = {};
+  PROV31.slice(1).forEach(p => { byName[p[0]] = {cost: p[1], cov: p[2]}; });
+  const mapData = window.CHINA_MAP_DATA;
+  const s = document.createElementNS(NS, 'svg');
+  s.setAttribute('viewBox', '74 10 774 612');
+
+  function mapColor(name) {
+    const d = byName[name];
+    if (!d) return '#E6E3DC';
+    if (d.cov < 9.0) return '#E6523B';
+    if (d.cov < 12.5) return '#F59B82';
+    if (d.cov < 15.0) return '#F5CE6B';
+    return '#2A62B5';
+  }
+  const labelShift = {
+    '北京':[4,-16], '天津':[18,3], '河北':[8,16], '山西':[-7,2], '上海':[24,2], '江苏':[14,-4],
+    '浙江':[14,6], '广东':[4,12], '甘肃':[8,10], '内蒙古':[0,22], '陕西':[0,10],
+    '香港':[18,12], '澳门':[-12,18], '海南':[0,8], '宁夏':[0,4], '台湾':[16,4]
+  };
+  const showLabel = new Set(['新疆','西藏','青海','甘肃','内蒙古','黑龙江','吉林','辽宁','北京','上海','江苏','浙江','广东','广西','云南','四川','贵州','湖南','湖北','河南','山东','陕西','山西','河北','安徽','江西','福建','重庆','海南','宁夏','台湾']);
+
+  const mapLayer = el('g', {filter: 'url(#mapFloat)'}, s);
+  mapData.provs.forEach(p => {
+    const d = byName[p.name], fill = mapColor(p.name);
+    const tipStr = d
+      ? `<b>${p.name}</b><br>每孩月均分摊成本：${d.cost.toFixed(2)} 元<br>300 元/月覆盖率：<b>${d.cov.toFixed(2)}%</b>`
+      : `<b>${p.name}</b><br>暂缺同口径统计数据`;
+    const g = el('g', {class: 'tgt', 'data-tip': tipStr}, mapLayer);
+    el('path', {d: p.d, fill, stroke: '#FBF8F3', 'stroke-width': 1.2, 'stroke-linejoin': 'round'}, g);
+  });
+
+  mapData.provs.forEach(p => {
+    if (!showLabel.has(p.name)) return;
+    const d = byName[p.name], sh = labelShift[p.name] || [0, 0];
+    const lx = p.cx + sh[0], ly = p.cy + sh[1];
+    const darkBg = d && (d.cov < 9.0 || d.cov >= 15.0) && !['北京','上海','天津','台湾','江苏','浙江'].includes(p.name);
+    const col = darkBg ? '#FFFFFF' : '#171B24';
+    const halo = darkBg
+      ? {'paint-order':'stroke', stroke:'rgba(23,27,36,0.28)', 'stroke-width':'2.4', 'stroke-linejoin':'round'}
+      : {'paint-order':'stroke', stroke:'rgba(251,248,243,0.92)', 'stroke-width':'3.2', 'stroke-linejoin':'round'};
+    txt(lx, ly, p.name, {anchor: 'middle', size: 11, weight: 700, fill: col, attrs: halo}, s);
+    if (d && ['上海','北京','浙江','广东','西藏','甘肃','贵州','四川','河南','黑龙江','新疆'].includes(p.name)) {
+      txt(lx, ly + 12, d.cov.toFixed(1) + '%', {anchor: 'middle', size: 10, weight: 800, fill: darkBg ? '#F5F7FA' : COL.coralD, attrs: halo}, s);
+    }
+  });
+
+  const defs = el('defs', {}, s);
+  const cp = el('clipPath', {id: 'scsClip'}, defs);
+  el('rect', {x: 720, y: 426, width: 114, height: 146, rx: 6}, cp);
+  el('rect', {x: 720, y: 426, width: 114, height: 146, rx: 6, fill: 'rgba(230,240,252,0.72)', stroke: 'rgba(42,98,181,0.35)', 'stroke-width': 1.1}, s);
+  const scsG = el('g', {'clip-path': 'url(#scsClip)'}, s);
+  mapData.scsLand.forEach(d => el('path', {d, fill: '#E2DDD4', stroke: '#FBF8F3', 'stroke-width': 0.7}, scsG));
+  mapData.scsDash.forEach(d => el('path', {d, fill: 'none', stroke: '#2A62B5', 'stroke-width': 1.4, 'stroke-linecap': 'round'}, scsG));
+  txt(777, 564, '南海诸岛', {anchor: 'middle', size: 10, fill: COL.cobaltD, weight: 700}, s);
+
+  const legs = [
+    ['< 9% 高成本低覆盖','#E6523B'],
+    ['9%—12.5%','#F59B82'],
+    ['12.5%—15%','#F5CE6B'],
+    ['≥ 15% 高覆盖','#2A62B5'],
+    ['暂缺','#E6E3DC']
+  ];
+  let lx = 166;
+  legs.forEach(([l, c]) => {
+    el('rect', {x: lx, y: 598, width: 14, height: 14, rx: 3.5, fill: c}, s);
+    txt(lx + 19, 610, l, {size: 12.6, weight: 600, fill: COL.ink2}, s);
+    lx += (l.length * 10.8 + 38);
+  });
+  document.getElementById('c12').appendChild(s);
+})();
+
+/* ===== 图13：各地补贴孩次梯度斜率图 ===== */
+(function () {
+  const series = [
+    {n:'呼和浩特', v:[1.00, 5.00, 10.00], c:COL.coral, w:3.8},
+    {n:'湖北天门', v:[1.08, 3.11, 3.93], c:COL.cobalt, w:3.4},
+    {n:'济南', v:[1.08, 2.16, 2.16], c:COL.emerald, w:3.0},
+    {n:'郑州', v:[0.20, 0.50, 1.50], c:COL.saffronD, w:2.8},
+    {n:'宁夏', v:[null, 0.92, 1.12], c:COL.plum, w:2.6},
+    {n:'国家标准', v:[1.08, 1.08, 1.08], c:COL.ink, w:3.0, dash:'6 4'}
+  ];
+  const w = 680, h = 345, pad = {l: 102, r: 142, t: 36, b: 34};
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b, s = svg(w, h);
+  const xs = [pad.l, pad.l + iw * 0.5, pad.l + iw], axes = ['一孩', '二孩', '三孩及以上'];
+  const yAt = v => pad.t + ih - (Math.sqrt(v) / Math.sqrt(10.5)) * ih;
+
+  xs.forEach((x, idx) => {
+    el('line', {x1: x, y1: pad.t, x2: x, y2: pad.t + ih, stroke: 'rgba(23,27,36,0.16)', 'stroke-width': 1.6}, s);
+    txt(x, pad.t - 13, axes[idx], {anchor: 'middle', size: 15, weight: 800, fill: COL.ink}, s);
+  });
+  const rightYAdjust = [0, 0, -2, -6, 17, 2];
+  series.forEach((sr, si) => {
+    const pts = [];
+    sr.v.forEach((val, j) => { if (val !== null) pts.push([xs[j], yAt(val), val, j]); });
+    const g = el('g', {class: 'tgt', 'data-tip': `<b>${sr.n}</b><br>一孩：${sr.v[0]===null?'未覆盖':sr.v[0]+'万'}｜二孩：${sr.v[1]}万｜三孩+：${sr.v[2]}万`}, s);
+    el('polyline', {class: 'anim-line', points: pts.map(p => `${p[0]},${p[1]}`).join(' '), fill: 'none', stroke: sr.c, 'stroke-width': sr.w, 'stroke-dasharray': sr.dash || 'none', 'stroke-linecap': 'round'}, g);
+    pts.forEach(p => el('circle', {cx: p[0], cy: p[1], r: 5.5, fill: '#fff', stroke: sr.c, 'stroke-width': 2.8}, g));
+    if (si === 0) txt(xs[0] - 10, yAt(1.00) - 2, '1.00—1.08万', {anchor: 'end', size: 12, fill: COL.muted}, s);
+    if (si === 3) txt(xs[0] - 10, yAt(0.20) + 4, '郑州 0.20万', {anchor: 'end', size: 12, fill: COL.saffronD}, s);
+    const last = pts[pts.length - 1];
+    txt(xs[2] + 12, last[1] + 4 + rightYAdjust[si], `${sr.n} · ${last[2].toFixed(2)}万`, {size: 13, weight: si <= 1 || si === 5 ? 700 : 500, fill: sr.c}, s);
+  });
+  txt(pad.l - 34, h - 10, '注：纵轴采用平方根刻度，以便清晰辨识 10 万元与 1—4 万元梯次变化。', {size: 11.5, fill: COL.muted}, s);
+  document.getElementById('c13').appendChild(s);
+})();
+
+/* ===== 图14：天门出生人口柱 + 双折线复合图 ===== */
+(function () {
+  const yrs = [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+  const tm = [17201,18528,18019,15733,13853,10813,8670,7270,6168,7217,7357];
+  const tmG = [null,7.71,-2.75,-12.69,-11.95,-21.94,-19.82,-16.15,-15.16,17.01,1.94];
+  const natG = [-1.90,7.92,-3.53,-11.61,-3.81,-18.09,-11.50,-9.98,-5.65,5.76,-16.98];
+
+  const w = 680, h = 340, pad = {l: 48, r: 52, t: 36, b: 48};
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b, s = svg(w, h);
+  const step = iw / yrs.length, xAt = i => pad.l + step * (i + 0.5);
+  const yL = v => pad.t + ih - (v / 22000) * ih, yR = v => pad.t + ih - ((v + 25) / 50) * ih;
+
+  [0, 5000, 10000, 15000, 20000].forEach(v => {
+    el('line', {x1: pad.l, y1: yL(v), x2: pad.l + iw, y2: yL(v), stroke: COL.grid}, s);
+    txt(pad.l - 7, yL(v) + 4, v === 0 ? '0' : (v / 10000).toFixed(1) + '万', {anchor: 'end', size: 11.5, fill: COL.cobaltD}, s);
+  });
+  [-20, -10, 0, 10, 20].forEach(v => {
+    if (v === 0) el('line', {x1: pad.l, y1: yR(0), x2: pad.l + iw, y2: yR(0), stroke: 'rgba(23,27,36,0.22)', 'stroke-dasharray': '3 3'}, s);
+    txt(pad.l + iw + 7, yR(v) + 4, v + '%', {size: 11.5, fill: COL.coralD}, s);
+  });
+  txt(pad.l, pad.t - 14, '天门出生人口（人）', {size: 12.5, weight: 700, fill: COL.cobaltD}, s);
+  txt(pad.l + iw, pad.t - 14, '同比增速（%）', {anchor: 'end', size: 12.5, weight: 700, fill: COL.coralD}, s);
+
+  const bw = 30;
+  const barGrp = el('g', {class: 'series-grp', 'data-series': 'tm-bar'}, s);
+  tm.forEach((v, i) => {
+    const cx = xAt(i), col = i >= 9 ? 'url(#gCoralV)' : 'url(#gCobaltSoftV)';
+    const g = el('g', {class: 'tgt', 'data-tip': `<b>${yrs[i]}年</b><br>天门出生：${v.toLocaleString()} 人<br>天门同比：${tmG[i]===null?'基准年':tmG[i]+'%'}｜全国：${natG[i]}%`}, barGrp);
+    el('rect', {x: cx - bw / 2, y: yL(v), width: bw, height: yL(0) - yL(v), rx: 7, fill: col, opacity: i >= 9 ? 0.42 : 0.28}, g);
+    if (i === 1 || i === 8 || i === 9 || i === 10) txt(cx, yL(v) - 6, v.toLocaleString(), {anchor: 'middle', size: 10.5, weight: 700, fill: i >= 9 ? COL.coralD : COL.cobaltD}, barGrp);
+  });
+
+  const natGrp = el('g', {class: 'series-grp', 'data-series': 'nat-line'}, s);
+  el('polyline', {points: natG.map((v, i) => `${xAt(i)},${yR(v)}`).join(' '), fill: 'none', stroke: COL.cobalt, 'stroke-width': 2.6, 'stroke-dasharray': '5 4'}, natGrp);
+  natG.forEach((v, i) => {
+    const g = el('g', {class: 'tgt', 'data-tip': `<b>${yrs[i]}年全国同比增速</b><br>全国：<b>${v}%</b>`}, natGrp);
+    el('circle', {cx: xAt(i), cy: yR(v), r: i === 10 ? 4.4 : 2.8, fill: COL.cobalt, stroke: '#fff', 'stroke-width': 1}, g);
+  });
+  txt(xAt(10), yR(-16.98) + 16, '全国 -17.0%', {anchor: 'end', size: 12, weight: 700, fill: COL.cobaltD}, natGrp);
+
+  const tmGrp = el('g', {class: 'series-grp', 'data-series': 'tm-line'}, s);
+  el('polyline', {class: 'anim-line', points: tmG.slice(1).map((v, idx) => `${xAt(idx + 1)},${yR(v)}`).join(' '), fill: 'none', stroke: COL.coral, 'stroke-width': 3.7, 'stroke-linecap': 'round'}, tmGrp);
+  el('circle', {cx: xAt(9), cy: yR(17.01), r: 12, fill: 'rgba(230,82,59,0.20)'}, tmGrp);
+
+  yrs.forEach((yr, i) => {
+    if (i % 2 === 0 || i === 9 || i === 10) txt(xAt(i), pad.t + ih + 22, yr, {anchor: 'middle', size: 11.5}, s);
+    if (tmG[i] !== null) {
+      const g = el('g', {class: 'tgt', 'data-tip': `<b>${yr}年同比增速</b><br>天门：<b>${tmG[i]}%</b><br>全国：${natG[i]}%`}, tmGrp);
+      el('circle', {cx: xAt(i), cy: yR(tmG[i]), r: i >= 9 ? 5.4 : 3.8, fill: COL.coral, stroke: '#fff', 'stroke-width': 1.2}, g);
+    }
+  });
+  txt(xAt(9), yR(17.01) - 12, '天门 +17.0%', {anchor: 'middle', size: 12.5, weight: 800, fill: COL.coralD}, tmGrp);
+  txt(xAt(10), yR(1.94) - 11, '+1.9%', {anchor: 'middle', size: 12.5, weight: 800, fill: COL.coralD}, tmGrp);
+
+  function highlightC14(key) {
+    s.querySelectorAll('.series-grp').forEach(g => g.classList.toggle('dim', key !== null && g.dataset.series !== key));
+    s.querySelectorAll('.leg-item').forEach(l => {
+      l.classList.toggle('dim', key !== null && l.dataset.series !== key);
+      l.classList.toggle('on', key !== null && l.dataset.series === key);
+    });
+  }
+  const c14Legs = [
+    {k:'tm-bar', x: pad.l, w: 100, draw: g => { el('rect', {x: pad.l, y: h - 14, width: 11, height: 11, rx: 2, fill: 'rgba(42,98,181,0.38)'}, g); txt(pad.l + 16, h - 5, '天门出生人口', {size: 11.5}, g); }},
+    {k:'tm-line', x: pad.l + 112, w: 112, draw: g => { el('line', {x1: pad.l + 114, y1: h - 9, x2: pad.l + 136, y2: h - 9, stroke: COL.coral, 'stroke-width': 3}, g); txt(pad.l + 142, h - 5, '天门同比增速', {size: 11.5}, g); }},
+    {k:'nat-line', x: pad.l + 236, w: 112, draw: g => { el('line', {x1: pad.l + 240, y1: h - 9, x2: pad.l + 262, y2: h - 9, stroke: COL.cobalt, 'stroke-width': 2.4, 'stroke-dasharray': '5 3'}, g); txt(pad.l + 268, h - 5, '全国同比增速', {size: 11.5}, g); }}
+  ];
+  c14Legs.forEach(item => {
+    const lg = el('g', {class: 'leg-item', 'data-series': item.k}, s);
+    el('rect', {class: 'leg-bg', x: item.x - 6, y: h - 20, width: item.w, height: 22, rx: 11}, lg);
+    item.draw(lg);
+    lg.addEventListener('mouseenter', () => highlightC14(item.k));
+    lg.addEventListener('mouseleave', () => highlightC14(null));
+  });
+  document.getElementById('c14').appendChild(s);
+})();
+
+/* ===== 图15：天门综合补贴桑基图 ===== */
+(function () {
+  const datasets = {
+    two: {
+      sources: [
+        {id:'s1', name:'生育购房认购券', v:6.00, target:'t1', col:COL.cobalt},
+        {id:'s2', name:'其他叠加购房补贴', v:6.52, target:'t1', col:'#5A8FD4'},
+        {id:'s3', name:'结婚登记购房券', v:6.00, target:'t1', col:COL.emerald},
+        {id:'s4', name:'现金育儿补贴', v:2.88, target:'t2', col:COL.coral},
+        {id:'s5', name:'一次性奖励+分娩补助', v:0.23, target:'t2', col:COL.saffron},
+        {id:'s6', name:'产假生活补助', v:0.48, target:'t3', col:COL.plum}
+      ],
+      targets: [
+        {id:'t1', name:'住房与婚恋置业减负', col:COL.cobalt},
+        {id:'t2', name:'日常育儿与分娩支出', col:COL.coral},
+        {id:'t3', name:'产假期间收入保障', col:COL.plum}
+      ]
+    },
+    three: {
+      sources: [
+        {id:'s1', name:'生育购房认购券', v:12.00, target:'t1', col:COL.cobalt},
+        {id:'s2', name:'其他叠加购房补贴', v:6.58, target:'t1', col:'#5A8FD4'},
+        {id:'s3', name:'结婚登记购房券', v:6.00, target:'t1', col:COL.emerald},
+        {id:'s4', name:'现金育儿补贴', v:3.60, target:'t2', col:COL.coral},
+        {id:'s5', name:'一次性奖励+分娩补助', v:0.33, target:'t2', col:COL.saffron},
+        {id:'s6', name:'产假生活补助', v:0.48, target:'t3', col:COL.plum}
+      ],
+      targets: [
+        {id:'t1', name:'住房与婚恋置业减负', col:COL.cobalt},
+        {id:'t2', name:'日常育儿与分娩支出', col:COL.coral},
+        {id:'t3', name:'产假期间收入保障', col:COL.plum}
+      ]
+    }
+  };
+  function renderSankey(mode) {
+    const box = document.getElementById('c15'); box.innerHTML = '';
+    const ds = datasets[mode], total = ds.sources.reduce((a, b) => a + b.v, 0);
+    const w = 1020, h = 295, padY = 18, usableH = h - padY * 2 - 5 * 11;
+    const xL = 252, xR = 735, nodeW = 18, scale = usableH / total;
+    const s = svg(w, h), defs = el('defs', {}, s);
+
+    let cyL = padY; const srcPos = {};
+    ds.sources.forEach(item => { const nh = Math.max(7, item.v * scale); srcPos[item.id] = {y: cyL, h: nh, item}; cyL += nh + 11; });
+    const tTotals = {}; ds.targets.forEach(t => { tTotals[t.id] = 0; });
+    ds.sources.forEach(it => { tTotals[it.target] += it.v; });
+    const tGap = 20, tUsable = h - padY * 2 - (ds.targets.length - 1) * tGap, tScale = tUsable / total;
+    let cyR = padY; const tgtPos = {};
+    ds.targets.forEach(t => { const nh = Math.max(11, tTotals[t.id] * tScale); tgtPos[t.id] = {y: cyR, h: nh, curY: cyR, total: tTotals[t.id], item: t}; cyR += nh + tGap; });
+
+    ds.sources.forEach((item, idx) => {
+      const sp = srcPos[item.id], tp = tgtPos[item.target], rh = Math.max(4, item.v * tScale);
+      const y1a = sp.y, y1b = sp.y + sp.h, y2a = tp.curY, y2b = tp.curY + rh; tp.curY += rh;
+      const x1 = xL + nodeW, x2 = xR, mx = (x1 + x2) / 2;
+      const gid = `skg-${mode}-${idx}`;
+      const lg = el('linearGradient', {id: gid, x1: '0%', y1: '0%', x2: '100%', y2: '0%'}, defs);
+      el('stop', {offset: '0%', 'stop-color': item.col, 'stop-opacity': '0.52'}, lg);
+      el('stop', {offset: '100%', 'stop-color': tp.item.col, 'stop-opacity': '0.32'}, lg);
+      const d = `M ${x1},${y1a} C ${mx},${y1a} ${mx},${y2a} ${x2},${y2a} L ${x2},${y2b} C ${mx},${y2b} ${mx},${y1b} ${x1},${y1b} Z`;
+      const g = el('g', {class: 'tgt', 'data-tip': `<b>${item.name} → ${tp.item.name}</b><br>金额：<b>${item.v.toFixed(2)} 万元</b>（占 ${(item.v/total*100).toFixed(1)}%）`}, s);
+      el('path', {d, fill: `url(#${gid})`}, g);
+    });
+    ds.sources.forEach(item => {
+      const sp = srcPos[item.id];
+      el('rect', {x: xL, y: sp.y, width: nodeW, height: sp.h, rx: 6, fill: item.col, filter: 'url(#vizDrop)'}, s);
+      txt(xL - 10, sp.y + sp.h / 2 + 4, `${item.name}  ${item.v.toFixed(2)}万`, {anchor: 'end', size: 12, weight: 600, fill: COL.ink}, s);
+    });
+    ds.targets.forEach(t => {
+      const tp = tgtPos[t.id];
+      el('rect', {x: xR, y: tp.y, width: nodeW, height: tp.h, rx: 6, fill: t.col, filter: 'url(#vizDrop)'}, s);
+      txt(xR + nodeW + 12, tp.y + tp.h / 2 - 2, t.name, {size: 13.5, weight: 800, fill: COL.ink}, s);
+      txt(xR + nodeW + 12, tp.y + tp.h / 2 + 16, `${tp.total.toFixed(2)} 万元 · 占 ${(tp.total/total*100).toFixed(1)}%`, {size: 12, weight: 700, fill: t.col}, s);
+    });
+    box.appendChild(s); bindTip();
+  }
+  document.querySelectorAll('#sankeySwitch button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#sankeySwitch button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); renderSankey(b.dataset.mode);
+    });
+  });
+  renderSankey('two');
+})();
+
+/* ===== 图16：天门分孩次分组柱状图+增量标注 ===== */
+(function () {
+  const rows = [
+    {l:'一孩', v23:2937, v24:3564, inc:627, g:'+21.35%', sh:'占总增量 59.8%', hi:true},
+    {l:'二孩', v23:2782, v24:3017, inc:235, g:'+8.45%', sh:'占总增量 22.4%', hi:false},
+    {l:'三孩及以上', v23:449, v24:636, inc:187, g:'+41.65%', sh:'占总增量 17.8%', hi:true}
+  ];
+  const w = 640, h = 290, pad = {l: 48, r: 22, t: 46, b: 50};
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b, s = svg(w, h);
+  const yAt = v => pad.t + ih - (v / 4100) * ih;
+
+  [0, 1000, 2000, 3000, 4000].forEach(v => {
+    el('line', {x1: pad.l, y1: yAt(v), x2: pad.l + iw, y2: yAt(v), stroke: COL.grid}, s);
+    txt(pad.l - 7, yAt(v) + 4, v, {anchor: 'end', size: 11.5, fill: COL.muted}, s);
+  });
+
+  const step = iw / 3, bw = 46;
+  rows.forEach((r, i) => {
+    const cx = pad.l + step * (i + 0.5);
+    const g1 = el('g', {class: 'tgt', 'data-tip': `<b>${r.l} · 2023年</b><br>${r.v23} 人`}, s);
+    el('rect', {x: cx - bw - 4, y: yAt(r.v23), width: bw, height: yAt(0) - yAt(r.v23), rx: 8, fill: 'url(#gCobaltSoftV)', opacity: 0.72}, g1);
+    txt(cx - bw / 2 - 4, yAt(r.v23) - 6, r.v23, {anchor: 'middle', size: 11.5, fill: COL.cobaltD}, s);
+
+    const col = r.hi ? 'url(#gCoralV)' : 'url(#gSaffronV)';
+    const g2 = el('g', {class: 'tgt', 'data-tip': `<b>${r.l} · 2024年</b><br>${r.v24} 人（+${r.inc} 人，${r.g}）<br>${r.sh}`}, s);
+    el('rect', {x: cx + 4, y: yAt(r.v24), width: bw, height: yAt(0) - yAt(r.v24), rx: 8, fill: col, filter: 'url(#vizDrop)'}, g2);
+    txt(cx + bw / 2 + 4, yAt(r.v24) - 6, r.v24, {anchor: 'middle', size: 12, weight: 800, fill: r.hi ? COL.coralD : COL.saffronD}, s);
+
+    const topY = Math.min(yAt(r.v23), yAt(r.v24));
+    txt(cx, topY - 22, `+${r.inc} 人 · ${r.g}`, {anchor: 'middle', size: 13, weight: 800, fill: r.hi ? COL.coralD : COL.saffronD}, s);
+    txt(cx, pad.t + ih + 22, r.l, {anchor: 'middle', size: 14, weight: 800, fill: COL.ink}, s);
+    txt(cx, pad.t + ih + 39, r.sh, {anchor: 'middle', size: 11.5, fill: COL.muted}, s);
+  });
+
+  el('rect', {x: pad.l, y: 12, width: 12, height: 12, rx: 3, fill: COL.cobaltL}, s); txt(pad.l + 17, 22, '2023年', {size: 11.5}, s);
+  el('rect', {x: pad.l + 78, y: 12, width: 12, height: 12, rx: 3, fill: COL.coral}, s); txt(pad.l + 95, 22, '2024年 · 增速超整体', {size: 11.5}, s);
+  el('rect', {x: pad.l + 240, y: 12, width: 12, height: 12, rx: 3, fill: COL.saffron}, s); txt(pad.l + 257, 22, '2024年 · 增速低于整体', {size: 11.5}, s);
+  document.getElementById('c16').appendChild(s);
+})();
+
+/* ===== SLIDE 22 INTERACTIVE 2: 物理积木平衡微游戏 ===== */
+(function () {
+  const realYrs = [2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+  const realV = [1786,1723,1523,1465,1200,1062,956,902,954,792];
+  const allYrs = realYrs.concat([2026,2027,2028,2029,2030]);
+  const baseDrop = [730,674,622,575,530], flatLine = [796,804,812,820,828];
+  const weights = {cash:0.14, care:0.22, time:0.24, work:0.20, house:0.20};
+  const blkColors = {cash:COL.coral, care:COL.cobalt, time:COL.saffron, work:COL.emerald, house:COL.plum};
+  const active = new Set();
+  let curLift = 0, targetLift = 0, raf = null;
+
+  const w = 960, h = 215, pad = {l: 50, r: 30, t: 22, b: 32};
+  const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b, s = svg(w, h);
+  const xAt = i => pad.l + (i / (allYrs.length - 1)) * iw;
+  const yAt = v => pad.t + ih - ((v - 420) / 1500) * ih;
+
+  [600, 1000, 1400, 1800].forEach(v => {
+    el('line', {x1: pad.l, y1: yAt(v), x2: pad.l + iw, y2: yAt(v), stroke: 'rgba(255,255,255,0.1)'}, s);
+    txt(pad.l - 8, yAt(v) + 4, v, {anchor: 'end', size: 11, fill: '#9FA8BA'}, s);
+  });
+  el('line', {x1: xAt(9), y1: pad.t, x2: xAt(9), y2: pad.t + ih, stroke: 'rgba(255,255,255,0.28)', 'stroke-dasharray': '4 4'}, s);
+  txt(xAt(9) + 8, pad.t + 12, '概念推演区 · 放入支点托起曲线 →', {size: 11.5, fill: '#B6C0D2'}, s);
+  el('polyline', {points: realV.map((v, i) => `${xAt(i)},${yAt(v)}`).join(' '), fill: 'none', stroke: COL.coral, 'stroke-width': 3.4, 'stroke-linecap': 'round'}, s);
+  [0, 9].forEach(i => {
+    el('circle', {cx: xAt(i), cy: yAt(realV[i]), r: 5, fill: COL.coral}, s);
+    txt(xAt(i), yAt(realV[i]) - 9, realV[i] + '万', {anchor: 'middle', size: 12, weight: 700, fill: '#FFE7DF'}, s);
+  });
+  el('polyline', {points: [[xAt(9), yAt(792)]].concat(baseDrop.map((v, i) => [xAt(10 + i), yAt(v)])).map(p => p.join(',')).join(' '), fill: 'none', stroke: 'rgba(255,255,255,0.2)', 'stroke-width': 1.6, 'stroke-dasharray': '3 3'}, s);
+
+  const pillars = el('g', {}, s);
+  const simPath = el('polyline', {fill: 'none', stroke: COL.coral, 'stroke-width': 3.6, 'stroke-dasharray': '8 4', 'stroke-linecap': 'round'}, s);
+  const simDot = el('circle', {r: 6, fill: COL.coral}, s);
+  allYrs.forEach((yr, i) => {
+    if (i % 2 === 0 || i === 9 || i === 14) txt(xAt(i), pad.t + ih + 20, yr, {anchor: 'middle', size: 11, fill: '#B6C0D2'}, s);
+  });
+  document.getElementById('c-inter2').appendChild(s);
+
+  function burstStars() {
+    const layer = document.getElementById('starLayer'); layer.innerHTML = '';
+    const pal = ['#F9CE63','#7CE4C8','#86B8F4','#FF9A86'];
+    for (let i = 0; i < 24; i++) {
+      const c = document.createElement('div'); c.className = 'coin-p';
+      c.style.width = '7px'; c.style.height = '7px'; c.style.background = pal[i % pal.length];
+      c.style.left = (62 + Math.random() * 28) + '%'; c.style.top = '52%';
+      c.style.setProperty('--tx', ((Math.random() - 0.5) * 260) + 'px');
+      c.style.setProperty('--ty', (-60 - Math.random() * 130) + 'px');
+      layer.appendChild(c);
+    }
+    setTimeout(() => { layer.innerHTML = ''; }, 1350);
+  }
+  function frame() {
+    curLift += (targetLift - curLift) * 0.16;
+    const simV = baseDrop.map((b, i) => b + (flatLine[i] - b) * curLift);
+    const pts = [[xAt(9), yAt(792)]].concat(simV.map((v, i) => [xAt(10 + i), yAt(v)]));
+    const col = curLift >= 0.85 ? COL.emerald : (curLift > 0.05 ? COL.saffron : COL.coral);
+    simPath.setAttribute('points', pts.map(p => p.join(',')).join(' '));
+    simPath.setAttribute('stroke', col);
+    simDot.setAttribute('cx', pts[pts.length - 1][0]); simDot.setAttribute('cy', pts[pts.length - 1][1]); simDot.setAttribute('fill', col);
+    pillars.innerHTML = '';
+    Array.from(active).forEach((k, idx) => {
+      const px = xAt(10 + idx), py = yAt(simV[idx]);
+      const ph = Math.max(12, pad.t + ih - py - 8);
+      el('rect', {x: px - 12, y: py + 8, width: 24, height: ph, rx: 5, fill: blkColors[k], opacity: 0.92}, pillars);
+      el('rect', {x: px - 10, y: py + 10, width: 20, height: 4, rx: 2, fill: 'rgba(255,255,255,0.35)'}, pillars);
+    });
+    if (Math.abs(targetLift - curLift) > 0.002) raf = requestAnimationFrame(frame);
+    else { curLift = targetLift; raf = null; }
+  }
+  function update() {
+    let lift = 0; active.forEach(k => lift += weights[k]); targetLift = lift;
+    if (!raf) raf = requestAnimationFrame(frame);
+    const pct = Math.round(lift * 100);
+    document.getElementById('liftBar').style.width = pct + '%';
+    document.getElementById('liftPct').textContent = pct + '%';
+    const st = document.getElementById('hudState'), msg = document.getElementById('inter2Msg');
+    st.classList.remove('ok'); msg.classList.remove('ok');
+    if (active.size === 0) {
+      st.textContent = '状态：惯性下探（0 / 5 支点）';
+      msg.innerHTML = '当前未放入任何支点：2016—2025 年下滑曲线沿惯性继续下探。试着先点击“3600 元现金补贴”，再逐一加入其余支点。';
+    } else if (active.size === 1 && active.has('cash')) {
+      st.textContent = '状态：单点微缓冲（1 / 5 支点）';
+      msg.innerHTML = '<b>仅点亮“3600 元现金补贴”：</b>曲线仅微缓冲后继续下滑——单靠现金，填不平 58 万元的养育账本，也抵不过 80.4% 的育儿时间焦虑。';
+    } else if (active.size < 5) {
+      st.textContent = `状态：合力构建中（${active.size} / 5 支点）`;
+      msg.innerHTML = `<b>已点亮 ${active.size} / 5 块支点：</b>下滑趋势明显减缓，继续补齐其余支点，观察生育支持“组合拳”的托举合力。`;
+    } else {
+      st.classList.add('ok'); msg.classList.add('ok');
+      st.textContent = '★ 状态：五支点合围企稳（5 / 5）';
+      msg.innerHTML = '<b>五块支点全部就位：</b>现金托底 + 普惠托育 + 育儿时间假期 + 职场反歧视 + 住房减负形成合力，下滑曲线趋于平缓企稳。';
+      burstStars();
+    }
+  }
+  document.querySelectorAll('#fulcrums .blk').forEach(b => {
+    b.addEventListener('click', () => {
+      const id = b.dataset.id;
+      if (active.has(id)) { active.delete(id); b.classList.remove('on'); }
+      else { active.add(id); b.classList.add('on'); }
+      update();
+    });
+  });
+  document.getElementById('btnAll').addEventListener('click', () => {
+    document.querySelectorAll('#fulcrums .blk').forEach(b => { active.add(b.dataset.id); b.classList.add('on'); });
+    update();
+  });
+  document.getElementById('btnReset').addEventListener('click', () => {
+    active.clear(); document.querySelectorAll('#fulcrums .blk').forEach(b => b.classList.remove('on'));
+    update();
+  });
+  frame();
+})();
+
+bindTip();
+goTo(0);
+</script>
+</body>
+</html>
